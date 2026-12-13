@@ -587,9 +587,11 @@ input, textarea{ -webkit-appearance:none; appearance:none }
   </section>
 
   <div class="actions">
+    <button class="btn btn-share" id="shareInforme">Compartir informe web</button>
     <button class="btn btn-dark" id="genPdf">Generar PDF</button>
     <button class="btn btn-hold" id="clearAll"><div class="hold-bg" id="holdBg"></div><div class="hold-content"><span class="hold-emoji">🗑️</span><span id="holdText">Mantén para borrar</span></div></button>
   </div>
+  <div style="text-align:center"><button class="btn-last" id="lastInforme" style="display:none">Ver último informe compartido</button></div>
 
   <section class="summary">
     <div class="sum-head">
@@ -874,10 +876,51 @@ function generatePDF_ORIGINAL(){
     doc.setFont('helvetica','bold'); doc.setFontSize(6.5); doc.setTextColor(120,124,130); doc.text('REGISTRADO POR',18,15);
     doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(35,35,38); doc.text(registrador.toUpperCase(),18,20);
     doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.setTextColor(40,40,40); doc.text('CODE',195,14,{align:'right'});
+    // Toque navideño minimalista: acebo mini junto a CODE
+    (function drawHollyCode(){
+      const leaf=(cx,cy,len,ang,col)=>{
+        const pts=[];
+        for(let i=0;i<=20;i++){ const t=i/20; pts.push([t*len,-Math.sin(t*Math.PI)*len*0.30]); }
+        for(let i=20;i>=0;i--){ const t=i/20; pts.push([t*len,Math.sin(t*Math.PI)*len*0.30]); }
+        const ca=Math.cos(ang), sa=Math.sin(ang);
+        const abs=pts.map(([x,y])=>[cx+x*ca-y*sa, cy+x*sa+y*ca]);
+        const segs=[]; let prev=abs[0];
+        for(const pt of abs.slice(1)){ segs.push([pt[0]-prev[0],pt[1]-prev[1]]); prev=pt; }
+        doc.setFillColor(...col);
+        doc.lines(segs, abs[0][0], abs[0][1], [1,1], 'F', true);
+      };
+      leaf(195.7,12.9,3.4,-0.62,[22,128,66]);
+      leaf(195.7,13.25,3.1,0.38,[16,102,52]);
+      for(const [bx,by] of [[195.9,11.95],[197.05,12.75],[195.85,13.65]]){
+        doc.setFillColor(227,6,19); doc.setDrawColor(255,255,255); doc.setLineWidth(0.16);
+        doc.circle(bx,by,0.56,'FD');
+      }
+    })();
     doc.setFont('helvetica','bold'); doc.setFontSize(18);
     const full='XPO LOGISTICS'; const xpoPart='XPO '; const startX=105-(doc.getTextWidth(full)/2);
     doc.setTextColor(227,6,19); doc.text(xpoPart,startX,22);
     doc.setTextColor(...TEXT); doc.text('LOGISTICS',startX+doc.getTextWidth(xpoPart),22);
+    // Toque navideño estilo Apple: la O de XPO como bola de Navidad dorada
+    (function drawBaubleO(){
+      const ox=startX+doc.getTextWidth('XP');
+      const ow=doc.getTextWidth('XPO')-doc.getTextWidth('XP');
+      const cx=ox+ow/2, cy=19.65;
+      doc.setDrawColor(180,160,110); doc.setLineWidth(0.3); doc.line(cx,11.6,cx,15.3);
+      doc.setDrawColor(201,162,39); doc.setLineWidth(0.32); doc.circle(cx,11.0,0.85,'D');
+      doc.setFillColor(201,162,39); doc.roundedRect(cx-1.7,15.25,3.4,1.6,0.45,0.45,'F');
+      doc.setDrawColor(160,126,28); doc.setLineWidth(0.22);
+      for(const dx of [-0.85,0,0.85]) doc.line(cx+dx,15.45,cx+dx,16.65);
+      doc.setDrawColor(232,197,106); doc.setLineWidth(0.38);
+      doc.ellipse(cx,cy,ow/2+0.75,3.05,'D');
+      doc.setFillColor(255,205,205); doc.circle(cx-1.35,cy-1.35,0.55,'F');
+      const sx2=cx+5.6, sy2=13.6, r=1.25;
+      const pts=[[sx2,sy2-r],[sx2+r*0.22,sy2-r*0.22],[sx2+r,sy2],[sx2+r*0.22,sy2+r*0.22],
+                 [sx2,sy2+r],[sx2-r*0.22,sy2+r*0.22],[sx2-r,sy2],[sx2-r*0.22,sy2-r*0.22]];
+      const segs=[]; let prev=pts[0];
+      for(const pt of pts.slice(1)){ segs.push([pt[0]-prev[0],pt[1]-prev[1]]); prev=pt; }
+      doc.setFillColor(232,197,106);
+      doc.lines(segs, pts[0][0], pts[0][1], [1,1], 'F', true);
+    })();
     const fecha=new Date(); const fechaLarga=fecha.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
     const fechaFinal=fechaLarga.charAt(0).toUpperCase()+fechaLarga.slice(1);
     doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(150,150,155); doc.text(fechaFinal,105,28,{align:'center'});
@@ -1258,4 +1301,309 @@ document.addEventListener('DOMContentLoaded', ()=>{
   window.addEventListener('resize', updateSegIndicator);
 });
 </script>
-<script
+<!-- Informe web interactivo compartido (tiempo real) -->
+<style>
+.btn-share{background:#0071e3;color:#fff;width:100%;grid-column:1/-1;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.btn-share:hover{background:#0077ed;transform:translateY(-1px)}
+.btn-last{background:none;border:0;color:#0071e3;font-size:13px;font-weight:600;cursor:pointer;padding:2px}
+body.inf-mode{background:#ffffff}
+#informeView{background:#ffffff;color:#1d1d1f;font-family:Helvetica,Arial,sans-serif;
+  max-width:640px;margin:0 auto;padding:14px 12px 16px;min-height:100vh}
+.inf-panel{background:#fff;border:1px solid #e6e6ea;border-radius:16px;padding:14px 12px 12px}
+.inf-top{display:flex;justify-content:space-between;align-items:flex-start}
+.inf-reg{font-size:8px;font-weight:700;letter-spacing:.05em;color:#787c82;border-left:2px solid #d2d2d6;padding-left:8px}
+.inf-reg b{display:block;font-size:12px;letter-spacing:0;color:#232326;margin-top:2px}
+.inf-code{font-size:14px;font-weight:800;color:#282828;display:flex;align-items:center;gap:2px}
+.inf-h1{margin:12px 0 1px;text-align:center;font-size:24px;font-weight:800;color:#1d1d1f}
+.inf-xpo{color:#e30613}
+.inf-o{position:relative;display:inline-block}
+.inf-o svg{position:absolute;left:50%;top:-14px;transform:translateX(-50%);overflow:visible}
+.inf-fecha{text-align:center;color:#96969b;font-size:12px;margin-bottom:11px}
+.inf-counters{display:flex;gap:7px}
+.inf-counter{flex:1;border-radius:999px;padding:7px 9px;font-size:10px;font-weight:700;
+  display:flex;align-items:center;gap:5px;border:1px solid;color:#1d1d1f}
+.inf-counter .n{margin-left:auto;font-size:13px}
+.inf-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.inf-c-carg{background:#fff2f2;border-color:#ffd6d6}.inf-c-carg .inf-dot{background:#e30613}.inf-c-carg .n{color:#e30613}
+.inf-c-vac{background:#eaf6ee;border-color:#d1ead9}.inf-c-vac .inf-dot{background:#1dab45}.inf-c-vac .n{color:#1dab45}
+.inf-c-aver{background:#fff2e6;border-color:#ffdcb5}.inf-c-aver .inf-dot{background:#ff7a00}.inf-c-aver .n{color:#ff7a00}
+.inf-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:16px}
+.inf-h2{font-size:12px;margin:10px 2px 7px;display:flex;align-items:center;text-transform:uppercase;color:#1d1d1f}
+.inf-h2 .pill{margin-left:auto;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;border:1px solid}
+.inf-p-carg{background:#fff2f2;border-color:#ffd6d6;color:#e30613}
+.inf-p-vac{background:#eaf6ee;border-color:#d1ead9;color:#1dab45}
+.inf-p-aver{background:#fff2e6;border-color:#ffdcb5;color:#ff7a00}
+.inf-table{border:1px solid #e6e6ea;border-radius:9px;overflow:hidden;background:#fff}
+.inf-thead{display:grid;background:#f5f5f7;color:#6e6e73;font-size:9px;font-weight:700;
+  letter-spacing:.04em;padding:7px 8px}
+.inf-trow{display:grid;padding:8px;border-top:1px solid #e9e9ee;cursor:pointer;align-items:start;background:#fff}
+.inf-trow.alt{background:#fbfbfd}
+.inf-trow.sel{background:#eef5ff;box-shadow:inset 0 0 0 1.5px #0071e3}
+.inf-trow.done{opacity:.55}
+.inf-mat{font-size:12px;font-weight:800;line-height:1.25;color:#1d1d1f;word-break:break-all}
+.inf-cont{font-size:11px;color:#505055;text-transform:uppercase;line-height:1.3}
+.inf-sub{font-size:10px;font-weight:700;margin-top:3px;line-height:1.3}
+.inf-sub.asignada{color:#12803a}.inf-sub.descarga{color:#b25e00}
+.inf-sub.descargada{color:#0057c2}.inf-sub.pendiente{color:#96969b;font-weight:400}
+.inf-g-carg{grid-template-columns:44% 56%}
+.inf-g-vac{grid-template-columns:100%}
+.inf-g-aver{grid-template-columns:30% 70%}
+.inf-accion{margin-top:16px;background:#fff;border:1px solid #e6e6ea;border-radius:16px;padding:14px}
+.inf-kicker{font-size:9px;font-weight:700;letter-spacing:.06em;color:#96969b;text-transform:uppercase}
+.inf-pa-title{font-size:16px;font-weight:800;color:#1d1d1f;margin-top:2px}
+.inf-pa-sub{font-size:11px;color:#6e6e73;margin-top:1px;text-transform:uppercase}
+.inf-actions{display:flex;gap:8px;margin-top:11px}
+.inf-actions input{flex:1;min-width:0;border:1px solid #d9d9de;border-radius:12px;padding:10px 11px;
+  font-size:15px;font-weight:600;text-transform:uppercase;outline:none;background:#fbfbfd;color:#1d1d1f;font-family:inherit}
+.inf-actions input:focus{border-color:#0071e3;background:#fff}
+.inf-btn{border:0;border-radius:12px;padding:10px 13px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.inf-btn:active{transform:scale(.97)}
+.inf-btn-blue{background:#0071e3;color:#fff}
+.inf-btn-soft{background:#f5f5f7;color:#1d1d1f;border:1px solid #e6e6ea}
+.inf-btn-green{background:#1dab45;color:#fff}
+.inf-btn-wide{width:100%;margin-top:9px}
+.inf-chip{display:flex;align-items:center;gap:8px;margin-top:11px;background:#f5f5f7;
+  border-radius:12px;padding:9px 11px;font-size:14px;color:#1d1d1f}
+.inf-chip button{margin-left:auto;padding:5px 9px;font-size:12px;background:#fff;color:#d70015;
+  border:1px solid #e6e6ea;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit}
+.inf-footer{margin-top:20px;border-top:1px solid #e6e6ea;padding-top:8px;display:flex;
+  justify-content:space-between;gap:8px;font-size:10px;color:#828287}
+.inf-footer .link{color:#3c5ab4}
+.inf-live{text-align:center;color:#96969b;font-size:11px;margin-top:12px}
+.inf-live .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1dab45;margin-right:5px}
+.inf-msg{text-align:center;color:#6e6e73;font-size:14px;padding:40px 16px;line-height:1.5}
+</style>
+<div id="informeView" style="display:none"></div>
+<script>
+(function(){
+  var SB_URL="https://gjlmwtufcpqmfhpnpykv.supabase.co";
+  var SB_KEY="sb_publishable_Sg7fjl_TNxbEJWJHB-aiuw_p6OwC8xO";
+  function rpc(fn,args){
+    return fetch(SB_URL+"/rest/v1/rpc/"+fn,{
+      method:"POST",
+      headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
+      body:JSON.stringify(args||{})
+    }).then(function(r){
+      if(!r.ok) return r.text().then(function(t){throw new Error(t||("HTTP "+r.status));});
+      return r.text().then(function(t){return t?JSON.parse(t):null;});
+    });
+  }
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+  /* ---------- Compartir informe desde la app ---------- */
+  var shareBtn=document.getElementById("shareInforme");
+  var lastBtn=document.getElementById("lastInforme");
+  function refreshLast(){
+    if(!lastBtn) return;
+    var link=""; try{link=localStorage.getItem("xpo-ultimo-informe")||"";}catch(e){}
+    lastBtn.style.display=link?"":"none";
+    lastBtn.onclick=function(){window.open(link,"_blank");};
+  }
+  refreshLast();
+  if(shareBtn){
+    shareBtn.addEventListener("click",function(){
+      var rows=[];
+      try{rows=JSON.parse(localStorage.getItem("xpo-mobile-final-v4")||"[]");}catch(e){}
+      if(!Array.isArray(rows)||!rows.length){toast("No hay datos","error");return;}
+      var opEl=document.getElementById("operarioInput");
+      var operario=((opEl&&opEl.value)||localStorage.getItem("xpo-operario")||"").trim();
+      if(!operario){
+        toast("Escribe tu nombre de operario","error");
+        if(opEl) opEl.focus();
+        return;
+      }
+      shareBtn.disabled=true; shareBtn.textContent="Creando enlace…";
+      rpc("xpo_crear_informe",{
+        p_operario:operario,
+        p_plataformas:rows.map(function(p,i){
+          return {matricula:p.matricula,contenido:p.contenido||"",estado:p.estado,orden:i};
+        })
+      }).then(function(token){
+        var link=location.origin+location.pathname+"?informe="+token;
+        try{localStorage.setItem("xpo-ultimo-informe",link);}catch(e){}
+        refreshLast();
+        shareBtn.disabled=false; shareBtn.textContent="Compartir informe web";
+        if(navigator.share){
+          navigator.share({title:"XPO LOGISTICS · Informe de plataformas",url:link})
+            .catch(function(){});
+        }else if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(link).then(function(){
+            toast("Enlace copiado ✓","success");
+          }).catch(function(){window.prompt("Copia el enlace del informe:",link);});
+        }else{
+          window.prompt("Copia el enlace del informe:",link);
+        }
+      }).catch(function(err){
+        shareBtn.disabled=false; shareBtn.textContent="Compartir informe web";
+        toast("No se pudo crear el enlace","error");
+        console.error(err);
+      });
+    });
+  }
+
+  /* ---------- Vista del informe compartido ---------- */
+  var token=new URLSearchParams(location.search).get("informe");
+  if(!token) return;
+  document.body.classList.add("inf-mode");
+  var app=document.querySelector(".app"); if(app) app.style.display="none";
+  document.querySelectorAll(".modal").forEach(function(m){m.style.display="none";});
+  var view=document.getElementById("informeView");
+  view.style.display="";
+  view.innerHTML='<div class="inf-msg">Cargando informe…</div>';
+
+  var informe=null, selId=null, lastJson="";
+  var holly='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">'+
+    '<path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/>'+
+    '<path d="M12 13 Q21 15 22 21 Q14 20 12 14 Z" fill="#106634"/>'+
+    '<circle cx="11" cy="10" r="2.6" fill="#e30613" stroke="#fff"/>'+
+    '<circle cx="14.5" cy="13.5" r="2.6" fill="#e30613" stroke="#fff"/>'+
+    '<circle cx="11" cy="16.5" r="2.6" fill="#e30613" stroke="#fff"/></svg>';
+  var bauble='<svg width="30" height="47" viewBox="0 0 34 52" aria-hidden="true">'+
+    '<circle cx="17" cy="5" r="3.4" fill="none" stroke="#c9a227" stroke-width="1.6"/>'+
+    '<line x1="17" y1="8.4" x2="17" y2="17" stroke="#b4a06e" stroke-width="1.6"/>'+
+    '<rect x="10.5" y="17" width="13" height="6.5" rx="1.8" fill="#c9a227"/>'+
+    '<line x1="14" y1="17.8" x2="14" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/>'+
+    '<line x1="17" y1="17.8" x2="17" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/>'+
+    '<line x1="20" y1="17.8" x2="20" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/>'+
+    '<ellipse cx="17" cy="37" rx="13.5" ry="13" fill="none" stroke="#e8c56a" stroke-width="1.8"/>'+
+    '<circle cx="11.5" cy="31.5" r="2.2" fill="#ffcdcd"/></svg>';
+
+  function subCargada(p){
+    if(p.fase==="descargada")return '<div class="inf-sub descargada">Descargada'+(p.camion?" · "+esc(p.camion):"")+'</div>';
+    if(p.fase==="descarga")return '<div class="inf-sub descarga">En descarga'+(p.camion?" · "+esc(p.camion):"")+'</div>';
+    if(p.camion)return '<div class="inf-sub asignada">Camión '+esc(p.camion)+'</div>';
+    return '<div class="inf-sub pendiente">Sin asignar</div>';
+  }
+  function subVacia(p){
+    if(p.camion)return '<div class="inf-sub asignada">Camión '+esc(p.camion)+'</div>';
+    return '<div class="inf-sub pendiente">Sin asignar</div>';
+  }
+  function panelAccion(todas){
+    var p=null;
+    for(var i=0;i<todas.length;i++) if(todas[i].id===selId) p=todas[i];
+    if(!p) return "";
+    var esCargada=p.estado==="CARGADA";
+    var html='<div class="inf-accion"><div class="inf-kicker">Plataforma seleccionada · toca otra fila para cambiar</div>'+
+      '<div class="inf-pa-title">'+esc(p.matricula)+'</div>'+
+      '<div class="inf-pa-sub">'+(esCargada?"Cargada · "+esc(p.contenido||""):"Vacía")+'</div>';
+    if(p.camion){
+      html+='<div class="inf-chip">Camión <b>'+esc(p.camion)+'</b>'+
+        '<button data-act="quitar" data-id="'+p.id+'">Quitar</button></div>';
+    }else{
+      html+='<div class="inf-actions"><input id="inf-in" placeholder="Matrícula camión" '+
+        'autocapitalize="characters" autocomplete="off">'+
+        '<button class="inf-btn inf-btn-blue" data-act="asignar" data-id="'+p.id+'">Asignar</button></div>';
+    }
+    if(esCargada){
+      if(p.fase==="pendiente")
+        html+='<button class="inf-btn inf-btn-soft inf-btn-wide" data-act="descarga" data-id="'+p.id+'">En curso de descarga</button>';
+      else if(p.fase==="descarga")
+        html+='<button class="inf-btn inf-btn-green inf-btn-wide" data-act="descargada" data-id="'+p.id+'">Marcar descargada</button>';
+      else
+        html+='<button class="inf-btn inf-btn-soft inf-btn-wide" data-act="reabrir" data-id="'+p.id+'">Descarga terminada · Reabrir</button>';
+    }
+    return html+'</div>';
+  }
+  function render(){
+    if(!informe){view.innerHTML='<div class="inf-msg">Este enlace no es válido o el informe ya no existe.</div>';return;}
+    var plats=informe.plataformas||[];
+    var cargadas=plats.filter(function(p){return p.estado==="CARGADA";});
+    var vacias=plats.filter(function(p){return p.estado==="VACÍA";});
+    var averiadas=plats.filter(function(p){return p.estado==="AVERIADA";});
+    var seleccionables=cargadas.concat(vacias);
+    if(!selId||!seleccionables.some(function(p){return p.id===selId;}))
+      selId=seleccionables.length?seleccionables[0].id:null;
+    var fecha=new Date(informe.created_at);
+    var fechaTxt=fecha.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    fechaTxt=fechaTxt.charAt(0).toUpperCase()+fechaTxt.slice(1);
+    function rowC(p,i){
+      return '<div class="inf-trow inf-g-carg'+(i%2?" alt":"")+(selId===p.id?" sel":"")+
+        (p.fase==="descargada"?" done":"")+'" data-sel="'+p.id+'">'+
+        '<div><div class="inf-mat">'+esc(p.matricula)+'</div>'+subCargada(p)+'</div>'+
+        '<div class="inf-cont">'+esc(p.contenido||"")+'</div></div>';
+    }
+    function rowV(p,i){
+      return '<div class="inf-trow inf-g-vac'+(i%2?" alt":"")+(selId===p.id?" sel":"")+
+        '" data-sel="'+p.id+'"><div><div class="inf-mat">'+esc(p.matricula)+'</div>'+subVacia(p)+'</div></div>';
+    }
+    function rowA(p,i){
+      return '<div class="inf-trow inf-g-aver'+(i%2?" alt":"")+'" style="cursor:default">'+
+        '<div class="inf-mat">'+esc(p.matricula)+'</div>'+
+        '<div class="inf-cont">'+esc(p.contenido||"")+'</div></div>';
+    }
+    view.innerHTML=
+      '<div class="inf-panel"><div class="inf-top">'+
+      '<div class="inf-reg">REGISTRADO POR<b>'+esc((informe.operario||"OPERARIO").toUpperCase())+'</b></div>'+
+      '<div class="inf-code">CODE'+holly+'</div></div>'+
+      '<div class="inf-h1"><span class="inf-xpo">XP<span class="inf-o">O'+bauble+'</span></span> LOGISTICS</div>'+
+      '<div class="inf-fecha">'+esc(fechaTxt)+'</div>'+
+      '<div class="inf-counters">'+
+      '<div class="inf-counter inf-c-carg"><span class="inf-dot"></span>CARGADAS<span class="n">'+cargadas.length+'</span></div>'+
+      '<div class="inf-counter inf-c-vac"><span class="inf-dot"></span>VACÍAS<span class="n">'+vacias.length+'</span></div>'+
+      '<div class="inf-counter inf-c-aver"><span class="inf-dot"></span>AVERIADAS<span class="n">'+averiadas.length+'</span></div>'+
+      '</div></div>'+
+      '<div class="inf-cols"><div>'+
+      '<div class="inf-h2">Plataformas cargadas <span class="pill inf-p-carg">'+cargadas.length+'</span></div>'+
+      '<div class="inf-table"><div class="inf-thead inf-g-carg"><span>MATRÍCULA</span><span>CONTENIDO</span></div>'+
+      cargadas.map(rowC).join("")+'</div></div>'+
+      '<div><div class="inf-h2">Plataformas vacías <span class="pill inf-p-vac">'+vacias.length+'</span></div>'+
+      '<div class="inf-table"><div class="inf-thead inf-g-vac"><span>MATRÍCULA</span></div>'+
+      vacias.map(rowV).join("")+'</div></div></div>'+
+      (averiadas.length?
+        '<div class="inf-h2">Plataformas averiadas <span class="pill inf-p-aver">'+averiadas.length+'</span></div>'+
+        '<div class="inf-table"><div class="inf-thead inf-g-aver"><span>MATRÍCULA</span><span>DESCRIPCIÓN</span></div>'+
+        averiadas.map(rowA).join("")+'</div>':"")+
+      panelAccion(seleccionables)+
+      '<div class="inf-footer"><span>© 2026 XPO LOGISTICS — Informe interno</span>'+
+      '<span class="link">CODE.COM</span><span>Página 1 de 1</span></div>'+
+      '<p class="inf-live"><span class="live-dot"></span>En directo · se actualiza solo</p>';
+    view.querySelectorAll("[data-sel]").forEach(function(r){
+      r.addEventListener("click",function(){selId=r.getAttribute("data-sel");render();});
+    });
+    view.querySelectorAll("button[data-act]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var id=b.getAttribute("data-id"), act=b.getAttribute("data-act");
+        var p=null;
+        (informe.plataformas||[]).forEach(function(x){if(x.id===id)p=x;});
+        if(!p) return;
+        var camion=p.camion||"", fase=p.fase||"pendiente";
+        if(act==="asignar"){
+          var inp=document.getElementById("inf-in");
+          var v=(inp.value||"").trim().toUpperCase();
+          if(!v){inp.focus();return;}
+          camion=v;
+        }else if(act==="quitar"){camion="";}
+        else if(act==="descarga"){fase="descarga";}
+        else if(act==="descargada"){fase="descargada";}
+        else if(act==="reabrir"){fase="pendiente";}
+        p.camion=camion||null; p.fase=fase;
+        lastJson=JSON.stringify(informe);
+        render();
+        rpc("xpo_actualizar_plataforma",{p_token:token,p_id:id,p_camion:camion,p_fase:fase})
+          .then(function(){return cargar(true);})
+          .catch(function(err){console.error(err);cargar(true);});
+      });
+    });
+  }
+  function cargar(force){
+    return rpc("xpo_obtener_informe",{p_token:token}).then(function(data){
+      var j=JSON.stringify(data);
+      if(force||j!==lastJson){informe=data;lastJson=j;render();}
+    }).catch(function(err){
+      console.error(err);
+      if(!informe) view.innerHTML='<div class="inf-msg">No se pudo cargar el informe.<br>Revisa tu conexión y recarga la página.</div>';
+    });
+  }
+  cargar(true);
+  setInterval(function(){
+    if(document.visibilityState!=="visible") return;
+    var ae=document.activeElement;
+    if(ae&&ae.id==="inf-in"&&ae.value) return;
+    cargar(false);
+  },4000);
+})();
+</script>
+
+</body>
+</html>
