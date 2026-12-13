@@ -1400,6 +1400,40 @@ body.inf-mode{background:#ffffff}
 .inf-live{text-align:center;color:#86868b;font-size:11px;margin-top:10px}
 .inf-live .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34c759;margin-right:5px}
 .inf-msg{text-align:center;color:#6e6e73;font-size:14px;padding:40px 16px;line-height:1.5}
+
+  /* Escritorio y tablet: la misma hoja, a lo ancho */
+  @media (min-width:700px){
+    .inf-wrap{max-width:780px}
+  }
+  @media (min-width:900px){
+    .inf-wrap{max-width:1120px;padding:30px 30px 160px}
+    .inf-head{padding:24px 26px 20px}
+    .inf-head h1{font-size:32px}
+    .inf-sub{font-size:13.5px;margin-top:6px}
+    .inf-counters{gap:14px;margin-top:20px}
+    .inf-counter{padding:16px 10px 13px;border-radius:16px}
+    .inf-counter b{font-size:28px}
+    .inf-counter span{font-size:12px;margin-top:3px}
+    .inf-sec{margin-top:26px}
+    .inf-sec h2{font-size:15px;margin-bottom:9px}
+    .inf-cols{gap:16px}
+    .inf-table th{font-size:13px;padding:11px 13px}
+    .inf-table td{padding:10px 13px}
+    .inf-plate{font-size:15.5px}
+    .inf-desc{font-size:13px;line-height:1.35}
+    .inf-sub2{font-size:12.5px}
+    .inf-estado{font-size:12.5px;padding:4px 10px}
+    .inf-camion{font-size:14.5px}
+    .inf-vacia .inf-plate{font-size:15.5px}
+    .inf-foot{font-size:13px;margin-top:26px}
+    .inf-table tbody tr{transition:background .15s ease}
+    .inf-table tbody tr:hover{background:#f2f7ff}
+    .inf-table tbody tr.inf-sel:hover{background:linear-gradient(180deg,#eaf3ff,#dceaff)}
+    .inf-bar{max-width:800px;bottom:26px;padding:14px;border-radius:24px}
+    .inf-bar-label{font-size:14px;padding:0 6px 10px}
+    .inf-bar input{font-size:16.5px;padding:15px 16px;border-radius:14px}
+    .inf-bar button{font-size:15.5px;padding:15px 14px;border-radius:14px}
+  }
 </style>
 <div id="informeView" style="display:none"></div>
 <script>
@@ -1551,7 +1585,7 @@ body.inf-mode{background:#ffffff}
     return html+'</div></div>';
   }
   function render(){
-    if(!informe){view.innerHTML='<div class="inf-msg">Este enlace no es válido o el recuento ya no existe.</div>';return;}
+    if(!informe||informe.caducado){view.innerHTML='<div class="inf-msg">Este recuento ha caducado.<br>Los enlaces duran 2 días; pide uno nuevo.</div>';return;}
     var plats=informe.plataformas||[];
     var cargadas=plats.filter(function(p){return p.estado==="CARGADA";});
     var vacias=plats.filter(function(p){return p.estado==="VACÍA";});
