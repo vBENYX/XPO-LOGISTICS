@@ -89,6 +89,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="theme-color" content="#FBFBFD"/>
 <title>XPO — Registro de Plataformas</title>
+<meta name="description" content="Recuento de plataformas XPO LOGISTICS: toca una plataforma para asignarle un camión o marcarla en curso de descarga.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="XPO LOGISTICS · Recuento de plataformas">
+<meta property="og:description" content="Toca una plataforma para asignarle un camión o marcarla en curso de descarga. Se actualiza en directo.">
+<meta property="og:url" content="https://vbenyx.github.io/XPO-LOGISTICS/">
+<meta name="twitter:card" content="summary">
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black"/>
 <meta name="apple-mobile-web-app-title" content="CODE"/>
@@ -1301,76 +1307,98 @@ document.addEventListener('DOMContentLoaded', ()=>{
   window.addEventListener('resize', updateSegIndicator);
 });
 </script>
-<!-- Informe web interactivo compartido (tiempo real) -->
+<!-- Informe web interactivo compartido (recuento, tiempo real) -->
 <style>
 .btn-share{background:#0071e3;color:#fff;width:100%;grid-column:1/-1;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .btn-share:hover{background:#0077ed;transform:translateY(-1px)}
 .btn-last{background:none;border:0;color:#0071e3;font-size:13px;font-weight:600;cursor:pointer;padding:2px}
 body.inf-mode{background:#ffffff}
-#informeView{background:#ffffff;color:#1d1d1f;font-family:Helvetica,Arial,sans-serif;
-  max-width:640px;margin:0 auto;padding:14px 12px 16px;min-height:100vh}
-.inf-panel{background:#fff;border:1px solid #e6e6ea;border-radius:16px;padding:14px 12px 12px}
+#informeView{background:#ffffff;color:#1d1d1f;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  max-width:640px;margin:0 auto;padding:10px 8px 6px;min-height:100vh}
+.inf-panel{background:#fff;border:1px solid #e8e8ed;border-radius:20px;padding:11px 11px 10px;
+  box-shadow:0 8px 28px rgba(0,0,0,.05)}
 .inf-top{display:flex;justify-content:space-between;align-items:flex-start}
-.inf-reg{font-size:8px;font-weight:700;letter-spacing:.05em;color:#787c82;border-left:2px solid #d2d2d6;padding-left:8px}
-.inf-reg b{display:block;font-size:12px;letter-spacing:0;color:#232326;margin-top:2px}
-.inf-code{font-size:14px;font-weight:800;color:#282828;display:flex;align-items:center;gap:2px}
-.inf-h1{margin:12px 0 1px;text-align:center;font-size:24px;font-weight:800;color:#1d1d1f}
+.inf-reg{font-size:7px;font-weight:700;letter-spacing:.05em;color:#86868b;border-left:2px solid #d2d2d7;padding-left:6px}
+.inf-reg b{display:block;font-size:11px;letter-spacing:0;color:#1d1d1f;margin-top:1px}
+.inf-code{font-size:12px;font-weight:800;color:#1d1d1f;display:flex;align-items:center;gap:2px}
+.inf-h1{margin:8px 0 0;text-align:center;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#1d1d1f}
 .inf-xpo{color:#e30613}
 .inf-o{position:relative;display:inline-block}
-.inf-o svg{position:absolute;left:50%;top:-14px;transform:translateX(-50%);overflow:visible}
-.inf-fecha{text-align:center;color:#96969b;font-size:12px;margin-bottom:11px}
-.inf-counters{display:flex;gap:7px}
-.inf-counter{flex:1;border-radius:999px;padding:7px 9px;font-size:10px;font-weight:700;
-  display:flex;align-items:center;gap:5px;border:1px solid;color:#1d1d1f}
-.inf-counter .n{margin-left:auto;font-size:13px}
-.inf-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.inf-o svg{position:absolute;left:50%;top:-12px;transform:translateX(-50%);overflow:visible}
+.inf-fecha{text-align:center;color:#86868b;font-size:11px;margin-bottom:8px}
+.inf-counters{display:flex;gap:6px}
+.inf-counter{flex:1;border-radius:999px;padding:5px 8px;font-size:9px;font-weight:700;
+  display:flex;align-items:center;gap:4px;border:1px solid;color:#1d1d1f}
+.inf-counter .n{margin-left:auto;font-size:12px}
+.inf-dot{width:7px;height:7px;border-radius:50%;flex:none}
 .inf-c-carg{background:#fff2f2;border-color:#ffd6d6}.inf-c-carg .inf-dot{background:#e30613}.inf-c-carg .n{color:#e30613}
 .inf-c-vac{background:#eaf6ee;border-color:#d1ead9}.inf-c-vac .inf-dot{background:#1dab45}.inf-c-vac .n{color:#1dab45}
 .inf-c-aver{background:#fff2e6;border-color:#ffdcb5}.inf-c-aver .inf-dot{background:#ff7a00}.inf-c-aver .n{color:#ff7a00}
-.inf-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:16px}
-.inf-h2{font-size:12px;margin:10px 2px 7px;display:flex;align-items:center;text-transform:uppercase;color:#1d1d1f}
-.inf-h2 .pill{margin-left:auto;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;border:1px solid}
+.inf-cols{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:10px;align-items:start}
+.inf-h2{font-size:10px;margin:6px 1px 5px;display:flex;align-items:center;text-transform:uppercase;
+  letter-spacing:.02em;color:#1d1d1f}
+.inf-h2 .pill{margin-left:auto;font-size:10px;font-weight:800;border-radius:999px;padding:1px 7px;border:1px solid}
 .inf-p-carg{background:#fff2f2;border-color:#ffd6d6;color:#e30613}
 .inf-p-vac{background:#eaf6ee;border-color:#d1ead9;color:#1dab45}
 .inf-p-aver{background:#fff2e6;border-color:#ffdcb5;color:#ff7a00}
-.inf-table{border:1px solid #e6e6ea;border-radius:9px;overflow:hidden;background:#fff}
-.inf-thead{display:grid;background:#f5f5f7;color:#6e6e73;font-size:9px;font-weight:700;
-  letter-spacing:.04em;padding:7px 8px}
-.inf-trow{display:grid;padding:8px;border-top:1px solid #e9e9ee;cursor:pointer;align-items:start;background:#fff}
+.inf-table{border:1px solid #e8e8ed;border-radius:16px;overflow:hidden;background:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,.05);padding:3px}
+.inf-thead{display:grid;background:#f5f5f7;color:#86868b;font-size:8px;font-weight:700;
+  letter-spacing:.03em;padding:5px 8px;border-radius:12px 12px 6px 6px}
+.inf-trow{display:grid;padding:5px 8px;cursor:pointer;align-items:center;background:#fff;
+  column-gap:6px;border-radius:11px;position:relative;
+  transition:background .22s ease,transform .14s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease}
+.inf-trow + .inf-trow{border-top:1px solid #f2f2f5}
+.inf-trow:active{transform:scale(.98)}
 .inf-trow.alt{background:#fbfbfd}
-.inf-trow.sel{background:#eef5ff;box-shadow:inset 0 0 0 1.5px #0071e3}
-.inf-trow.done{opacity:.55}
-.inf-mat{font-size:12px;font-weight:800;line-height:1.25;color:#1d1d1f;word-break:break-all}
-.inf-cont{font-size:11px;color:#505055;text-transform:uppercase;line-height:1.3}
-.inf-sub{font-size:10px;font-weight:700;margin-top:3px;line-height:1.3}
+.inf-trow.sel{background:linear-gradient(180deg,#eef6ff,#e2efff);
+  box-shadow:inset 0 0 0 1.5px #0071e3,0 4px 14px rgba(0,113,227,.16);
+  border-top-color:transparent;z-index:1}
+.inf-trow.sel .inf-mat{color:#0057c2}
+.inf-trow.done{opacity:.5}
+.inf-mat{font-size:11px;font-weight:800;line-height:1.15;color:#1d1d1f;white-space:nowrap;letter-spacing:-.01em}
+.inf-cont{font-size:9.5px;color:#515154;text-transform:uppercase;line-height:1.15;overflow-wrap:anywhere}
+.inf-sub{font-size:8.5px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .inf-sub.asignada{color:#12803a}.inf-sub.descarga{color:#b25e00}
-.inf-sub.descargada{color:#0057c2}.inf-sub.pendiente{color:#96969b;font-weight:400}
-.inf-g-carg{grid-template-columns:44% 56%}
-.inf-g-vac{grid-template-columns:100%}
-.inf-g-aver{grid-template-columns:30% 70%}
-.inf-accion{margin-top:16px;background:#fff;border:1px solid #e6e6ea;border-radius:16px;padding:14px}
-.inf-kicker{font-size:9px;font-weight:700;letter-spacing:.06em;color:#96969b;text-transform:uppercase}
-.inf-pa-title{font-size:16px;font-weight:800;color:#1d1d1f;margin-top:2px}
-.inf-pa-sub{font-size:11px;color:#6e6e73;margin-top:1px;text-transform:uppercase}
-.inf-actions{display:flex;gap:8px;margin-top:11px}
-.inf-actions input{flex:1;min-width:0;border:1px solid #d9d9de;border-radius:12px;padding:10px 11px;
-  font-size:15px;font-weight:600;text-transform:uppercase;outline:none;background:#fbfbfd;color:#1d1d1f;font-family:inherit}
-.inf-actions input:focus{border-color:#0071e3;background:#fff}
-.inf-btn{border:0;border-radius:12px;padding:10px 13px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
-.inf-btn:active{transform:scale(.97)}
-.inf-btn-blue{background:#0071e3;color:#fff}
-.inf-btn-soft{background:#f5f5f7;color:#1d1d1f;border:1px solid #e6e6ea}
-.inf-btn-green{background:#1dab45;color:#fff}
-.inf-btn-wide{width:100%;margin-top:9px}
-.inf-chip{display:flex;align-items:center;gap:8px;margin-top:11px;background:#f5f5f7;
-  border-radius:12px;padding:9px 11px;font-size:14px;color:#1d1d1f}
-.inf-chip button{margin-left:auto;padding:5px 9px;font-size:12px;background:#fff;color:#d70015;
-  border:1px solid #e6e6ea;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit}
-.inf-footer{margin-top:20px;border-top:1px solid #e6e6ea;padding-top:8px;display:flex;
-  justify-content:space-between;gap:8px;font-size:10px;color:#828287}
+.inf-sub.descargada{color:#0057c2}.inf-sub.pendiente{color:#c7c7cc;font-weight:500}
+.inf-check{width:17px;height:17px;border-radius:50%;background:#0071e3;color:#fff;flex:none;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(0,113,227,.35)}
+.inf-g-carg{grid-template-columns:58px 1fr auto}
+.inf-g-vac{grid-template-columns:1fr auto}
+.inf-g-aver{grid-template-columns:64px 1fr}
+.inf-bar{position:sticky;bottom:8px;margin:12px 2px 8px;
+  background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid rgba(0,0,0,.06);border-radius:22px;
+  box-shadow:0 12px 36px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.7);
+  padding:10px 12px 11px;z-index:5}
+.inf-bar-top{display:flex;align-items:baseline;gap:8px}
+.inf-bar-title{font-size:15px;font-weight:800;letter-spacing:-.01em;color:#1d1d1f}
+.inf-bar-sub{font-size:10px;color:#86868b;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inf-bar-row{display:flex;gap:7px;margin-top:8px}
+.inf-bar-row input{flex:1;min-width:0;border:1px solid transparent;border-radius:999px;padding:9px 13px;
+  font-size:14px;font-weight:600;text-transform:uppercase;outline:none;background:rgba(118,118,128,.12);
+  color:#1d1d1f;font-family:inherit;transition:background .18s ease,box-shadow .18s ease}
+.inf-bar-row input:focus{background:#fff;box-shadow:0 0 0 3.5px rgba(0,113,227,.25)}
+.inf-bar-row input::placeholder{color:#8e8e93;font-weight:500;text-transform:none}
+.inf-btn{border:0;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;
+  font-family:inherit;white-space:nowrap;transition:transform .12s ease}
+.inf-btn:active{transform:scale(.96)}
+.inf-btn-blue{background:#0071e3;color:#fff;box-shadow:0 4px 14px rgba(0,113,227,.3)}
+.inf-btn-soft{background:rgba(118,118,128,.14);color:#1d1d1f}
+.inf-btn-green{background:#34c759;color:#fff;box-shadow:0 4px 14px rgba(52,199,89,.3)}
+.inf-chip{display:flex;align-items:center;gap:8px;flex:1;background:rgba(118,118,128,.12);
+  border-radius:999px;padding:6px 6px 6px 13px;font-size:13px;color:#1d1d1f}
+.inf-chip button{margin-left:auto;padding:5px 11px;font-size:11px;background:#fff;color:#d70015;
+  border:0;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;
+  box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.inf-footer{margin-top:16px;border-top:1px solid #e8e8ed;padding-top:8px;display:flex;
+  justify-content:space-between;gap:8px;font-size:10px;color:#86868b}
 .inf-footer .link{color:#3c5ab4}
-.inf-live{text-align:center;color:#96969b;font-size:11px;margin-top:12px}
-.inf-live .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1dab45;margin-right:5px}
+.inf-live{text-align:center;color:#86868b;font-size:11px;margin-top:10px}
+.inf-live .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34c759;margin-right:5px}
 .inf-msg{text-align:center;color:#6e6e73;font-size:14px;padding:40px 16px;line-height:1.5}
 </style>
 <div id="informeView" style="display:none"></div>
@@ -1390,8 +1418,10 @@ body.inf-mode{background:#ffffff}
   }
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function limpiaMat(s){return String(s==null?"":s).replace(/[-\s]/g,"").toUpperCase();}
+  function pad(n){return (n<10?"0":"")+n;}
 
-  /* ---------- Compartir informe desde la app ---------- */
+  /* ---------- Compartir recuento desde la app ---------- */
   var shareBtn=document.getElementById("shareInforme");
   var lastBtn=document.getElementById("lastInforme");
   function refreshLast(){
@@ -1420,19 +1450,22 @@ body.inf-mode{background:#ffffff}
           return {matricula:p.matricula,contenido:p.contenido||"",estado:p.estado,orden:i};
         })
       }).then(function(token){
-        var link=location.origin+location.pathname+"?informe="+token;
+        var hoy=new Date();
+        var fecha=pad(hoy.getDate())+"/"+pad(hoy.getMonth()+1)+"/"+hoy.getFullYear();
+        var fechaLink=pad(hoy.getDate())+"-"+pad(hoy.getMonth()+1)+"-"+hoy.getFullYear();
+        var titulo="XPO RECUENTO · "+fecha;
+        var link=location.origin+location.pathname+"?recuento="+fechaLink+"-"+token;
         try{localStorage.setItem("xpo-ultimo-informe",link);}catch(e){}
         refreshLast();
         shareBtn.disabled=false; shareBtn.textContent="Compartir informe web";
         if(navigator.share){
-          navigator.share({title:"XPO LOGISTICS · Informe de plataformas",url:link})
-            .catch(function(){});
+          navigator.share({title:titulo,text:titulo,url:link}).catch(function(){});
         }else if(navigator.clipboard&&navigator.clipboard.writeText){
-          navigator.clipboard.writeText(link).then(function(){
+          navigator.clipboard.writeText(titulo+"\n"+link).then(function(){
             toast("Enlace copiado ✓","success");
-          }).catch(function(){window.prompt("Copia el enlace del informe:",link);});
+          }).catch(function(){window.prompt("Copia el enlace del recuento:",titulo+"\n"+link);});
         }else{
-          window.prompt("Copia el enlace del informe:",link);
+          window.prompt("Copia el enlace del recuento:",titulo+"\n"+link);
         }
       }).catch(function(err){
         shareBtn.disabled=false; shareBtn.textContent="Compartir informe web";
@@ -1442,24 +1475,30 @@ body.inf-mode{background:#ffffff}
     });
   }
 
-  /* ---------- Vista del informe compartido ---------- */
-  var token=new URLSearchParams(location.search).get("informe");
+  /* ---------- Vista del recuento compartido ---------- */
+  var params=new URLSearchParams(location.search);
+  var token=params.get("informe")||"";
+  if(!token&&params.get("recuento")){
+    var partes=params.get("recuento").split("-");
+    token=partes[partes.length-1]||"";
+  }
   if(!token) return;
+  document.title="XPO LOGISTICS · Recuento de plataformas";
   document.body.classList.add("inf-mode");
   var app=document.querySelector(".app"); if(app) app.style.display="none";
   document.querySelectorAll(".modal").forEach(function(m){m.style.display="none";});
   var view=document.getElementById("informeView");
   view.style.display="";
-  view.innerHTML='<div class="inf-msg">Cargando informe…</div>';
+  view.innerHTML='<div class="inf-msg">Cargando recuento…</div>';
 
   var informe=null, selId=null, lastJson="";
-  var holly='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">'+
+  var holly='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">'+
     '<path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/>'+
     '<path d="M12 13 Q21 15 22 21 Q14 20 12 14 Z" fill="#106634"/>'+
     '<circle cx="11" cy="10" r="2.6" fill="#e30613" stroke="#fff"/>'+
     '<circle cx="14.5" cy="13.5" r="2.6" fill="#e30613" stroke="#fff"/>'+
     '<circle cx="11" cy="16.5" r="2.6" fill="#e30613" stroke="#fff"/></svg>';
-  var bauble='<svg width="30" height="47" viewBox="0 0 34 52" aria-hidden="true">'+
+  var bauble='<svg width="26" height="41" viewBox="0 0 34 52" aria-hidden="true">'+
     '<circle cx="17" cy="5" r="3.4" fill="none" stroke="#c9a227" stroke-width="1.6"/>'+
     '<line x1="17" y1="8.4" x2="17" y2="17" stroke="#b4a06e" stroke-width="1.6"/>'+
     '<rect x="10.5" y="17" width="13" height="6.5" rx="1.8" fill="#c9a227"/>'+
@@ -1468,45 +1507,51 @@ body.inf-mode{background:#ffffff}
     '<line x1="20" y1="17.8" x2="20" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/>'+
     '<ellipse cx="17" cy="37" rx="13.5" ry="13" fill="none" stroke="#e8c56a" stroke-width="1.8"/>'+
     '<circle cx="11.5" cy="31.5" r="2.2" fill="#ffcdcd"/></svg>';
+  var check='<span class="inf-check"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">'+
+    '<path d="M2 6.5 L4.8 9 L10 3" fill="none" stroke="#fff" stroke-width="2.2" '+
+    'stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 
   function subCargada(p){
-    if(p.fase==="descargada")return '<div class="inf-sub descargada">Descargada'+(p.camion?" · "+esc(p.camion):"")+'</div>';
-    if(p.fase==="descarga")return '<div class="inf-sub descarga">En descarga'+(p.camion?" · "+esc(p.camion):"")+'</div>';
-    if(p.camion)return '<div class="inf-sub asignada">Camión '+esc(p.camion)+'</div>';
+    var camion=limpiaMat(p.camion);
+    if(p.fase==="descargada")return '<div class="inf-sub descargada">Descargada'+(camion?" · "+esc(camion):"")+'</div>';
+    if(p.fase==="descarga")return '<div class="inf-sub descarga">En descarga'+(camion?" · "+esc(camion):"")+'</div>';
+    if(camion)return '<div class="inf-sub asignada">'+esc(camion)+'</div>';
     return '<div class="inf-sub pendiente">Sin asignar</div>';
   }
   function subVacia(p){
-    if(p.camion)return '<div class="inf-sub asignada">Camión '+esc(p.camion)+'</div>';
+    var camion=limpiaMat(p.camion);
+    if(camion)return '<div class="inf-sub asignada">'+esc(camion)+'</div>';
     return '<div class="inf-sub pendiente">Sin asignar</div>';
   }
-  function panelAccion(todas){
+  function barra(seleccionables){
     var p=null;
-    for(var i=0;i<todas.length;i++) if(todas[i].id===selId) p=todas[i];
+    for(var i=0;i<seleccionables.length;i++) if(seleccionables[i].id===selId) p=seleccionables[i];
     if(!p) return "";
     var esCargada=p.estado==="CARGADA";
-    var html='<div class="inf-accion"><div class="inf-kicker">Plataforma seleccionada · toca otra fila para cambiar</div>'+
-      '<div class="inf-pa-title">'+esc(p.matricula)+'</div>'+
-      '<div class="inf-pa-sub">'+(esCargada?"Cargada · "+esc(p.contenido||""):"Vacía")+'</div>';
+    var html='<div class="inf-bar"><div class="inf-bar-top">'+
+      '<span class="inf-bar-title">'+esc(limpiaMat(p.matricula))+'</span>'+
+      '<span class="inf-bar-sub">'+(esCargada?"Cargada · "+esc(p.contenido||""):"Vacía")+'</span></div>'+
+      '<div class="inf-bar-row">';
     if(p.camion){
-      html+='<div class="inf-chip">Camión <b>'+esc(p.camion)+'</b>'+
+      html+='<div class="inf-chip">Camión <b>'+esc(limpiaMat(p.camion))+'</b>'+
         '<button data-act="quitar" data-id="'+p.id+'">Quitar</button></div>';
     }else{
-      html+='<div class="inf-actions"><input id="inf-in" placeholder="Matrícula camión" '+
+      html+='<input id="inf-in" placeholder="Matrícula camión" '+
         'autocapitalize="characters" autocomplete="off">'+
-        '<button class="inf-btn inf-btn-blue" data-act="asignar" data-id="'+p.id+'">Asignar</button></div>';
+        '<button class="inf-btn inf-btn-blue" data-act="asignar" data-id="'+p.id+'">Asignar</button>';
     }
     if(esCargada){
       if(p.fase==="pendiente")
-        html+='<button class="inf-btn inf-btn-soft inf-btn-wide" data-act="descarga" data-id="'+p.id+'">En curso de descarga</button>';
+        html+='<button class="inf-btn inf-btn-soft" data-act="descarga" data-id="'+p.id+'">En descarga</button>';
       else if(p.fase==="descarga")
-        html+='<button class="inf-btn inf-btn-green inf-btn-wide" data-act="descargada" data-id="'+p.id+'">Marcar descargada</button>';
+        html+='<button class="inf-btn inf-btn-green" data-act="descargada" data-id="'+p.id+'">Descargada</button>';
       else
-        html+='<button class="inf-btn inf-btn-soft inf-btn-wide" data-act="reabrir" data-id="'+p.id+'">Descarga terminada · Reabrir</button>';
+        html+='<button class="inf-btn inf-btn-soft" data-act="reabrir" data-id="'+p.id+'">Reabrir</button>';
     }
-    return html+'</div>';
+    return html+'</div></div>';
   }
   function render(){
-    if(!informe){view.innerHTML='<div class="inf-msg">Este enlace no es válido o el informe ya no existe.</div>';return;}
+    if(!informe){view.innerHTML='<div class="inf-msg">Este enlace no es válido o el recuento ya no existe.</div>';return;}
     var plats=informe.plataformas||[];
     var cargadas=plats.filter(function(p){return p.estado==="CARGADA";});
     var vacias=plats.filter(function(p){return p.estado==="VACÍA";});
@@ -1518,18 +1563,22 @@ body.inf-mode{background:#ffffff}
     var fechaTxt=fecha.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
     fechaTxt=fechaTxt.charAt(0).toUpperCase()+fechaTxt.slice(1);
     function rowC(p,i){
-      return '<div class="inf-trow inf-g-carg'+(i%2?" alt":"")+(selId===p.id?" sel":"")+
+      var sel=selId===p.id;
+      return '<div class="inf-trow inf-g-carg'+(i%2?" alt":"")+(sel?" sel":"")+
         (p.fase==="descargada"?" done":"")+'" data-sel="'+p.id+'">'+
-        '<div><div class="inf-mat">'+esc(p.matricula)+'</div>'+subCargada(p)+'</div>'+
-        '<div class="inf-cont">'+esc(p.contenido||"")+'</div></div>';
+        '<div><div class="inf-mat">'+esc(limpiaMat(p.matricula))+'</div>'+subCargada(p)+'</div>'+
+        '<div class="inf-cont">'+esc(p.contenido||"")+'</div>'+(sel?check:'<span></span>')+'</div>';
     }
     function rowV(p,i){
-      return '<div class="inf-trow inf-g-vac'+(i%2?" alt":"")+(selId===p.id?" sel":"")+
-        '" data-sel="'+p.id+'"><div><div class="inf-mat">'+esc(p.matricula)+'</div>'+subVacia(p)+'</div></div>';
+      var sel=selId===p.id;
+      return '<div class="inf-trow inf-g-vac'+(i%2?" alt":"")+(sel?" sel":"")+
+        '" data-sel="'+p.id+'"><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">'+
+        '<span class="inf-mat">'+esc(limpiaMat(p.matricula))+'</span>'+subVacia(p)+'</div>'+
+        (sel?check:'<span></span>')+'</div>';
     }
     function rowA(p,i){
       return '<div class="inf-trow inf-g-aver'+(i%2?" alt":"")+'" style="cursor:default">'+
-        '<div class="inf-mat">'+esc(p.matricula)+'</div>'+
+        '<div class="inf-mat">'+esc(limpiaMat(p.matricula))+'</div>'+
         '<div class="inf-cont">'+esc(p.contenido||"")+'</div></div>';
     }
     view.innerHTML=
@@ -1544,20 +1593,20 @@ body.inf-mode{background:#ffffff}
       '<div class="inf-counter inf-c-aver"><span class="inf-dot"></span>AVERIADAS<span class="n">'+averiadas.length+'</span></div>'+
       '</div></div>'+
       '<div class="inf-cols"><div>'+
-      '<div class="inf-h2">Plataformas cargadas <span class="pill inf-p-carg">'+cargadas.length+'</span></div>'+
-      '<div class="inf-table"><div class="inf-thead inf-g-carg"><span>MATRÍCULA</span><span>CONTENIDO</span></div>'+
+      '<div class="inf-h2">Cargadas <span class="pill inf-p-carg">'+cargadas.length+'</span></div>'+
+      '<div class="inf-table"><div class="inf-thead inf-g-carg"><span>MATRÍCULA</span><span>CONTENIDO</span><span></span></div>'+
       cargadas.map(rowC).join("")+'</div></div>'+
-      '<div><div class="inf-h2">Plataformas vacías <span class="pill inf-p-vac">'+vacias.length+'</span></div>'+
-      '<div class="inf-table"><div class="inf-thead inf-g-vac"><span>MATRÍCULA</span></div>'+
+      '<div><div class="inf-h2">Vacías <span class="pill inf-p-vac">'+vacias.length+'</span></div>'+
+      '<div class="inf-table"><div class="inf-thead inf-g-vac"><span>MATRÍCULA</span><span></span></div>'+
       vacias.map(rowV).join("")+'</div></div></div>'+
       (averiadas.length?
-        '<div class="inf-h2">Plataformas averiadas <span class="pill inf-p-aver">'+averiadas.length+'</span></div>'+
+        '<div class="inf-h2">Averiadas <span class="pill inf-p-aver">'+averiadas.length+'</span></div>'+
         '<div class="inf-table"><div class="inf-thead inf-g-aver"><span>MATRÍCULA</span><span>DESCRIPCIÓN</span></div>'+
         averiadas.map(rowA).join("")+'</div>':"")+
-      panelAccion(seleccionables)+
       '<div class="inf-footer"><span>© 2026 XPO LOGISTICS — Informe interno</span>'+
       '<span class="link">CODE.COM</span><span>Página 1 de 1</span></div>'+
-      '<p class="inf-live"><span class="live-dot"></span>En directo · se actualiza solo</p>';
+      '<p class="inf-live"><span class="live-dot"></span>En directo · se actualiza solo</p>'+
+      barra(seleccionables);
     view.querySelectorAll("[data-sel]").forEach(function(r){
       r.addEventListener("click",function(){selId=r.getAttribute("data-sel");render();});
     });
@@ -1570,7 +1619,7 @@ body.inf-mode{background:#ffffff}
         var camion=p.camion||"", fase=p.fase||"pendiente";
         if(act==="asignar"){
           var inp=document.getElementById("inf-in");
-          var v=(inp.value||"").trim().toUpperCase();
+          var v=limpiaMat(inp.value||"");
           if(!v){inp.focus();return;}
           camion=v;
         }else if(act==="quitar"){camion="";}
@@ -1592,7 +1641,7 @@ body.inf-mode{background:#ffffff}
       if(force||j!==lastJson){informe=data;lastJson=j;render();}
     }).catch(function(err){
       console.error(err);
-      if(!informe) view.innerHTML='<div class="inf-msg">No se pudo cargar el informe.<br>Revisa tu conexión y recarga la página.</div>';
+      if(!informe) view.innerHTML='<div class="inf-msg">No se pudo cargar el recuento.<br>Revisa tu conexión y recarga la página.</div>';
     });
   }
   cargar(true);
@@ -1604,6 +1653,5 @@ body.inf-mode{background:#ffffff}
   },4000);
 })();
 </script>
-
 </body>
 </html>
