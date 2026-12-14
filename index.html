@@ -638,6 +638,10 @@ body.pantalla-notch .toast{top:0; border-radius:0 0 26px 26px}
 
 .toast .t-ico,.toast .t-txt{animation:tContenido .5s ease .18s both}
 @keyframes tContenido{from{opacity:0; transform:scale(.85)}to{opacity:1; transform:none}}
+
+/* Isla que se amplía más, como iOS */
+.toast{padding:14px 22px; font-size:15px; min-height:52px; border-radius:26px; gap:10px}
+.toast .t-ico svg{width:20px; height:20px}
 /* RESPONSIVE - registro: movil intacto, tablet y ordenador aprovechan pantalla */
 @media (max-width:380px){
   .app{padding-left:10px;padding-right:10px;gap:12px}
@@ -893,7 +897,7 @@ const toast=(m,type='default')=>{
     const wIni=isla?126:170, hIni=isla?37:30;
     el.animate([
       {width:wIni+'px',height:hIni+'px',opacity:'1'},
-      {width:(wFinal*1.04)+'px',height:(hFinal*1.12)+'px',opacity:'1',offset:.72},
+      {width:(wFinal*1.07)+'px',height:(hFinal*1.18)+'px',opacity:'1',offset:.72},
       {width:wFinal+'px',height:hFinal+'px',opacity:'1'}
     ],{duration:620,easing:'cubic-bezier(.32,.72,0,1)'});
   }
