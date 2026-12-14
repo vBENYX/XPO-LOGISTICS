@@ -2206,6 +2206,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   function abrirSecuencia(){
     clearTimeout(timerCierre);
     secuenciaAbierta=true;
+    scrollAncla=window.scrollY;
     capsula.classList.add("expandida");
     capPersona.setAttribute("aria-expanded","true");
     refrescarEstadosMenu();
@@ -2231,6 +2232,13 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   capPersona.addEventListener("click",function(){ secuenciaAbierta?cerrarSecuencia():abrirSecuencia(); });
   document.addEventListener("click",function(ev){ if(!ev.target.closest(".hdr-right")) cerrarSecuencia(); });
   document.addEventListener("keydown",function(ev){ if(ev.key==="Escape"&&secuenciaAbierta){ cerrarSecuencia(); capPersona.focus(); } });
+  /* Al hacer scroll, la cápsula se repliega a solo la personita */
+  var scrollAncla=window.scrollY;
+  window.addEventListener("scroll",function(){
+    var y=window.scrollY;
+    if(!secuenciaAbierta||document.querySelector(".modal.open,.admin-modal.abierto,.push-gate.abierto")){ scrollAncla=y; return; }
+    if(Math.abs(y-scrollAncla)>6) cerrarSecuencia();
+  },{passive:true});
   [pushBtn,$("menuOperario"),$("adminToggle")].forEach(function(f){ f.addEventListener("click",cerrarSecuencia); });
   $("menuOperario").addEventListener("click",function(){
     $("operarioModalInput").value=($("operarioInput").value||"").trim();
