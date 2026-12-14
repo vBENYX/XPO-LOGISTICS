@@ -1380,6 +1380,11 @@ body.inf-mode{background:#ffffff}
 .inf-xpo{color:#e30613}
 .inf-o{position:relative;display:inline-block}
 .inf-o svg{position:absolute;left:50%;top:-12px;transform:translateX(-50%);overflow:visible}
+
+body.navidad-viva .inf-o svg{transform-origin:50% 0;animation:inf-balanceo 3.4s ease-in-out infinite}
+@keyframes inf-balanceo{0%,100%{transform:translateX(-50%) rotate(-4deg)}50%{transform:translateX(-50%) rotate(4deg)}}
+body.navidad-viva .inf-code svg{transform-origin:50% 60%;animation:inf-acebo 4.2s ease-in-out infinite}
+@keyframes inf-acebo{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(5deg) scale(1.12)}}
 .inf-fecha{text-align:center;color:#86868b;font-size:10.5px;margin:1px 0 6px}
 .inf-counters{display:flex;gap:6px}
 .inf-counter{flex:1;border-radius:999px;padding:3.5px 8px;font-size:8.5px;font-weight:700;
@@ -1658,6 +1663,7 @@ body.inf-mode{background:#ffffff}
   if(!token) return;
   document.title="XPO LOGISTICS · Recuento de plataformas";
   document.body.classList.add("inf-mode");
+  setTimeout(function(){document.body.classList.add("navidad-viva");},3000);
   var app=document.querySelector(".app"); if(app) app.style.display="none";
   document.querySelectorAll(".modal").forEach(function(m){m.style.display="none";});
   var view=document.getElementById("informeView");
