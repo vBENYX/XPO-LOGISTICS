@@ -457,31 +457,52 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .aviso .a-act{flex:none;border:0;background:none;color:#64b5ff;font:inherit;font-size:15px;font-weight:600;padding:4px 2px 4px 6px;cursor:pointer}
 @media (min-width:700px){.aviso{bottom:24px}body.inf-mode .aviso{bottom:104px}}
 
-/* Cápsula grande: se agranda solo a lo largo, hacia la izquierda desde su ancla derecha, sin salir de la cabecera */
-.cap-msg{flex:none;width:0;min-width:0;opacity:0;overflow:hidden;white-space:nowrap;display:flex;flex-direction:column;justify-content:center;gap:1px;transform:translateX(8px);transition:opacity .45s ease,transform .6s cubic-bezier(.34,1.10,.64,1);pointer-events:none}
-.cap-msg b{font-size:17px;line-height:1.12;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
-.cap-msg span{font-size:13px;line-height:1.15;font-weight:550;color:var(--t2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.capsula.grande:not(.expandida){height:54px;padding:0 10px 0 4px;background:rgba(251,251,253,.85)}
+/* Cápsula grande: texto pequeñito y visible, justa a su contenido sin tapar el logo */
+.cap-msg{flex:none;width:0;min-width:0;opacity:0;overflow:hidden;white-space:nowrap;display:flex;flex-direction:column;justify-content:center;gap:0;transform:translateX(8px);transition:opacity .45s ease,transform .6s cubic-bezier(.34,1.10,.64,1);pointer-events:none}
+.cap-msg b{font-size:14px;line-height:1.15;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.cap-msg span{font-size:11px;line-height:1.15;font-weight:550;color:var(--t2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.capsula.grande:not(.expandida){width:176px;height:54px;padding:0 10px 0 4px;background:rgba(251,251,253,.85)}
 .capsula.grande:not(.expandida) .cap-msg{flex:1 1 auto;width:auto;opacity:1;transform:none;transition-delay:.14s}
 .capsula.grande:not(.expandida) .cap-persona-ico{width:50px;height:54px}
 .capsula.grande:not(.expandida) .cap-persona-svg{width:42px;height:42px}
-.capsula.grande:not(.expandida){width:196px}
-.capsula.saludo-grande:not(.expandida){width:212px}
-.capsula.guardando:not(.expandida){width:178px}
-.capsula.duplicada:not(.expandida){width:186px}
-.capsula.senala:not(.expandida){width:190px}
-.capsula.gorro:not(.expandida){width:198px}
-.capsula.descanso:not(.expandida),.capsula.sueno:not(.expandida){width:186px}
-.capsula.contador:not(.expandida){width:224px}
+.capsula.saludo-grande:not(.expandida){width:192px}
+.capsula.guardando:not(.expandida){width:172px}
+.capsula.duplicada:not(.expandida){width:180px}
+.capsula.senala:not(.expandida){width:176px}
+.capsula.gorro:not(.expandida){width:186px}
+.capsula.descanso:not(.expandida),.capsula.sueno:not(.expandida){width:176px}
+.capsula.contador:not(.expandida){width:208px;padding:0 8px 0 2px}
 .capsula.contador:not(.expandida) .cap-msg{display:none}
-.capsula.contador:not(.expandida) .cap-persona-ico{width:46px}
-.capsula.contador:not(.expandida) .cap-persona-svg{width:42px;height:42px}
-.cap-stats{display:none;flex:1 1 auto;min-width:0;grid-template-columns:auto auto;align-content:center;justify-content:start;column-gap:14px;row-gap:3px;padding-right:2px;pointer-events:none}
+.capsula.contador:not(.expandida) .cap-persona-ico{width:40px}
+.capsula.contador:not(.expandida) .cap-persona-svg{width:36px;height:36px}
+.cap-stats{display:none;flex:1 1 auto;min-width:0;grid-template-columns:auto auto;align-content:center;justify-content:start;column-gap:8px;row-gap:2px;padding-right:2px;pointer-events:none}
+.cap-stat{display:flex;flex-direction:row;align-items:baseline;gap:3px;min-width:0;white-space:nowrap}
+.cap-stat small{font-size:10px;line-height:1.1;font-weight:650;color:var(--t2);white-space:nowrap}
+@media (max-width:430px){
+.capsula.grande:not(.expandida){width:162px}
+.capsula.saludo-grande:not(.expandida){width:174px}
+.capsula.guardando:not(.expandida){width:158px}
+.capsula.duplicada:not(.expandida){width:166px}
+.capsula.senala:not(.expandida){width:162px}
+.capsula.gorro:not(.expandida){width:170px}
+.capsula.descanso:not(.expandida),.capsula.sueno:not(.expandida){width:162px}
+.capsula.contador:not(.expandida){width:198px}
+.cap-msg b{font-size:13.5px}.cap-msg span{font-size:11px}
+}
+@media (max-width:360px){
+.capsula.grande:not(.expandida){width:148px}
+.capsula.saludo-grande:not(.expandida){width:156px}
+.capsula.guardando:not(.expandida){width:146px}
+.capsula.duplicada:not(.expandida){width:152px}
+.capsula.senala:not(.expandida){width:150px}
+.capsula.gorro:not(.expandida){width:156px}
+.capsula.descanso:not(.expandida),.capsula.sueno:not(.expandida){width:148px}
+.capsula.contador:not(.expandida){width:188px}
+.cap-msg span{display:none}
+}
 .capsula.contador:not(.expandida) .cap-stats{display:grid;animation:capStatsIn .55s cubic-bezier(.34,1.10,.64,1) both}
 @keyframes capStatsIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
-.cap-stat{display:flex;flex-direction:row;align-items:baseline;gap:5px;min-width:0;white-space:nowrap}
-.cap-stat b{font-size:20px;line-height:1.02;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.cap-stat small{font-size:12px;line-height:1.12;font-weight:650;color:var(--t2);white-space:nowrap}
+.cap-stat b{font-size:18px;line-height:1.02;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .cap-stat.c b{color:#248A3D}.cap-stat.v b{color:#007AFF}.cap-stat.a b{color:#B25E00}.cap-stat.t b{color:var(--t1)}
 /* Pose fija bonita + un detalle sutil: nada de manos ni brazos moviéndose */
 .capsula.saludo-grande:not(.expandida) .cap-cabeza{animation:capAsiente 2.6s ease-in-out infinite}
@@ -519,7 +540,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .cap-pompon{transform-box:view-box;transform-origin:19.9px 4.6px}
 .capsula.gorro:not(.expandida) .cap-pompon{animation:capPompon 2.8s ease-in-out infinite}
 @keyframes capPompon{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-@media (max-height:500px) and (orientation:landscape){.hdr-right{width:54px;height:42px}.capsula.grande:not(.expandida){height:46px}.cap-msg b{font-size:16px}.cap-msg span{font-size:12.5px}.cap-stat small{font-size:11.5px}.capsula.grande:not(.expandida) .cap-persona-ico{width:44px;height:46px}.capsula.grande:not(.expandida) .cap-persona-svg{width:36px;height:36px}.capsula.contador:not(.expandida) .cap-persona-svg{width:36px;height:36px}.cap-stat b{font-size:18px}.cap-stat{min-width:48px}.aviso{bottom:calc(env(safe-area-inset-bottom) + 10px);min-height:42px;padding-top:8px;padding-bottom:8px}body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 92px)}}
+@media (max-height:500px) and (orientation:landscape){.hdr-right{width:54px;height:42px}.capsula.grande:not(.expandida){height:46px}.cap-msg b{font-size:13px}.cap-msg span{font-size:10.5px}.capsula.grande:not(.expandida) .cap-persona-ico{width:44px;height:46px}.capsula.grande:not(.expandida) .cap-persona-svg{width:36px;height:36px}.capsula.contador:not(.expandida) .cap-persona-svg{width:32px;height:32px}.cap-stat b{font-size:17px}.aviso{bottom:calc(env(safe-area-inset-bottom) + 10px);min-height:42px;padding-top:8px;padding-bottom:8px}body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 92px)}}
 .btn-guardado{background:#34C759 !important;color:#fff !important;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn-guardado svg{width:17px;height:17px}
 .btn-guardado path{stroke-dasharray:20;stroke-dashoffset:20;animation:holdTick .45s cubic-bezier(.32,.72,0,1) .05s forwards}
@@ -2419,7 +2440,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   }
   if(!sinMovimiento) programarReloj();
 
-  /* Cápsula grande con mensajes: se agranda solo a lo largo dentro de la cabecera */
+  /* Cápsula grande con texto pequeñito: justa a su contenido, sin tapar el logo */
   var ultimaActividad=Date.now(), saludoHecho=false, contadorVisto=false, proximoContador=Date.now()+35000, proximoGorro=Date.now()+150000, cafeEnEsteReposo=false, dupAvisada="";
   ["pointerdown","keydown","input","focusin"].forEach(function(ev){ document.addEventListener(ev,function(){ ultimaActividad=Date.now(); cafeEnEsteReposo=false; if(capsula.classList.contains("sueno")||capsula.classList.contains("descanso")) cerrarGrande(); },{passive:true}); });
   var ultimoScrollY=window.scrollY;
