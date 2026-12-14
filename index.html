@@ -615,7 +615,7 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 @media (max-width:680px){ .w-k{font-size:11px; margin-bottom:4px} .w-v{font-size:22px} }
 
 /* Isla dinamica: pastilla negra que nace sobre la isla del iPhone y se expande */
-.toast{top:calc(env(safe-area-inset-top) - 38px); bottom:auto; min-height:37px; background:#000; backdrop-filter:none; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif; font-size:13.5px; font-weight:600; padding:8px 18px; box-shadow:0 10px 30px rgba(0,0,0,.28); transform:translateX(-50%) scale(.55); transform-origin:center top; transition:transform .55s cubic-bezier(.34,1.35,.64,1),opacity .3s ease; white-space:nowrap}
+.toast{top:max(11px, calc(env(safe-area-inset-top) - 38px)); bottom:auto; min-height:37px; background:#000; backdrop-filter:none; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif; font-size:13.5px; font-weight:600; padding:8px 18px; box-shadow:0 10px 30px rgba(0,0,0,.28); transform:translateX(-50%) scale(.55); transform-origin:center top; transition:transform .55s cubic-bezier(.34,1.35,.64,1),opacity .3s ease; white-space:nowrap}
 .toast::before{display:none}
 .toast.show{transform:translateX(-50%) scale(1)}
 .toast.error,.toast.warn{background:#000}
