@@ -656,7 +656,15 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 @media (max-height:500px) and (orientation:landscape){.capsula.reloj:not(.expandida){width:96px;padding:0 7px}.capsula.reloj:not(.expandida) .cap-tiempo{width:40px;font-size:12px}}
 @media (min-width:700px) and (min-height:501px){.capsula.reloj:not(.expandida){width:110px;padding:0 9px}.capsula.reloj:not(.expandida) .cap-tiempo{width:48px;font-size:13.5px}}
 @media (min-width:1024px) and (min-height:501px){.capsula.reloj:not(.expandida){width:116px}.capsula.reloj:not(.expandida) .cap-tiempo{width:50px;font-size:14px}}
-@media (prefers-reduced-motion:reduce){.capsula .cap-persona-svg{width:26px;height:26px}.capsula,.capsula .cap-btn,.capsula .cap-btn svg,.capsula .cap-btn::before,.cap-cabeza,.cap-hombros,.cap-teclado,.cap-puntos,.cap-celebra,.cap-senal,.cap-zzz,.cap-gorro,.cap-estrella,.cap-sobre,.cap-escudo,.cap-nube,.cap-gafas,.cap-sol,.cap-flor,.cap-hoja,.cap-copo,.cap-aviso,.cap-pack,.cap-tiempo{transition:opacity .2s ease}}
+/* Nombre del operario: pequeñito SF Pro junto a la personita fija; la cápsula se alarga solo lo que pide el nombre */
+.cap-nombre{flex:none;width:0;margin-right:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;opacity:0;pointer-events:none;font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--t1);transition:width .65s cubic-bezier(.34,1.10,.64,1),margin .65s cubic-bezier(.34,1.10,.64,1),opacity .45s ease}
+.capsula.con-nombre:not(.expandida){padding:0 8px}
+.capsula.con-nombre:not(.expandida) .cap-nombre{width:var(--cap-nombre-w,56px);margin-right:2px;opacity:1;transition-delay:0s,0s,.18s}
+.capsula.con-nombre:not(.expandida) .cap-persona-svg{width:30px;height:30px}
+@media (max-height:500px) and (orientation:landscape){.capsula.con-nombre:not(.expandida){padding:0 7px}.capsula.con-nombre:not(.expandida) .cap-persona-svg{width:28px;height:28px}}
+@media (min-width:700px) and (min-height:501px){.capsula.con-nombre:not(.expandida){padding:0 9px}.capsula.con-nombre:not(.expandida) .cap-persona-svg{width:32px;height:32px}}
+@media (min-width:1024px) and (min-height:501px){.capsula.con-nombre:not(.expandida) .cap-persona-svg{width:33px;height:33px}}
+@media (prefers-reduced-motion:reduce){.capsula .cap-persona-svg{width:26px;height:26px}.capsula,.capsula .cap-btn,.capsula .cap-btn svg,.capsula .cap-btn::before,.cap-cabeza,.cap-hombros,.cap-teclado,.cap-puntos,.cap-celebra,.cap-senal,.cap-zzz,.cap-gorro,.cap-estrella,.cap-sobre,.cap-escudo,.cap-nube,.cap-gafas,.cap-sol,.cap-flor,.cap-hoja,.cap-copo,.cap-aviso,.cap-pack,.cap-tiempo,.cap-nombre{transition:opacity .2s ease}}
 .admin-modal{position:fixed;inset:0;z-index:180;display:none;align-items:flex-end;justify-content:center}
 .admin-modal.abierto{display:flex}
 .admin-modal .bg{position:absolute;inset:0;background:rgba(0,0,0,.32);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);animation:fadeIn .3s ease both}
@@ -734,7 +742,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
       <input type="hidden" id="operarioInput"/>
       <div class="capsula" id="capsula">
         <button class="cap-btn cap-lado cap-campana" id="pushBtn" type="button" aria-label="Notificaciones" aria-hidden="true" tabindex="-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.4" r="1.5"/><path d="M12 5.6c-3.7 0-6.1 2.8-6.1 6.5v2.8c0 1.5-.5 2.6-1.6 3.9-.3.4 0 1 .5 1h14.4c.5 0 .8-.6.5-1-1.1-1.3-1.6-2.4-1.6-3.9v-2.8c0-3.7-2.4-6.5-6.1-6.5Z"/><path d="M9.5 20.9a2.6 2.6 0 0 0 5 0Z"/></svg></button>
-        <span class="cap-tiempo" id="capTiempo" aria-hidden="true"></span><button class="cap-btn cap-persona-ico" id="menuOperario" type="button" aria-label="Operario. Tocar para mostrar notificaciones y administrador" aria-expanded="false"><svg class="cap-persona-svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="cap-hombros" d="M12 13.4c-4.5 0-8 3-8 6.7 0 .5.4.9.9.9h14.2c.5 0 .9-.4.9-.9 0-3.7-3.5-6.7-8-6.7Z"/><circle class="cap-cabeza" cx="12" cy="7.6" r="4.6"/><g class="cap-teclado"><rect x="2.8" y="18.7" width="18.4" height="4" rx="2" fill="rgba(118,118,128,.35)"/><circle class="cap-tecla" cx="8" cy="20.7" r="1.05" fill="#fff"/><circle class="cap-tecla t2" cx="12" cy="20.7" r="1.05" fill="#fff"/><circle class="cap-tecla t3" cx="16" cy="20.7" r="1.05" fill="#fff"/></g><g class="cap-puntos" fill="#007AFF"><circle cx="7.6" cy="1.7" r="1.25"/><circle cx="12" cy="1.1" r="1.25"/><circle cx="16.4" cy="1.7" r="1.25"/></g><g class="cap-celebra"><circle class="cap-confeti" cx="4.2" cy="6" r="1.15" fill="#34C759"/><circle class="cap-confeti c2" cx="19.8" cy="5.2" r="1.15" fill="#FF9500"/><rect class="cap-confeti c3" x="3.2" y="10.6" width="2" height="2" rx=".6" fill="#007AFF"/><rect class="cap-confeti c4" x="19" y="10.2" width="2" height="2" rx=".6" fill="#FF3B30"/></g><g class="cap-senal"><path d="M17.2 15.6l3 3 3-3" fill="none" stroke="#007AFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cap-zzz" fill="#007AFF" font-family="inherit" font-weight="700"><text x="16.6" y="6.4" font-size="4.6">Z</text><text x="19.6" y="3.6" font-size="3.4" opacity=".7">Z</text></g><g class="cap-aviso" fill="#FF9500"><rect x="17.4" y="2.2" width="3" height="7.4" rx="1.5"/><circle cx="18.9" cy="12.2" r="1.7"/></g><g class="cap-gorro"><path d="M6.6 5.8C7.6 2.2 11.2.4 14.9 1c2.6.5 4.6 2.3 5.2 4.8-2.8-1.1-5.8-1.6-8.8-1.4-1.8.1-3.4.6-4.7 1.4Z" fill="#e30613"/><circle class="cap-pompon" cx="19.9" cy="6" r="1.8" fill="#fff"/><rect x="6" y="5" width="12.6" height="2.6" rx="1.3" fill="#fff"/></g><g class="cap-estrella"><path d="M19.6 1.6l1.1 2.4 2.6.3-1.9 1.8.5 2.6-2.3-1.3-2.3 1.3.5-2.6-1.9-1.8 2.6-.3Z" fill="#FFCC00"/></g><g class="cap-sobre"><rect x="15.8" y="3.4" width="7.6" height="5.4" rx="1.2" fill="#007AFF"/><path d="M16.4 4.2l3.4 2.6 3.4-2.6" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cap-escudo"><path d="M19.6 1.8l3.6 1.3v2.8c0 2.2-1.5 3.7-3.6 4.4-2.1-.7-3.6-2.2-3.6-4.4V3.1Z" fill="#34C759"/><path d="M17.9 5.9l1.2 1.2 2.2-2.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cap-nube"><path d="M8.4 8.6a3 3 0 0 1 .6-5.9 4.2 4.2 0 0 1 8 .8 2.9 2.9 0 0 1-.4 5.1Z" fill="#8E8E93" transform="translate(4.6,-1.6)"/><path d="M15.4 1.8l7.4 7.4" stroke="#FF3B30" stroke-width="1.8" stroke-linecap="round"/></g><g class="cap-gafas"><rect x="5.6" y="6.2" width="5.4" height="3.2" rx="1.6" fill="#1c1c1e"/><rect x="13" y="6.2" width="5.4" height="3.2" rx="1.6" fill="#1c1c1e"/><rect x="10.8" y="7.1" width="2.4" height="1.1" rx=".55" fill="#1c1c1e"/></g><g class="cap-sol" stroke="#FF9500" stroke-width="1.5" stroke-linecap="round"><circle cx="19.8" cy="4.6" r="2.2" fill="#FFCC00" stroke="none"/><path d="M19.8 1v.9M19.8 7.3v.9M16.2 4.6h.9M22.5 4.6h.9M17.3 2.1l.6.6M21.7 6.5l.6.6M22.3 2.1l-.6.6M17.9 6.5l-.6.6"/></g><g class="cap-flor"><circle cx="19.6" cy="2.6" r="1.5" fill="#FF6482"/><circle cx="17.9" cy="4.4" r="1.5" fill="#FF6482"/><circle cx="21.3" cy="4.4" r="1.5" fill="#FF6482"/><circle cx="18.6" cy="6.4" r="1.5" fill="#FF6482"/><circle cx="20.6" cy="6.4" r="1.5" fill="#FF6482"/><circle cx="19.6" cy="4.6" r="1.3" fill="#FFCC00"/><path d="M19.6 7.6v3.2" stroke="#34C759" stroke-width="1.4" stroke-linecap="round"/></g><g class="cap-hoja"><path d="M22.6 1.8c-4.4-.4-7.4 2.2-7.8 6.6 4.4.4 7.4-2.2 7.8-6.6Z" fill="#FF9500"/><path d="M15.6 9.4C17.4 6.6 19.6 4.4 22 2.6" fill="none" stroke="#B25E00" stroke-width="1.2" stroke-linecap="round"/></g><g class="cap-copo" stroke="#64B5FF" stroke-width="1.5" stroke-linecap="round"><path d="M19.6 1.6v7M16.6 3.3l6 3.6M22.6 3.3l-6 3.6"/></g></svg><span class="cap-pack" id="capPack" aria-hidden="true"></span></button>        <button class="cap-btn cap-lado cap-llave" id="adminToggle" type="button" aria-label="Administrador" aria-hidden="true" tabindex="-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l7.8 2.8v6c0 4.7-3.2 7.9-7.8 9.4C7.4 19.7 4.2 16.5 4.2 11.8v-6L12 3Z"/><path d="M8.7 12.1l2.3 2.3 4.4-4.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="cap-tiempo" id="capTiempo" aria-hidden="true"></span><span class="cap-nombre" id="capNombre" aria-hidden="true"></span><button class="cap-btn cap-persona-ico" id="menuOperario" type="button" aria-label="Operario. Tocar para mostrar notificaciones y administrador" aria-expanded="false"><svg class="cap-persona-svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="cap-hombros" d="M12 13.4c-4.5 0-8 3-8 6.7 0 .5.4.9.9.9h14.2c.5 0 .9-.4.9-.9 0-3.7-3.5-6.7-8-6.7Z"/><circle class="cap-cabeza" cx="12" cy="7.6" r="4.6"/><g class="cap-teclado"><rect x="2.8" y="18.7" width="18.4" height="4" rx="2" fill="rgba(118,118,128,.35)"/><circle class="cap-tecla" cx="8" cy="20.7" r="1.05" fill="#fff"/><circle class="cap-tecla t2" cx="12" cy="20.7" r="1.05" fill="#fff"/><circle class="cap-tecla t3" cx="16" cy="20.7" r="1.05" fill="#fff"/></g><g class="cap-puntos" fill="#007AFF"><circle cx="7.6" cy="1.7" r="1.25"/><circle cx="12" cy="1.1" r="1.25"/><circle cx="16.4" cy="1.7" r="1.25"/></g><g class="cap-celebra"><circle class="cap-confeti" cx="4.2" cy="6" r="1.15" fill="#34C759"/><circle class="cap-confeti c2" cx="19.8" cy="5.2" r="1.15" fill="#FF9500"/><rect class="cap-confeti c3" x="3.2" y="10.6" width="2" height="2" rx=".6" fill="#007AFF"/><rect class="cap-confeti c4" x="19" y="10.2" width="2" height="2" rx=".6" fill="#FF3B30"/></g><g class="cap-senal"><path d="M17.2 15.6l3 3 3-3" fill="none" stroke="#007AFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cap-zzz" fill="#007AFF" font-family="inherit" font-weight="700"><text x="16.6" y="6.4" font-size="4.6">Z</text><text x="19.6" y="3.6" font-size="3.4" opacity=".7">Z</text></g><g class="cap-aviso" fill="#FF9500"><rect x="17.4" y="2.2" width="3" height="7.4" rx="1.5"/><circle cx="18.9" cy="12.2" r="1.7"/></g><g class="cap-gorro"><path d="M6.6 5.8C7.6 2.2 11.2.4 14.9 1c2.6.5 4.6 2.3 5.2 4.8-2.8-1.1-5.8-1.6-8.8-1.4-1.8.1-3.4.6-4.7 1.4Z" fill="#e30613"/><circle class="cap-pompon" cx="19.9" cy="6" r="1.8" fill="#fff"/><rect x="6" y="5" width="12.6" height="2.6" rx="1.3" fill="#fff"/></g><g class="cap-estrella"><path d="M19.6 1.6l1.1 2.4 2.6.3-1.9 1.8.5 2.6-2.3-1.3-2.3 1.3.5-2.6-1.9-1.8 2.6-.3Z" fill="#FFCC00"/></g><g class="cap-sobre"><rect x="15.8" y="3.4" width="7.6" height="5.4" rx="1.2" fill="#007AFF"/><path d="M16.4 4.2l3.4 2.6 3.4-2.6" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cap-escudo"><path d="M19.6 1.8l3.6 1.3v2.8c0 2.2-1.5 3.7-3.6 4.4-2.1-.7-3.6-2.2-3.6-4.4V3.1Z" fill="#34C759"/><path d="M17.9 5.9l1.2 1.2 2.2-2.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cap-nube"><path d="M8.4 8.6a3 3 0 0 1 .6-5.9 4.2 4.2 0 0 1 8 .8 2.9 2.9 0 0 1-.4 5.1Z" fill="#8E8E93" transform="translate(4.6,-1.6)"/><path d="M15.4 1.8l7.4 7.4" stroke="#FF3B30" stroke-width="1.8" stroke-linecap="round"/></g><g class="cap-gafas"><rect x="5.6" y="6.2" width="5.4" height="3.2" rx="1.6" fill="#1c1c1e"/><rect x="13" y="6.2" width="5.4" height="3.2" rx="1.6" fill="#1c1c1e"/><rect x="10.8" y="7.1" width="2.4" height="1.1" rx=".55" fill="#1c1c1e"/></g><g class="cap-sol" stroke="#FF9500" stroke-width="1.5" stroke-linecap="round"><circle cx="19.8" cy="4.6" r="2.2" fill="#FFCC00" stroke="none"/><path d="M19.8 1v.9M19.8 7.3v.9M16.2 4.6h.9M22.5 4.6h.9M17.3 2.1l.6.6M21.7 6.5l.6.6M22.3 2.1l-.6.6M17.9 6.5l-.6.6"/></g><g class="cap-flor"><circle cx="19.6" cy="2.6" r="1.5" fill="#FF6482"/><circle cx="17.9" cy="4.4" r="1.5" fill="#FF6482"/><circle cx="21.3" cy="4.4" r="1.5" fill="#FF6482"/><circle cx="18.6" cy="6.4" r="1.5" fill="#FF6482"/><circle cx="20.6" cy="6.4" r="1.5" fill="#FF6482"/><circle cx="19.6" cy="4.6" r="1.3" fill="#FFCC00"/><path d="M19.6 7.6v3.2" stroke="#34C759" stroke-width="1.4" stroke-linecap="round"/></g><g class="cap-hoja"><path d="M22.6 1.8c-4.4-.4-7.4 2.2-7.8 6.6 4.4.4 7.4-2.2 7.8-6.6Z" fill="#FF9500"/><path d="M15.6 9.4C17.4 6.6 19.6 4.4 22 2.6" fill="none" stroke="#B25E00" stroke-width="1.2" stroke-linecap="round"/></g><g class="cap-copo" stroke="#64B5FF" stroke-width="1.5" stroke-linecap="round"><path d="M19.6 1.6v7M16.6 3.3l6 3.6M22.6 3.3l-6 3.6"/></g></svg><span class="cap-pack" id="capPack" aria-hidden="true"></span></button>        <button class="cap-btn cap-lado cap-llave" id="adminToggle" type="button" aria-label="Administrador" aria-hidden="true" tabindex="-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l7.8 2.8v6c0 4.7-3.2 7.9-7.8 9.4C7.4 19.7 4.2 16.5 4.2 11.8v-6L12 3Z"/><path d="M8.7 12.1l2.3 2.3 4.4-4.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
   </header></div>
@@ -1005,8 +1013,9 @@ const toast=(m,type='default',action=null)=>{
   el.addEventListener('pointerup',fin); el.addEventListener('pointercancel',fin);
 })();
 let guardadoTimer=null;
-function confirmarGuardado(mat){
-  if(window.personaGuardada) personaGuardada(mat);
+function confirmarGuardado(mat,primera){
+  if(primera&&window.personaSaludo) personaSaludo();
+  else if(window.personaGuardada) personaGuardada(mat);
   const b=$('toS2'); if(!b) return;
   clearTimeout(guardadoTimer);
   b.classList.add('btn-guardado');
@@ -1103,10 +1112,11 @@ function handleNewRecord(rec){
   commitRecord(rec);
 }
 function commitRecord(rec){
+  const hoy=new Date(); const primeraHoy=!data.some(d=>{ const f=new Date(d.iso); return f.getFullYear()===hoy.getFullYear()&&f.getMonth()===hoy.getMonth()&&f.getDate()===hoy.getDate(); });
   data.push(rec); save(); saveLastReg(); triggerBadgeEffect(rec.estado);
   $('matriculaInput').value=''; $('contenidoInput').value=''; $('charCount').textContent='0 / 120'; curMat=''; curEst='';
   document.querySelectorAll('.state').forEach(c=>c.classList.remove('selected'));
-  try{ localStorage.removeItem(DRAFT); }catch{} render(); showStep(1); confirmarGuardado(rec.matricula); updateDupHint();
+  try{ localStorage.removeItem(DRAFT); }catch{} render(); showStep(1); confirmarGuardado(rec.matricula,primeraHoy); updateDupHint();
 }
 let pickTimer=null;
 function pickEst(est){ clearTimeout(pickTimer); curEst=est; $('statesRow').dataset.sel=['CARGADA','VACÍA','AVERIADA'].indexOf(est); document.querySelectorAll('.state').forEach(c=>{ c.classList.toggle('selected', c.dataset.est===est); c.setAttribute('aria-pressed', c.dataset.est===est?'true':'false'); }); $('estadoDisplay').textContent=est; if(navigator.vibrate) navigator.vibrate(12); if(est==='VACÍA'){ const rec={id:Date.now()+Math.random(), matricula:curMat, estado:'VACÍA', contenido:'', timestamp:hour(), iso:new Date().toISOString()}; handleNewRecord(rec); return; } pickTimer=setTimeout(()=>{ if(curMat&&curEst===est) showStep(3); }, 180); }
@@ -2317,14 +2327,14 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   var buscandoTimer=null, pensandoTimer=null, celebrandoTimer=null, campoBusqueda=null;
   var momentoTimer=null, momentoClase="";
   function cerrarMomento(){ clearTimeout(momentoTimer); var habia=!!momentoClase; if(momentoClase) capsula.classList.remove(momentoClase); if(!capsula.classList.contains("sin-conexion")) capsula.classList.remove("alarga"); momentoClase=""; if(habia&&!secuenciaAbierta){ if(campoActivo) capsula.classList.add("tecleando"); else if(campoBusqueda) capsula.classList.add("buscando"); } }
-  function personaQuieta(){ cerrarMomento(); capsula.classList.remove("tecleando","reloj","buscando","pensando","celebrando"); }
+  function personaQuieta(){ cerrarMomento(); cerrarNombre(); capsula.classList.remove("tecleando","reloj","buscando","pensando","celebrando"); }
   capsula.addEventListener("pointerdown",function(){ ultimaActividad=Date.now(); personaQuieta(); clearTimeout(tecleoTimer); clearTimeout(relojFin); clearTimeout(buscandoTimer); clearTimeout(celebrandoTimer); });
   function empezarTecleo(){
     ultimoTecleo=Date.now();
     if(sinMovimiento||secuenciaAbierta||document.querySelector(".push-gate.abierto")) return;
     if(capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")) return;
     clearTimeout(relojFin); clearTimeout(tecleoTimer);
-    cerrarMomento(); capsula.classList.remove("reloj","buscando");
+    cerrarMomento(); cerrarNombre(); capsula.classList.remove("reloj","buscando");
     capsula.classList.add("tecleando");
   }
   ["matriculaInput","contenidoInput","editMatricula","editContenido"].forEach(function(id){
@@ -2347,7 +2357,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     if(sinMovimiento||secuenciaAbierta||document.querySelector(".push-gate.abierto")) return;
     if(capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")) return;
     clearTimeout(relojFin); clearTimeout(buscandoTimer);
-    cerrarMomento(); capsula.classList.remove("reloj","tecleando");
+    cerrarMomento(); cerrarNombre(); capsula.classList.remove("reloj","tecleando");
     capsula.classList.add("buscando");
   }
   (function(){
@@ -2367,7 +2377,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     if(!activo){ capsula.classList.remove("pensando"); return; }
     if(secuenciaAbierta) return;
     clearTimeout(relojFin); clearTimeout(celebrandoTimer);
-    capsula.classList.remove("reloj","tecleando","buscando","celebrando");
+    cerrarNombre(); capsula.classList.remove("reloj","tecleando","buscando","celebrando");
     capsula.classList.add("pensando");
     pensandoTimer=setTimeout(function(){ capsula.classList.remove("pensando"); },30000);
   };
@@ -2375,7 +2385,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   window.personaCelebra=function(){
     if(sinMovimiento||secuenciaAbierta) return;
     clearTimeout(pensandoTimer); clearTimeout(relojFin); clearTimeout(celebrandoTimer);
-    capsula.classList.remove("pensando","reloj","tecleando","buscando");
+    cerrarNombre(); capsula.classList.remove("pensando","reloj","tecleando","buscando");
     capsula.classList.remove("celebrando"); void capsula.offsetWidth;
     capsula.classList.add("celebrando");
     celebrandoTimer=setTimeout(function(){
@@ -2418,7 +2428,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   }
   function mostrarReloj(){
     if(sinMovimiento) return;
-    if(document.hidden||secuenciaAbierta||capsula.classList.contains("sin-operario")||capsula.classList.contains("tecleando")||capsula.classList.contains("buscando")||capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")||momentoClase||campoActivo||campoBusqueda||Date.now()-ultimoTecleo<20000||document.querySelector(".modal.open,.admin-modal.abierto,.push-gate.abierto")){
+    if(document.hidden||secuenciaAbierta||capsula.classList.contains("sin-operario")||capsula.classList.contains("tecleando")||capsula.classList.contains("buscando")||capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")||capsula.classList.contains("con-nombre")||momentoClase||campoActivo||campoBusqueda||Date.now()-ultimoTecleo<20000||document.querySelector(".modal.open,.admin-modal.abierto,.push-gate.abierto")){
       clearTimeout(relojTimer);
       relojTimer=setTimeout(mostrarReloj, relojVisto?240000+Math.random()*120000:15000);
       return;
@@ -2434,18 +2444,69 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   }
   if(!sinMovimiento) programarReloj();
 
+  /* Nombre del operario: sale al abrir si ya hay nombre y luego de vez en cuando en reposo */
+  var nombreTimer=null, nombreFin=null, nombreVisto=false;
+  function cerrarNombre(){ clearTimeout(nombreFin); capsula.classList.remove("con-nombre"); capsula.style.width=""; }
+  function nombreOperario(){
+    var el=$("operarioInput"), v=el?(el.value||"").trim():"";
+    if(!v){ try{v=(localStorage.getItem("xpo-operario")||"").trim();}catch(e){} }
+    return v;
+  }
+  function programarNombre(primera){
+    clearTimeout(nombreTimer);
+    nombreTimer=setTimeout(mostrarNombre, primera?6000:300000+Math.random()*120000);
+  }
+  function mostrarNombre(saludo){
+    if(sinMovimiento) return;
+    if(saludo){ if(document.hidden||secuenciaAbierta||document.querySelector(".modal.open,.admin-modal.abierto,.push-gate.abierto")) return; cerrarMomento(); capsula.classList.remove("tecleando","buscando","reloj"); }
+    else if(document.hidden||secuenciaAbierta||capsula.classList.contains("tecleando")||capsula.classList.contains("buscando")||capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")||capsula.classList.contains("reloj")||momentoClase||campoActivo||campoBusqueda||Date.now()-ultimoTecleo<20000||document.querySelector(".modal.open,.admin-modal.abierto,.push-gate.abierto")){
+      clearTimeout(nombreTimer);
+      nombreTimer=setTimeout(mostrarNombre, nombreVisto?300000+Math.random()*120000:15000);
+      return;
+    }
+    var nombre=nombreOperario();
+    if(!nombre){ if(!saludo){ clearTimeout(nombreTimer); nombreTimer=setTimeout(mostrarNombre,60000); } return; }
+    var texto=saludo?("Hola, "+nombre.split(/\s+/)[0]):nombre;
+    var el=$("capNombre"); if(!el) return;
+    var paisaje=window.matchMedia("(max-height:500px) and (orientation:landscape)").matches;
+    var tablet=window.matchMedia("(min-width:700px) and (min-height:501px)").matches;
+    var escritorio=window.matchMedia("(min-width:1024px) and (min-height:501px)").matches;
+    var base=paisaje?12:(escritorio?14:(tablet?13.5:13));
+    var fs=texto.length<=8?base:(texto.length<=11?base-.5:(texto.length<=14?base-1:base-2));
+    el.textContent=texto;
+    var lienzo=mostrarNombre.lienzo||(mostrarNombre.lienzo=document.createElement("canvas").getContext("2d"));
+    var tope=saludo?(paisaje?88:(escritorio?108:(tablet?104:96))):(paisaje?72:(escritorio?92:(tablet?88:80)));
+    var medir=function(){ lienzo.font="600 "+fs+"px -apple-system,BlinkMacSystemFont,\"SF Pro Text\",Inter,system-ui,sans-serif"; return Math.ceil(lienzo.measureText(texto).width)+2; };
+    var anchoNombre=medir();
+    while(anchoNombre>tope&&fs>9.5){ fs-=.5; anchoNombre=medir(); }
+    el.style.fontSize=fs+"px";
+    anchoNombre=Math.min(tope,anchoNombre);
+    el.style.setProperty("--cap-nombre-w",anchoNombre+"px");
+    var btn=escritorio?42:(tablet?40:(paisaje?36:38));
+    var pad=paisaje?14:16;
+    capsula.style.width=(pad+anchoNombre+2+btn)+"px";
+    nombreVisto=true;
+    programarNombre(false);
+    capsula.classList.add("con-nombre");
+    clearTimeout(nombreFin);
+    nombreFin=setTimeout(cerrarNombre,saludo?4500:4000);
+  }
+  if(!sinMovimiento) programarNombre(true);
+  /* Saludo inicial al registrar la primera matrícula del recuento */
+  window.personaSaludo=function(){ setTimeout(function(){ mostrarNombre(true); },350); };
+
   /* Momentos sin texto dentro de la cápsula en reposo: nunca se abre */
   var ultimaActividad=Date.now(), proximaEstacion=Date.now()+45000, cafeEnEsteReposo=false, dupAvisada="", momentoPendiente="";
   ["pointerdown","keydown","input","focusin"].forEach(function(ev){ document.addEventListener(ev,function(){ ultimaActividad=Date.now(); cafeEnEsteReposo=false; if(capsula.classList.contains("sueno")||capsula.classList.contains("descanso")) cerrarMomento(); },{passive:true}); });
   var ultimoScrollY=window.scrollY;
   window.addEventListener("scroll",function(){ ultimaActividad=Date.now(); var y=window.scrollY; if(Math.abs(y-ultimoScrollY)>6&&momentoClase) cerrarMomento(); ultimoScrollY=y; },{passive:true});
   function modalAbierto(){ return !!document.querySelector(".modal.open,.admin-modal.abierto,.push-gate.abierto"); }
-  function ocupado(){ return secuenciaAbierta||campoActivo||campoBusqueda||capsula.classList.contains("tecleando")||capsula.classList.contains("buscando")||capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")||capsula.classList.contains("reloj")||modalAbierto()||document.hidden; }
+  function ocupado(){ return secuenciaAbierta||campoActivo||campoBusqueda||capsula.classList.contains("tecleando")||capsula.classList.contains("buscando")||capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")||capsula.classList.contains("reloj")||capsula.classList.contains("con-nombre")||modalAbierto()||document.hidden; }
   function mostrarMomento(clase,duracion){
     if(sinMovimiento||secuenciaAbierta||document.hidden) return false;
     clearTimeout(relojFin); clearTimeout(celebrandoTimer);
     cerrarMomento();
-    capsula.classList.remove("reloj","tecleando","buscando","celebrando");
+    cerrarNombre(); capsula.classList.remove("reloj","tecleando","buscando","celebrando");
     momentoClase=clase; capsula.classList.add(clase);
     capsula.classList.toggle("alarga",["navidad","verano","primavera","otono","invierno","compartido","aviso-enviado","admin-dentro"].indexOf(clase)>=0||capsula.classList.contains("sin-conexion"));
     if(duracion) momentoTimer=setTimeout(cerrarMomento,duracion);
