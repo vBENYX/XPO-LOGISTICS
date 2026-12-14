@@ -1404,11 +1404,19 @@ body.inf-mode{background:#ffffff}
 .inf-live .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34c759;margin-right:5px}
 .inf-msg{text-align:center;color:#6e6e73;font-size:14px;padding:40px 16px;line-height:1.5}
 
+.inf-ico{width:20px;height:20px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+.inf-ico-descarga{background:#ff9500;box-shadow:0 3px 9px rgba(255,149,0,.4)}
+.inf-ico-descarga .flecha-baja{animation:inf-baja 1.4s cubic-bezier(.32,.72,0,1) infinite}
+@keyframes inf-baja{0%,100%{transform:translateY(-1.6px);opacity:.75}50%{transform:translateY(1.4px);opacity:1}}
+.inf-ico-libre{border:1.6px solid #d2d2d7;background:#fff}
+.inf-ico-hecha{background:#34c759;box-shadow:0 3px 9px rgba(52,199,89,.4)}
+.inf-ico-hecha .tick{stroke-dasharray:14;stroke-dashoffset:14;animation:inf-tick 2.6s cubic-bezier(.32,.72,0,1) infinite}
+@keyframes inf-tick{0%{stroke-dashoffset:14}35%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:.55}}
+
 .inf-act-wrap{display:flex;gap:6px;align-items:stretch}
 .inf-act-wrap .inf-actividad{flex:1;min-width:0;width:auto}
 .inf-act-extra{display:flex;align-items:center;gap:5px;border:1px solid #e8e8ed;background:#fbfbfd;border-radius:999px;padding:7px 11px;font-size:11.5px;font-weight:600;color:#6e6e73;white-space:nowrap}
 .inf-act-extra b{font-weight:800;color:#1d1d1f}
-.inf-act-extra .verde{color:#12803a}
 @media (min-width:900px){
   .inf-act-wrap{gap:8px}
   .inf-act-wrap .inf-actividad{max-width:none;margin:0}
@@ -1417,9 +1425,6 @@ body.inf-mode{background:#ffffff}
 
 .inf-actividad{width:100%;border:1px solid #ffe3c2;background:#fff8f1;border-radius:999px;padding:7px 13px;display:flex;align-items:center;gap:8px;font-family:inherit;font-size:11.5px;font-weight:600;color:#1d1d1f;cursor:pointer;text-align:left;transition:transform .12s ease}
 .inf-actividad:active{transform:scale(.985)}
-.inf-actividad .pulso{width:8px;height:8px;border-radius:50%;background:#ff9500;flex:none;box-shadow:0 0 0 0 rgba(255,149,0,.5);animation:inf-pulso 1.8s ease-out infinite}
-.inf-actividad.sin .pulso{background:#c7c7cc;animation:none}
-@keyframes inf-pulso{70%{box-shadow:0 0 0 7px rgba(255,149,0,0)}100%{box-shadow:0 0 0 0 rgba(255,149,0,0)}}
 .inf-actividad b{font-weight:800}
 .inf-actividad .ultima{color:#6e6e73;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .inf-actividad .flecha{margin-left:auto;color:#c7c7cc;font-weight:800;flex:none;transition:transform .25s ease}
@@ -1710,7 +1715,7 @@ body.inf-mode{background:#ffffff}
     var quedan=cargadas.length-nHecha;
     var extrasActividad=
       '<div class="inf-act-extra">Quedan <b>'+quedan+'</b></div>'+
-      '<div class="inf-act-extra"><span class="verde">●</span><b>'+nHecha+' de '+cargadas.length+'</b> descargadas</div>';
+      '<div class="inf-act-extra">'+'<span class="inf-ico inf-ico-hecha"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path class="tick" d="M2 6.5 L4.8 9 L10 3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+'<b>'+nHecha+' de '+cargadas.length+'</b> descargadas</div>';
     view.innerHTML=
       '<div class="inf-panel"><div class="inf-top">'+
       '<div class="inf-reg">REGISTRADO POR<b>'+esc((informe.operario||"OPERARIO").toUpperCase())+'</b></div>'+
@@ -1719,7 +1724,7 @@ body.inf-mode{background:#ffffff}
       '<div class="inf-fecha">'+esc(fechaTxt)+'</div>'+
       '<div class="inf-act-wrap">'+
       (enDescarga.length?
-        '<button class="inf-actividad'+(verDescargas?" abierta":"")+'" id="inf-actividad"><span class="pulso"></span>'+
+        '<button class="inf-actividad'+(verDescargas?" abierta":"")+'" id="inf-actividad">'+'<span class="inf-ico inf-ico-descarga"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><g class="flecha-baja" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1.5 V8"/><path d="M3.8 5.2 L7 8.4 L10.2 5.2"/></g><path d="M2 11.5 H12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>'+
         '<b>'+enDescarga.length+' en descarga</b>'+
         '<span class="ultima">última '+esc(limpiaMat(ultima.matricula))+' · '+haceTxt(ultima.updated_at)+'</span>'+
         '<span class="flecha">›</span></button>'+extrasActividad+'</div>'+
@@ -1728,7 +1733,7 @@ body.inf-mode{background:#ffffff}
             (p.camion?'<span class="cam">'+esc(limpiaMat(p.camion))+'</span>':"")+
             '<span class="hace">'+haceTxt(p.updated_at)+'</span></div>';
         }).join("")+'</div>':"")
-      :'<div class="inf-actividad sin"><span class="pulso"></span><span class="ultima">Sin descargas en curso</span></div>'+extrasActividad+'</div>')+
+      :'<div class="inf-actividad sin">'+'<span class="inf-ico inf-ico-libre"></span>'+'<span class="ultima">Sin descargas en curso</span></div>'+extrasActividad+'</div>')+
       '</div>'+
       '<div class="inf-buscar"><span class="lupa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>'+
       '<input id="inf-buscar" placeholder="Buscar matrícula, camión o contenido" value="'+esc(filtro)+'" autocapitalize="characters" autocomplete="off" enterkeyhint="search">'+
