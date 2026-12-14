@@ -337,16 +337,14 @@ input, textarea{ -webkit-appearance:none; appearance:none }
   transform:translateY(-1px) scale(1.02);
 }
 .state.selected:active{transform:scale(.97); box-shadow:0 0 0 4px var(--blue-soft), 0 4px 12px rgba(0,113,227,.18)}
-.state .dot{
-  width:12px; height:12px; border-radius:50%; transition:all .5s cubic-bezier(0.16,1,0.3,1);
-  box-shadow:0 0 0 0 currentColor, 0 1px 3px rgba(0,0,0,.12); position:relative; z-index:1;
-}
-.state:hover .dot{transform:scale(1.25)}
-.state.selected .dot{transform:scale(1.45); box-shadow:0 0 0 7px rgba(0,113,227,.14), 0 2px 8px rgba(0,0,0,.14)}
-.state:active .dot{transform:scale(.88); transition:transform .12s cubic-bezier(0.34,1.56,0.64,1)}
-.state[data-est="CARGADA"] .dot{background:var(--green); color:var(--green)} 
-.state[data-est="VACÍA"] .dot{background:var(--blue); color:var(--blue)} 
-.state[data-est="AVERIADA"] .dot{background:var(--orange); color:var(--orange)}
+.state .state-ico{width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:all .35s cubic-bezier(.32,.72,0,1); position:relative; z-index:1}
+.state[data-est="CARGADA"] .state-ico{background:rgba(52,199,89,.14); color:#248a3d}
+.state[data-est="VACÍA"] .state-ico{background:rgba(0,113,227,.12); color:var(--blue)}
+.state[data-est="AVERIADA"] .state-ico{background:rgba(255,149,0,.15); color:#c93400}
+.state.selected[data-est="CARGADA"] .state-ico{background:var(--green); color:#fff; transform:scale(1.06)}
+.state.selected[data-est="VACÍA"] .state-ico{background:var(--blue); color:#fff; transform:scale(1.06)}
+.state.selected[data-est="AVERIADA"] .state-ico{background:var(--orange); color:#fff; transform:scale(1.06)}
+.state:active .state-ico{transform:scale(.92)}
 .state .lb{
   font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", system-ui, sans-serif;
   font-size:14px; font-weight:700; letter-spacing:-.022em; color:#1D1D1F; line-height:1.1; 
@@ -636,9 +634,9 @@ input, textarea{ -webkit-appearance:none; appearance:none }
       <div class="screen" id="s2">
         <div style="font-size:13px; color:var(--t2)">Matrícula <b id="matriculaDisplay" style="color:var(--t1)">—</b></div>
         <div class="states" id="statesRow">
-          <div class="state" data-est="CARGADA"><div class="dot"></div><div class="lb">CARGADA</div><div class="sl">Con carga</div></div>
-          <div class="state" data-est="VACÍA"><div class="dot"></div><div class="lb">VACÍA</div><div class="sl">Directo</div></div>
-          <div class="state" data-est="AVERIADA"><div class="dot"></div><div class="lb">AVERIADA</div><div class="sl">Aviso</div></div>
+          <div class="state" data-est="CARGADA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l8 4.5v8l-8 4.5-8-4.5v-8Z"/><path d="M4 8l8 4.5L20 8"/><path d="M12 12.5v8"/></svg></div><div class="lb">CARGADA</div><div class="sl">Con carga</div></div>
+          <div class="state" data-est="VACÍA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></div><div class="lb">VACÍA</div><div class="sl">Directo</div></div>
+          <div class="state" data-est="AVERIADA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L21 20H3Z"/><path d="M12 10v4.5"/><path d="M12 17.4h.01"/></svg></div><div class="lb">AVERIADA</div><div class="sl">Aviso</div></div>
         </div>
         <button class="btn btn-ghost" id="back1">Volver</button>
       </div>
