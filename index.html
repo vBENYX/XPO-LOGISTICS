@@ -2051,6 +2051,9 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   pushBtn.addEventListener("click",async function(){
     pushBtn.disabled=true;
     try{
+      if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
+        throw new Error("Primero añade esta página a la pantalla de inicio y ábrela desde ahí para activar las notificaciones.");
+      }
       var reg;
       try{ reg=await navigator.serviceWorker.register("sw.js"); }
       catch(e){ throw new Error("No se pudo registrar el service worker. "+e.name+": "+e.message); }
