@@ -1379,13 +1379,15 @@ body.inf-mode{background:#ffffff}
 .inf-h1{margin:3px 0 0;text-align:center;font-size:19px;font-weight:800;letter-spacing:-.02em;color:#1d1d1f}
 .inf-xpo{color:#e30613}
 .inf-o{position:relative;display:inline-block}
-.inf-o svg{position:absolute;left:50%;top:-12px;transform:translateX(-50%);overflow:visible}
+.inf-o svg{position:absolute;left:50%;top:-12px;transform:translateX(-50%);overflow:visible;opacity:0}
 
 body.navidad-viva .inf-o svg{transform-origin:50% 0;animation:inf-caida 1.15s cubic-bezier(.34,1.3,.64,1) both,inf-balanceo 3.4s ease-in-out 1.15s infinite}
 @keyframes inf-caida{0%{transform:translate(-50%,-54px) rotate(-12deg);opacity:0}35%{opacity:1}58%{transform:translate(-50%,3px) rotate(4deg)}74%{transform:translate(-50%,-4px) rotate(-2deg)}88%{transform:translate(-50%,1.5px) rotate(1deg)}100%{transform:translate(-50%,0) rotate(0);opacity:1}}
 @keyframes inf-balanceo{0%,100%{transform:translateX(-50%) rotate(-4deg)}50%{transform:translateX(-50%) rotate(4deg)}}
 body.navidad-viva .inf-o{animation:inf-o-fusion 1.15s ease both}
 @keyframes inf-o-fusion{0%,55%{color:#1d1d1f}100%{color:rgba(29,29,31,0)}}
+body.bola-aterrizada .inf-o{color:rgba(29,29,31,0);animation:none}
+body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-out infinite}
 .inf-fecha{text-align:center;color:#86868b;font-size:10.5px;margin:1px 0 6px}
 .inf-counters{display:flex;gap:6px}
 .inf-counter{flex:1;border-radius:999px;padding:3.5px 8px;font-size:8.5px;font-weight:700;
@@ -1666,6 +1668,7 @@ body.navidad-viva .inf-o{animation:inf-o-fusion 1.15s ease both}
   document.title="XPO LOGISTICS · Recuento de plataformas";
   document.body.classList.add("inf-mode");
   setTimeout(function(){document.body.classList.add("navidad-viva");},3000);
+  setTimeout(function(){document.body.classList.add("bola-aterrizada");},4300);
   var app=document.querySelector(".app"); if(app) app.style.display="none";
   document.querySelectorAll(".modal").forEach(function(m){m.style.display="none";});
   var view=document.getElementById("informeView");
@@ -1688,8 +1691,12 @@ body.navidad-viva .inf-o{animation:inf-o-fusion 1.15s ease both}
     '<line x1="14" y1="17.8" x2="14" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/>'+
     '<line x1="17" y1="17.8" x2="17" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/>'+
     '<line x1="20" y1="17.8" x2="20" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/>'+
-    '<ellipse cx="17" cy="37" rx="13.5" ry="13" fill="none" stroke="#e8c56a" stroke-width="1.8"/>'+
-    '<circle cx="11.5" cy="31.5" r="2.2" fill="#ffcdcd"/></svg>';
+    '<defs><radialGradient id="inf-bola-g" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#ff8a7a"/><stop offset="45%" stop-color="#e30613"/><stop offset="100%" stop-color="#8f0a20"/></radialGradient></defs>' +
+    '<ellipse cx="17" cy="37" rx="13.5" ry="13" fill="url(#inf-bola-g)" stroke="#7d0819" stroke-width="1"/>' +
+    '<path d="M4.2 40 Q17 46 29.8 40" fill="none" stroke="#f2c14e" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<circle cx="10" cy="42.5" r="1" fill="#ffe9a8"/><circle cx="17" cy="44.2" r="1" fill="#ffe9a8"/><circle cx="24" cy="42.5" r="1" fill="#ffe9a8"/>' +
+    '<ellipse cx="11.5" cy="31" rx="3.4" ry="2.2" fill="#ffffff" opacity=".75" transform="rotate(-24 11.5 31)"/>' +
+    '<path d="M24.5 29.5 l.9 2.1 2.1.9 -2.1.9 -.9 2.1 -.9 -2.1 -2.1 -.9 2.1 -.9 Z" fill="#ffe9a8"/></svg>';
   var check='<span class="inf-check"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">'+
     '<path d="M2 6.5 L4.8 9 L10 3" fill="none" stroke="#fff" stroke-width="2.2" '+
     'stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
