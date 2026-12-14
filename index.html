@@ -478,7 +478,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .cap-stats{display:none;flex:1 1 auto;min-width:0;grid-template-columns:auto auto;align-content:center;justify-content:start;column-gap:8px;row-gap:2px;padding-right:2px;pointer-events:none}
 .cap-stat{display:flex;flex-direction:row;align-items:baseline;gap:3px;min-width:0;white-space:nowrap}
 .cap-stat small{font-size:10px;line-height:1.1;font-weight:650;color:var(--t2);white-space:nowrap}
-@media (max-width:430px){
+@media (max-width:480px){
 .capsula.grande:not(.expandida){width:162px}
 .capsula.saludo-grande:not(.expandida){width:174px}
 .capsula.guardando:not(.expandida){width:158px}
@@ -491,14 +491,22 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 }
 @media (max-width:360px){
 .capsula.grande:not(.expandida){width:148px}
-.capsula.saludo-grande:not(.expandida){width:156px}
+.capsula.saludo-grande:not(.expandida){width:148px}
 .capsula.guardando:not(.expandida){width:146px}
 .capsula.duplicada:not(.expandida){width:152px}
 .capsula.senala:not(.expandida){width:150px}
-.capsula.gorro:not(.expandida){width:156px}
+.capsula.gorro:not(.expandida){width:148px}
 .capsula.descanso:not(.expandida),.capsula.sueno:not(.expandida){width:148px}
-.capsula.contador:not(.expandida){width:188px}
+.capsula.contador:not(.expandida){width:176px;padding:0 10px}
+.capsula.contador:not(.expandida) .cap-persona-ico{display:none}
+.capsula.contador:not(.expandida) .cap-stats{justify-content:center;column-gap:10px}
 .cap-msg span{display:none}
+}
+@media (min-width:361px) and (max-width:430px){
+.capsula.contador:not(.expandida){width:186px}
+.capsula.contador:not(.expandida) .cap-persona-ico{width:36px}
+.capsula.contador:not(.expandida) .cap-persona-svg{width:32px;height:32px}
+.capsula.contador:not(.expandida) .cap-stats{column-gap:6px}
 }
 .capsula.contador:not(.expandida) .cap-stats{display:grid;animation:capStatsIn .55s cubic-bezier(.34,1.10,.64,1) both}
 @keyframes capStatsIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
@@ -540,7 +548,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .cap-pompon{transform-box:view-box;transform-origin:19.9px 4.6px}
 .capsula.gorro:not(.expandida) .cap-pompon{animation:capPompon 2.8s ease-in-out infinite}
 @keyframes capPompon{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-@media (max-height:500px) and (orientation:landscape){.hdr-right{width:54px;height:42px}.capsula.grande:not(.expandida){height:46px}.cap-msg b{font-size:13px}.cap-msg span{font-size:10.5px}.capsula.grande:not(.expandida) .cap-persona-ico{width:44px;height:46px}.capsula.grande:not(.expandida) .cap-persona-svg{width:36px;height:36px}.capsula.contador:not(.expandida) .cap-persona-svg{width:32px;height:32px}.cap-stat b{font-size:17px}.aviso{bottom:calc(env(safe-area-inset-bottom) + 10px);min-height:42px;padding-top:8px;padding-bottom:8px}body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 92px)}}
+@media (max-height:500px) and (orientation:landscape){.hdr-right{width:54px;height:42px}.capsula.grande:not(.expandida){height:44px}.cap-msg b{font-size:13px}.cap-msg span{font-size:10.5px}.capsula.grande:not(.expandida) .cap-persona-ico{width:44px;height:44px}.capsula.grande:not(.expandida) .cap-persona-svg{width:36px;height:36px}.capsula.contador:not(.expandida) .cap-persona-svg{width:32px;height:32px}.cap-stat b{font-size:17px}.aviso{bottom:calc(env(safe-area-inset-bottom) + 10px);min-height:42px;padding-top:8px;padding-bottom:8px}body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 92px)}}
 .btn-guardado{background:#34C759 !important;color:#fff !important;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn-guardado svg{width:17px;height:17px}
 .btn-guardado path{stroke-dasharray:20;stroke-dashoffset:20;animation:holdTick .45s cubic-bezier(.32,.72,0,1) .05s forwards}
@@ -704,7 +712,66 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula.celebrando:not(.expandida) .cap-confeti.c4{animation-delay:1.2s}
 @keyframes capConfeti{0%{opacity:0;transform:translateY(1px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-1.6px)}}
 .cap-persona-svg{transition:opacity .45s ease,transform .5s cubic-bezier(.34,1.12,.64,1),width .65s cubic-bezier(.34,1.10,.64,1),height .65s cubic-bezier(.34,1.10,.64,1)}
-@media (max-height:500px) and (orientation:landscape){.capsula{width:54px;height:42px;padding:0 9px}.capsula.expandida{width:118px;padding:0 7px}.capsula.sin-operario:not(.expandida),.capsula.tecleando:not(.expandida),.capsula.buscando:not(.expandida),.capsula.pensando:not(.expandida),.capsula.celebrando:not(.expandida){width:68px;height:48px;padding:0 11px}.capsula.reloj:not(.expandida){width:118px;height:48px;padding:0 12px}.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg{width:30px;height:30px}.capsula.sin-operario:not(.expandida) .cap-persona-ico,.capsula.tecleando:not(.expandida) .cap-persona-ico,.capsula.reloj:not(.expandida) .cap-persona-ico,.capsula.buscando:not(.expandida) .cap-persona-ico,.capsula.pensando:not(.expandida) .cap-persona-ico,.capsula.celebrando:not(.expandida) .cap-persona-ico{width:42px;height:48px}.capsula .cap-btn{width:36px;height:42px}.capsula .cap-btn svg{width:23px;height:23px}.capsula.expandida .cap-lado{width:33px}.capsula.expandida .cap-campana{margin-right:1px}.capsula.expandida .cap-llave{margin-left:1px}.capsula .cap-punto{top:7px;right:3px}}
+@media (max-height:500px) and (orientation:landscape){.capsula{width:54px;height:42px;padding:0 9px}.capsula.expandida{width:118px;padding:0 7px}.capsula.sin-operario:not(.expandida),.capsula.tecleando:not(.expandida),.capsula.buscando:not(.expandida),.capsula.pensando:not(.expandida),.capsula.celebrando:not(.expandida){width:68px;height:44px;padding:0 11px}.capsula.reloj:not(.expandida){width:118px;height:44px;padding:0 12px}.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg{width:30px;height:30px}.capsula.sin-operario:not(.expandida) .cap-persona-ico,.capsula.tecleando:not(.expandida) .cap-persona-ico,.capsula.reloj:not(.expandida) .cap-persona-ico,.capsula.buscando:not(.expandida) .cap-persona-ico,.capsula.pensando:not(.expandida) .cap-persona-ico,.capsula.celebrando:not(.expandida) .cap-persona-ico{width:42px;height:44px}.capsula .cap-btn{width:36px;height:42px}.capsula .cap-btn svg{width:23px;height:23px}.capsula.expandida .cap-lado{width:33px}.capsula.expandida .cap-campana{margin-right:1px}.capsula.expandida .cap-llave{margin-left:1px}.capsula .cap-punto{top:7px;right:3px}}
+/* Tablet y escritorio: la cápsula crece con el resto, mismo diseño y gestos sutiles */
+@media (min-width:700px) and (min-height:501px){
+.hdr-right{width:62px;height:50px}
+.capsula{width:62px;height:50px}
+.capsula .cap-btn{width:40px;height:50px}
+.capsula .cap-btn svg{width:28px;height:28px}
+.capsula.expandida{width:140px}
+.capsula.expandida .cap-lado{width:40px}
+.capsula.sin-operario:not(.expandida),.capsula.tecleando:not(.expandida),.capsula.buscando:not(.expandida),.capsula.pensando:not(.expandida),.capsula.celebrando:not(.expandida){width:80px;height:56px;padding:0 13px}
+.capsula.sin-operario:not(.expandida) .cap-persona-ico,.capsula.tecleando:not(.expandida) .cap-persona-ico,.capsula.reloj:not(.expandida) .cap-persona-ico,.capsula.buscando:not(.expandida) .cap-persona-ico,.capsula.pensando:not(.expandida) .cap-persona-ico,.capsula.celebrando:not(.expandida) .cap-persona-ico{width:48px;height:56px}
+.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg{width:36px;height:36px}
+.capsula.reloj:not(.expandida){width:164px;height:56px}
+.cap-hora{font-size:21px}
+.capsula.reloj:not(.expandida) .cap-hora{width:62px}
+.capsula.grande:not(.expandida){width:192px;height:56px;padding:0 12px 0 5px}
+.capsula.grande:not(.expandida) .cap-persona-ico{width:54px;height:56px}
+.capsula.grande:not(.expandida) .cap-persona-svg{width:46px;height:46px}
+.capsula.saludo-grande:not(.expandida){width:208px}
+.capsula.guardando:not(.expandida){width:188px}
+.capsula.duplicada:not(.expandida){width:196px}
+.capsula.senala:not(.expandida){width:192px}
+.capsula.gorro:not(.expandida){width:202px}
+.capsula.descanso:not(.expandida),.capsula.sueno:not(.expandida){width:192px}
+.capsula.contador:not(.expandida){width:224px;padding:0 10px 0 3px}
+.capsula.contador:not(.expandida) .cap-persona-ico{width:46px}
+.capsula.contador:not(.expandida) .cap-persona-svg{width:40px;height:40px}
+.cap-msg b{font-size:15px}.cap-msg span{font-size:12px}
+.cap-stats{column-gap:9px}
+.cap-stat b{font-size:20px}.cap-stat small{font-size:11px}
+}
+@media (min-width:1024px) and (min-height:501px){
+.hdr-right{width:64px;height:50px}
+.capsula{width:64px;height:50px}
+.capsula .cap-btn{width:42px;height:50px}
+.capsula .cap-btn svg{width:29px;height:29px}
+.capsula.expandida{width:148px;padding:0 9px}
+.capsula.expandida .cap-lado{width:42px}
+.capsula.sin-operario:not(.expandida),.capsula.tecleando:not(.expandida),.capsula.buscando:not(.expandida),.capsula.pensando:not(.expandida),.capsula.celebrando:not(.expandida){width:84px;height:58px;padding:0 14px}
+.capsula.sin-operario:not(.expandida) .cap-persona-ico,.capsula.tecleando:not(.expandida) .cap-persona-ico,.capsula.reloj:not(.expandida) .cap-persona-ico,.capsula.buscando:not(.expandida) .cap-persona-ico,.capsula.pensando:not(.expandida) .cap-persona-ico,.capsula.celebrando:not(.expandida) .cap-persona-ico{width:50px;height:58px}
+.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg{width:38px;height:38px}
+.capsula.reloj:not(.expandida){width:172px;height:58px}
+.cap-hora{font-size:22px}
+.capsula.reloj:not(.expandida) .cap-hora{width:66px}
+.capsula.grande:not(.expandida){width:200px;height:58px;padding:0 13px 0 5px}
+.capsula.grande:not(.expandida) .cap-persona-ico{width:56px;height:58px}
+.capsula.grande:not(.expandida) .cap-persona-svg{width:48px;height:48px}
+.capsula.saludo-grande:not(.expandida){width:216px}
+.capsula.guardando:not(.expandida){width:196px}
+.capsula.duplicada:not(.expandida){width:204px}
+.capsula.senala:not(.expandida){width:200px}
+.capsula.gorro:not(.expandida){width:210px}
+.capsula.descanso:not(.expandida),.capsula.sueno:not(.expandida){width:200px}
+.capsula.contador:not(.expandida){width:232px;padding:0 11px 0 3px}
+.capsula.contador:not(.expandida) .cap-persona-ico{width:48px}
+.capsula.contador:not(.expandida) .cap-persona-svg{width:42px;height:42px}
+.cap-msg b{font-size:16px}.cap-msg span{font-size:13px}
+.cap-stats{column-gap:10px}
+.cap-stat b{font-size:22px}.cap-stat small{font-size:11px}
+}
 @media (prefers-reduced-motion:reduce){.capsula.sin-operario:not(.expandida),.capsula.tecleando:not(.expandida),.capsula.buscando:not(.expandida),.capsula.pensando:not(.expandida),.capsula.celebrando:not(.expandida){width:58px;height:46px;padding:0 10px}.capsula.reloj:not(.expandida){width:112px;height:46px;padding:0 10px}.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg{width:26px;height:26px}.capsula.sin-operario:not(.expandida) .cap-persona-ico,.capsula.tecleando:not(.expandida) .cap-persona-ico,.capsula.reloj:not(.expandida) .cap-persona-ico,.capsula.buscando:not(.expandida) .cap-persona-ico,.capsula.pensando:not(.expandida) .cap-persona-ico,.capsula.celebrando:not(.expandida) .cap-persona-ico{width:38px;height:46px}.capsula,.capsula .cap-btn,.capsula .cap-btn svg,.capsula .cap-btn::before,.cap-cabeza,.cap-hombros,.cap-teclado,.cap-reloj,.cap-hora,.cap-lupa,.cap-puntos,.cap-celebra,.cap-msg,.cap-senal,.cap-cafe,.cap-zzz,.cap-gorro,.cap-archivo{transition:opacity .2s ease}}
 .admin-modal{position:fixed;inset:0;z-index:180;display:none;align-items:flex-end;justify-content:center}
 .admin-modal.abierto{display:flex}
