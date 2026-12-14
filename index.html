@@ -569,8 +569,16 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula.activo .cap-punto{background:#34C759;animation:none}
 .capsula.activo #pushBtn{color:#248a3d}
 .capsula.activo #pushBtn:active{color:#1d6f31}
-@media (max-height:500px) and (orientation:landscape){.capsula{width:54px;height:42px;padding:0 9px}.capsula.expandida{width:118px;padding:0 7px}.capsula .cap-btn{width:36px;height:42px}.capsula .cap-btn svg{width:23px;height:23px}.capsula.expandida .cap-lado{width:33px}.capsula.expandida .cap-campana{margin-right:1px}.capsula.expandida .cap-llave{margin-left:1px}.capsula .cap-punto{top:7px;right:3px}}
-@media (prefers-reduced-motion:reduce){.capsula,.capsula::after,#pushBtn svg,.capsula .cap-punto{animation:none}.capsula,.capsula .cap-btn,.capsula .cap-btn svg,.capsula .cap-btn::before{transition:opacity .2s ease}}
+/* Sin nombre de operario: la personita saluda con la mano (hand.wave.fill) para invitar a tocar y ponerlo */
+.cap-saludo{position:absolute;top:50%;left:50%;width:26px;height:26px;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.55) rotate(-10deg);transition:opacity .3s ease,transform .5s cubic-bezier(.34,1.32,.64,1)}
+.capsula.sin-operario:not(.expandida) .cap-persona-svg{opacity:0;transform:scale(.7)}
+.cap-persona-svg{transition:opacity .3s ease,transform .3s cubic-bezier(.34,1.4,.64,1)}
+.capsula.sin-operario:not(.expandida) .cap-saludo{opacity:1;transform:translate(calc(-50% - 3px),-50%) scale(1) rotate(0)}
+.capsula.sin-operario:not(.expandida) .cap-persona-ico:active .cap-saludo{transform:translate(calc(-50% - 3px),-50%) scale(.85)}
+.capsula.sin-operario:not(.expandida) .cap-saludo svg{transform-origin:50% 88%;animation:capSaludo 4.8s ease-in-out infinite}
+@keyframes capSaludo{0%,72%,100%{transform:rotate(0)}78%{transform:rotate(11deg)}84%{transform:rotate(-8deg)}90%{transform:rotate(7deg)}95%{transform:rotate(-3deg)}}
+@media (max-height:500px) and (orientation:landscape){.capsula{width:54px;height:42px;padding:0 9px}.capsula.expandida{width:118px;padding:0 7px}.capsula .cap-btn{width:36px;height:42px}.capsula .cap-btn svg{width:23px;height:23px}.capsula.expandida .cap-lado{width:33px}.capsula.expandida .cap-campana{margin-right:1px}.capsula.expandida .cap-llave{margin-left:1px}.capsula .cap-punto{top:7px;right:3px}.cap-saludo{width:23px;height:23px}}
+@media (prefers-reduced-motion:reduce){.capsula,.capsula::after,#pushBtn svg,.capsula .cap-punto,.capsula.sin-operario .cap-saludo svg{animation:none}.capsula,.capsula .cap-btn,.capsula .cap-btn svg,.capsula .cap-btn::before,.cap-saludo{transition:opacity .2s ease}}
 .admin-modal{position:fixed;inset:0;z-index:180;display:none;align-items:flex-end;justify-content:center}
 .admin-modal.abierto{display:flex}
 .admin-modal .bg{position:absolute;inset:0;background:rgba(0,0,0,.32);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);animation:fadeIn .3s ease both}
@@ -648,7 +656,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
       <input type="hidden" id="operarioInput"/>
       <div class="capsula" id="capsula">
         <button class="cap-btn cap-lado cap-campana" id="pushBtn" type="button" aria-label="Notificaciones" aria-hidden="true" tabindex="-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.4" r="1.5"/><path d="M12 5.6c-3.7 0-6.1 2.8-6.1 6.5v2.8c0 1.5-.5 2.6-1.6 3.9-.3.4 0 1 .5 1h14.4c.5 0 .8-.6.5-1-1.1-1.3-1.6-2.4-1.6-3.9v-2.8c0-3.7-2.4-6.5-6.1-6.5Z"/><path d="M9.5 20.9a2.6 2.6 0 0 0 5 0Z"/></svg><span class="cap-punto"></span></button>
-        <button class="cap-btn cap-persona-ico" id="menuOperario" type="button" aria-label="Operario. Tocar para mostrar notificaciones y administrador" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.6" r="4.6"/><path d="M12 13.4c-4.5 0-8 3-8 6.7 0 .5.4.9.9.9h14.2c.5 0 .9-.4.9-.9 0-3.7-3.5-6.7-8-6.7Z"/></svg><span class="cap-punto"></span></button>
+        <button class="cap-btn cap-persona-ico" id="menuOperario" type="button" aria-label="Operario. Tocar para mostrar notificaciones y administrador" aria-expanded="false"><svg class="cap-persona-svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.6" r="4.6"/><path d="M12 13.4c-4.5 0-8 3-8 6.7 0 .5.4.9.9.9h14.2c.5 0 .9-.4.9-.9 0-3.7-3.5-6.7-8-6.7Z"/></svg><span class="cap-saludo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.1" y="4.1" width="2.3" height="7.4" rx="1.15"/><rect x="8.9" y="2.8" width="2.3" height="8.7" rx="1.15"/><rect x="11.7" y="3.4" width="2.3" height="8.1" rx="1.15"/><rect x="14.5" y="5" width="2.3" height="6.5" rx="1.15"/><path d="M6.1 10.4h10.7v4c0 3.7-2.2 6.6-5.5 6.6-3 0-5.2-2.1-5.2-5.3v-5.3Z"/><path d="M6.3 12.1c-1.7-.6-3.2.3-3.5 1.8-.3 1.7 1 3.3 3.4 4.2l.1-6Z"/><path d="M18.8 6.3c.9 1.1.9 2.7 0 3.8M20.9 4.9c1.5 1.9 1.5 4.7 0 6.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="cap-punto"></span></button>
         <button class="cap-btn cap-lado cap-llave" id="adminToggle" type="button" aria-label="Administrador" aria-hidden="true" tabindex="-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l7.8 2.8v6c0 4.7-3.2 7.9-7.8 9.4C7.4 19.7 4.2 16.5 4.2 11.8v-6L12 3Z"/><path d="M8.7 12.1l2.3 2.3 4.4-4.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
@@ -984,6 +992,9 @@ function updateOperarioUI(){
   const sumOp=$('sumOperario');
   if(val){ sumOp.textContent=val; sumOp.style.color='var(--t1)'; sumOp.style.fontWeight='600'; }
   else { sumOp.textContent='Sin operario'; sumOp.style.color=''; sumOp.style.fontWeight=''; }
+  const cap=$('capsula'), persona=$('menuOperario');
+  if(cap) cap.classList.toggle('sin-operario', !val);
+  if(persona && !(cap && cap.classList.contains('expandida'))) persona.setAttribute('aria-label', val ? 'Operario. Tocar para mostrar notificaciones y administrador' : 'Falta tu nombre de operario. Tocar para mostrar notificaciones y administrador');
 }
 function updateDupHint(){
   const raw=$('matriculaInput').value; const hint=$('dupHint'); const inp=$('matriculaInput'); const status=$('matStatus');
@@ -2182,7 +2193,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     secuenciaAbierta=false;
     capsula.classList.remove("expandida");
     capPersona.setAttribute("aria-expanded","false");
-    capPersona.setAttribute("aria-label","Operario. Tocar para mostrar notificaciones y administrador");
+    capPersona.setAttribute("aria-label",capsula.classList.contains("sin-operario")?"Falta tu nombre de operario. Tocar para mostrar notificaciones y administrador":"Operario. Tocar para mostrar notificaciones y administrador");
     capLados.forEach(function(b){ b.setAttribute("aria-hidden","true"); b.setAttribute("tabindex","-1"); });
   }
   document.addEventListener("click",function(ev){ if(!ev.target.closest(".hdr-right")) cerrarSecuencia(); });
