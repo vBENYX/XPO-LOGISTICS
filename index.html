@@ -460,28 +460,23 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 
 /* Cápsula grande: se agranda solo a lo largo, hacia la izquierda desde su ancla derecha, sin salir de la cabecera */
 .cap-msg{flex:none;width:0;min-width:0;opacity:0;overflow:hidden;white-space:nowrap;display:flex;flex-direction:column;justify-content:center;gap:1px;transform:translateX(8px);transition:opacity .45s ease,transform .6s cubic-bezier(.34,1.18,.64,1);pointer-events:none}
-.cap-msg b{font-size:15px;line-height:1.15;font-weight:650;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis}
-.cap-msg span{font-size:12.5px;line-height:1.15;color:var(--t2);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.cap-msg b{font-size:20px;line-height:1.12;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.cap-msg span{font-size:15px;line-height:1.15;font-weight:550;color:var(--t2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .capsula.grande:not(.expandida){height:54px;padding:0 14px 0 10px;background:rgba(251,251,253,.85)}
 .capsula.grande:not(.expandida) .cap-msg{flex:1 1 auto;width:auto;opacity:1;transform:none;transition-delay:.14s}
-.capsula.grande:not(.expandida) .cap-persona-ico{width:50px;height:54px}
-.capsula.grande:not(.expandida) .cap-persona-svg{width:42px;height:42px}
-.capsula.saludo-grande:not(.expandida),.capsula.gorro:not(.expandida){width:min(252px,calc(100vw - 64px))}
-.capsula.contador:not(.expandida){width:min(344px,calc(100vw - 32px))}
+.capsula.grande:not(.expandida) .cap-persona-ico{width:56px;height:54px}
+.capsula.grande:not(.expandida) .cap-persona-svg{width:48px;height:48px}
+.capsula.grande:not(.expandida){width:min(520px,calc(100vw - 48px))}
 .capsula.contador:not(.expandida) .cap-msg{display:none}
-.capsula.contador:not(.expandida) .cap-persona-ico{width:54px}
-.capsula.contador:not(.expandida) .cap-persona-svg{width:46px;height:46px}
-.cap-stats{display:none;flex:1 1 auto;min-width:0;align-items:center;justify-content:space-between;gap:6px;padding-right:2px;pointer-events:none}
+.capsula.contador:not(.expandida) .cap-persona-ico{width:58px}
+.capsula.contador:not(.expandida) .cap-persona-svg{width:50px;height:50px}
+.cap-stats{display:none;flex:1 1 auto;min-width:0;align-items:center;justify-content:space-between;gap:4px;padding-right:4px;pointer-events:none}
 .capsula.contador:not(.expandida) .cap-stats{display:flex;animation:capStatsIn .55s cubic-bezier(.34,1.18,.64,1) both}
 @keyframes capStatsIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
-.cap-stat{display:flex;flex-direction:column;align-items:center;gap:0;min-width:52px}
-.cap-stat b{font-size:21px;line-height:1.05;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.cap-stat small{font-size:11px;line-height:1.15;font-weight:600;color:var(--t2)}
+.cap-stat{display:flex;flex:1 1 0;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.cap-stat b{font-size:26px;line-height:1.02;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cap-stat small{font-size:13px;line-height:1.12;font-weight:650;color:var(--t2);white-space:nowrap}
 .cap-stat.c b{color:#248A3D}.cap-stat.v b{color:#007AFF}.cap-stat.a b{color:#B25E00}.cap-stat.t b{color:var(--t1)}
-.capsula.duplicada:not(.expandida){width:min(218px,calc(100vw - 64px))}
-.capsula.guardando:not(.expandida){width:min(232px,calc(100vw - 64px))}
-.capsula.descanso:not(.expandida),.capsula.sueno:not(.expandida){width:min(224px,calc(100vw - 64px))}
-.capsula.senala:not(.expandida){width:min(196px,calc(100vw - 64px))}
 .capsula.grande:not(.expandida) .cap-brazo{opacity:0;animation:none}
 .capsula.saludo-grande:not(.expandida) .cap-brazo,.capsula.gorro:not(.expandida) .cap-brazo{opacity:1;animation:capSaludoGrande 1.5s ease-in-out infinite}
 @keyframes capSaludoGrande{0%,100%{transform:rotate(-6deg)}30%{transform:rotate(-24deg)}55%{transform:rotate(14deg)}80%{transform:rotate(-16deg)}}
@@ -516,7 +511,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 @keyframes capArchivaBrazo{0%{transform:translateY(-5px);opacity:0}16%{transform:translateY(-4.2px);opacity:1}52%{transform:translateY(1.6px);opacity:1}72%{transform:translateY(-1.4px);opacity:1}88%,100%{transform:translateY(-2.6px);opacity:0}}
 .capsula.guardando:not(.expandida) .cap-archivo-carpeta{animation:capArchivaCierra 2.5s cubic-bezier(.34,1.3,.64,1) both;transform-origin:17.5px 21px}
 @keyframes capArchivaCierra{0%,58%{transform:scaleY(1)}72%{transform:scaleY(.9)}86%,100%{transform:scaleY(1)}}
-@media (max-height:500px) and (orientation:landscape){.hdr-right{width:54px;height:42px}.capsula.grande:not(.expandida){height:46px}.capsula.grande:not(.expandida) .cap-persona-ico{width:44px;height:46px}.capsula.grande:not(.expandida) .cap-persona-svg{width:36px;height:36px}.capsula.contador:not(.expandida) .cap-persona-svg{width:40px;height:40px}.cap-stat b{font-size:18px}.cap-stat{min-width:48px}.aviso{bottom:calc(env(safe-area-inset-bottom) + 10px);min-height:42px;padding-top:8px;padding-bottom:8px}body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 92px)}}
+@media (max-height:500px) and (orientation:landscape){.hdr-right{width:54px;height:42px}.capsula.grande:not(.expandida){height:46px;width:min(440px,calc(100vw - 48px))}.cap-msg b{font-size:17px}.cap-msg span{font-size:13.5px}.cap-stat small{font-size:11.5px}.capsula.grande:not(.expandida) .cap-persona-ico{width:44px;height:46px}.capsula.grande:not(.expandida) .cap-persona-svg{width:36px;height:36px}.capsula.contador:not(.expandida) .cap-persona-svg{width:40px;height:40px}.cap-stat b{font-size:18px}.cap-stat{min-width:48px}.aviso{bottom:calc(env(safe-area-inset-bottom) + 10px);min-height:42px;padding-top:8px;padding-bottom:8px}body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 92px)}}
 .btn-guardado{background:#34C759 !important;color:#fff !important;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn-guardado svg{width:17px;height:17px}
 .btn-guardado path{stroke-dasharray:20;stroke-dashoffset:20;animation:holdTick .45s cubic-bezier(.32,.72,0,1) .05s forwards}
@@ -657,12 +652,12 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula.tecleando:not(.expandida) .cap-mano-izq{animation:capTeclea .46s ease-in-out infinite alternate;transform-origin:7px 16px}
 .capsula.tecleando:not(.expandida) .cap-mano-der{animation:capTeclea .61s ease-in-out -.23s infinite alternate;transform-origin:17px 16px}
 @keyframes capTeclea{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
-.capsula.reloj:not(.expandida){width:128px;height:54px;padding:0 14px}
+.capsula.reloj:not(.expandida){width:min(300px,calc(100vw - 48px));height:54px;padding:0 16px}
 .capsula.reloj:not(.expandida) .cap-cabeza{opacity:0;transform:scale(.84) rotate(10deg)}
 .capsula.reloj:not(.expandida) .cap-reloj{opacity:1;transform:none}
 .capsula.reloj:not(.expandida) .cap-brazo{opacity:0;animation:none}
-.cap-hora{flex:none;width:0;opacity:0;overflow:hidden;white-space:nowrap;font-size:17px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;transform:translateX(-3px);transition:width .65s cubic-bezier(.34,1.18,.64,1),opacity .5s ease .1s,transform .65s cubic-bezier(.34,1.18,.64,1)}
-.capsula.reloj:not(.expandida) .cap-hora{width:48px;opacity:1;transform:none}
+.cap-hora{flex:none;width:0;opacity:0;overflow:hidden;white-space:nowrap;font-size:24px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;transform:translateX(-3px);transition:width .65s cubic-bezier(.34,1.18,.64,1),opacity .5s ease .1s,transform .65s cubic-bezier(.34,1.18,.64,1)}
+.capsula.reloj:not(.expandida) .cap-hora{width:68px;opacity:1;transform:none}
 /* Buscando, pensando y celebrando: la misma personita, todo fundido */
 .cap-lupa{transform:translate(1px,1px) scale(.9);transform-origin:17px 15px}
 .cap-rasca{transform:rotate(14deg) scale(.9);transform-origin:17.5px 14px}
@@ -2450,7 +2445,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     if(ocupado()){ setTimeout(saludoGrande,4000); return; }
     saludoHecho=true;
     var nombre=nombreOperario();
-    mostrarGrande("saludo-grande",nombre?("Hola, "+nombre):"Hola",horaCorta()+(nombre?"":" · toca y dime tu nombre"),3200);
+    mostrarGrande("saludo-grande",nombre?("Hola, "+nombre):"Hola",nombre?horaCorta():"Toca y dime tu nombre",3200);
   }
   setTimeout(saludoGrande,700);
   function contadorGrande(){
@@ -2463,7 +2458,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   window.personaDuplicada=function(mat){
     if(sinMovimiento||secuenciaAbierta||dupAvisada===mat) return;
     dupAvisada=mat; setTimeout(function(){ if(dupAvisada===mat) dupAvisada=""; },8000);
-    mostrarGrande("duplicada","Duplicada",mat+" ya está registrada",2800);
+    mostrarGrande("duplicada","Ya registrada",mat,2800);
   };
   /* Guardando: mete la tarjetita en la carpetita; al cerrar vuelve al tecleo si el campo sigue activo */
   window.personaGuardada=function(mat){
@@ -2473,20 +2468,20 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   window.personaSenala=function(n){
     if(sinMovimiento||secuenciaAbierta||modalAbierto()) return;
     if(capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")) return;
-    mostrarGrande("senala",n===2?"Elige el estado":"Añade el detalle","Te sigo desde aquí",1700);
+    mostrarGrande("senala",n===2?"Elige el estado":"Añade el detalle","",1700);
   };
   setInterval(function(){
     if(sinMovimiento||document.hidden||ocupado()||capsula.classList.contains("grande")) return;
     var ahora=Date.now(), reposo=ahora-ultimaActividad;
     if(reposo>=240000){ mostrarGrande("sueno","Descansando","Toca y despierto",0); return; }
-    if(reposo>=90000&&!cafeEnEsteReposo){ cafeEnEsteReposo=true; mostrarGrande("descanso","Pausa para un café","Llevas un rato sin tocar",4200); return; }
+    if(reposo>=90000&&!cafeEnEsteReposo){ cafeEnEsteReposo=true; mostrarGrande("descanso","Pausa café","Un rato sin tocar",4200); return; }
     if(ahora>=proximoContador&&reposo>=12000&&!capsula.classList.contains("sin-operario")){
       if(contadorGrande()){ contadorVisto=true; proximoContador=ahora+240000+Math.random()*120000; }
       return;
     }
     if(ahora>=proximoGorro&&reposo>=20000){
       proximoGorro=ahora+240000+Math.random()*180000;
-      mostrarGrande("gorro","¡Feliz Navidad!","De parte de la personita",3400);
+      mostrarGrande("gorro","¡Feliz Navidad!","",3400);
     }
   },5000);
   $("menuOperario").addEventListener("click",function(){
