@@ -284,15 +284,20 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 .btn-dark:hover{background:#2C2C2E; transform:translateY(-1px); box-shadow:var(--shadow-hover)}
 .btn-light{background:#F5F5F7; color:var(--t1); border:.5px solid var(--hair); width:100%}
 .btn-light:hover{background:#EDEDF0; transform:translateY(-1px)}
-.btn-hold{position:relative; overflow:hidden; background:#F5F5F7; color:var(--t1); border:none; box-shadow:0 0 0 .5px var(--hair) inset; width:100%; isolation:isolate}
-.btn-hold .hold-bg{position:absolute; left:0; top:0; bottom:0; width:100%; background:linear-gradient(90deg, var(--red) 0%, #FF6B6B 100%); transform:scaleX(0); transform-origin:left; transition:transform .08s linear; z-index:0; border-radius:inherit}
-.btn-hold.holding{color:#fff; box-shadow:0 0 0 1px var(--red) inset, 0 4px 16px rgba(255,59,48,.24); transform:scale(.99)} .hold-content{position:relative; z-index:1; display:flex; gap:8px; align-items:center; justify-content:center}
-.btn-hold .hold-emoji{display:inline-block; transition:all .22s var(--bounce); filter:drop-shadow(0 1px 2px rgba(0,0,0,.08))}
-.btn-hold.holding .hold-emoji{animation:holdWiggle .32s infinite, holdPulse .6s infinite}
-@keyframes holdWiggle{0%,100%{transform:translateX(0) rotate(0) scale(1.1)} 25%{transform:translateX(-1.5px) rotate(-10deg) scale(1.2)} 75%{transform:translateX(1.5px) rotate(10deg) scale(1.2)}}
-@keyframes holdPulse{0%,100%{filter:brightness(1)} 50%{filter:brightness(1.2)}}
-.btn-hold.holding #holdText{animation:textShake .3s infinite}
-@keyframes textShake{0%,100%{transform:translateX(0)} 25%{transform:translateX(-0.5px)} 75%{transform:translateX(0.5px)}}
+.btn-hold{position:relative; overflow:hidden; background:rgba(118,118,128,.12); color:var(--red); border:none; width:100%; isolation:isolate; transition:transform .35s cubic-bezier(.32,.72,0,1),color .25s ease}
+.btn-hold:active{transform:scale(.985)}
+.btn-hold .hold-bg{position:absolute; left:0; top:0; bottom:0; width:100%; background:linear-gradient(90deg,#FF3B30,#FF453A); transform:scaleX(0); transform-origin:left; transition:transform .09s linear; z-index:0; border-radius:inherit}
+.btn-hold.retrocede .hold-bg{transition:transform .38s cubic-bezier(.32,.72,0,1)}
+.btn-hold.holding,.btn-hold.hecho{color:#fff}
+.hold-content{position:relative; z-index:1; display:flex; gap:7px; align-items:center; justify-content:center}
+.hold-icon{display:flex; align-items:center}
+.hold-icon .hold-check{display:none}
+.btn-hold.hecho .hold-trash{display:none}
+.btn-hold.hecho .hold-check{display:block}
+.btn-hold.hecho .hold-check path{stroke-dasharray:20; stroke-dashoffset:20; animation:holdTick .45s cubic-bezier(.32,.72,0,1) .05s forwards}
+@keyframes holdTick{to{stroke-dashoffset:0}}
+#holdText{transition:opacity .18s ease,transform .18s ease}
+#holdText.cambia{opacity:0; transform:translateY(3px)}
 
 /* STATES - Apple estilo iOS 26 - Texto ultra visible + animación Apple */
 .states{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; width:100%; max-width:480px}
@@ -648,7 +653,7 @@ input, textarea{ -webkit-appearance:none; appearance:none }
   <div class="actions">
     <button class="btn btn-share" id="shareInforme">Compartir informe web</button>
     <button class="btn btn-dark" id="genPdf">Generar PDF</button>
-    <button class="btn btn-hold" id="clearAll"><div class="hold-bg" id="holdBg"></div><div class="hold-content"><span class="hold-emoji">🗑️</span><span id="holdText">Mantén para borrar</span></div></button>
+    <button class="btn btn-hold" id="clearAll"><div class="hold-bg" id="holdBg"></div><div class="hold-content"><span class="hold-icon"><svg class="hold-trash" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.2 7l.8 12.2A1.8 1.8 0 0 0 8.8 21h6.4a1.8 1.8 0 0 0 1.8-1.8L17.8 7"/><path d="M10 11v6M14 11v6"/></svg><svg class="hold-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span><span id="holdText">Mantén para borrar</span></div></button>
   </div>
   <div style="text-align:center"><button class="btn-last" id="lastInforme" style="display:none">Ver último informe compartido</button></div>
 
@@ -907,9 +912,10 @@ function render(){
   box.appendChild(frag); updateSegIndicator();
 }
 let holdTimer=null, holdProgress=0, holdActive=false;
-function resetHold(){ holdProgress=0; holdActive=false; $('holdBg').style.transform='scaleX(0)'; $('clearAll').classList.remove('holding'); $('holdText').textContent='Mantén para borrar'; const emojiEl=document.querySelector('.hold-emoji'); if(emojiEl) emojiEl.textContent='🗑️'; if(holdTimer){ clearInterval(holdTimer); holdTimer=null; } }
-function startHold(){ if(!data.length){ toast('No hay registros','error'); return; } if(holdActive) return; holdActive=true; holdProgress=0; $('clearAll').classList.add('holding'); $('holdText').textContent='Sigue manteniendo…'; const emojiEl=document.querySelector('.hold-emoji'); if(emojiEl) emojiEl.textContent='⚠️'; if(navigator.vibrate) navigator.vibrate(20); holdTimer=setInterval(()=>{ holdProgress+=2.4; const progress=holdProgress/100; $('holdBg').style.transform='scaleX('+progress+')'; const emojiEl2=document.querySelector('.hold-emoji'); if(emojiEl2){ if(holdProgress>80) emojiEl2.textContent='💥'; else if(holdProgress>45) emojiEl2.textContent='🔥'; else if(holdProgress>15) emojiEl2.textContent='⚠️'; } if(holdProgress>=100){ holdProgress=100; $('holdBg').style.transform='scaleX(1)'; clearInterval(holdTimer); holdTimer=null; data=[]; save(); render(); try{ localStorage.removeItem(DRAFT); localStorage.removeItem(LAST_REG_KEY); }catch{} toast('Registros borrados ✓','success'); if(emojiEl2) emojiEl2.textContent='✅'; if(navigator.vibrate) navigator.vibrate([40,30,40]); setTimeout(resetHold, 700); } },16); }
-function cancelHold(){ if(!holdActive) return; resetHold(); toast('Cancelado','default'); }
+function holdTexto(txt){ const t=$('holdText'); if(t.textContent===txt) return; t.classList.add('cambia'); setTimeout(()=>{ t.textContent=txt; t.classList.remove('cambia'); },140); }
+function resetHold(){ holdProgress=0; holdActive=false; const b=$('clearAll'); b.classList.add('retrocede'); $('holdBg').style.transform='scaleX(0)'; b.classList.remove('holding','hecho'); holdTexto('Mantén para borrar'); if(holdTimer){ clearInterval(holdTimer); holdTimer=null; } setTimeout(()=>b.classList.remove('retrocede'),400); }
+function startHold(){ if(!data.length){ toast('No hay registros','error'); return; } if(holdActive) return; holdActive=true; holdProgress=0; const b=$('clearAll'); b.classList.remove('retrocede','hecho'); b.classList.add('holding'); holdTexto('Sigue manteniendo…'); if(navigator.vibrate) navigator.vibrate(10); holdTimer=setInterval(()=>{ holdProgress+=2.4; $('holdBg').style.transform='scaleX('+Math.min(holdProgress,100)/100+')'; if(holdProgress>=100){ clearInterval(holdTimer); holdTimer=null; data=[]; save(); render(); try{ localStorage.removeItem(DRAFT); localStorage.removeItem(LAST_REG_KEY); }catch{} b.classList.remove('holding'); b.classList.add('hecho'); holdTexto('Registros borrados'); if(navigator.vibrate) navigator.vibrate([30,40,30]); setTimeout(resetHold, 900); } },16); }
+function cancelHold(){ if(!holdActive||holdProgress>=100) return; resetHold(); }
 const INACT_MS=5*60*60*1000; let inactTimeout=null;
 function showInactivityModal(){ if(!data.length) return; const lastStr=localStorage.getItem(LAST_REG_KEY); const last=lastStr?parseInt(lastStr):0; if(!last) return; if(Date.now()-last < INACT_MS) return; $('inactivityModal').classList.add('open'); if(navigator.vibrate) navigator.vibrate([20,30,20]); }
 function scheduleInactivityCheck(){ if(inactTimeout) clearTimeout(inactTimeout); const lastStr=localStorage.getItem(LAST_REG_KEY); if(!lastStr) return; const last=parseInt(lastStr); const elapsed=Date.now()-last; const remaining=INACT_MS-elapsed; if(remaining<=0) showInactivityModal(); else inactTimeout=setTimeout(showInactivityModal, remaining); }
