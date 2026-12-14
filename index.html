@@ -98,34 +98,6 @@ body.bola-cabecera .logo-o{color:rgba(255,59,48,0);animation:none}
 body.bola-cabecera .logo-o>svg{opacity:1;animation:bola-balanceo 3.4s ease-in-out infinite}
 
 
-/* OPERARIO - microanimaciones */
-.operario{
-  display:flex; align-items:center; gap:8px; height:40px; padding:0 6px 0 6px;
-  border-radius:var(--r-pill); background:#F5F5F7; border:none;
-  box-shadow:0 0 0 .5px rgba(0,0,0,.06) inset;
-  transition:all .32s var(--spring); min-width:0; position:relative; cursor:text;
-}
-.operario:hover{background:#EDEDF0; transform:translateY(-1px); box-shadow:0 0 0 .5px rgba(0,0,0,.08) inset, 0 2px 8px rgba(0,0,0,.04)}
-.operario:focus-within{background:#fff; box-shadow:0 0 0 4px var(--blue-soft), 0 0 0 1px var(--blue) inset}
-.operario .op-avatar{
-  width:28px; height:28px; border-radius:50%; flex-shrink:0;
-  background:#fff; display:grid; place-items:center; color:var(--t2);
-  box-shadow:0 1px 3px rgba(0,0,0,.08), 0 0 0 .5px rgba(0,0,0,.04) inset;
-  transition:all .32s var(--spring);
-}
-.operario:focus-within .op-avatar{transform:scale(1.1) rotate(4deg)}
-.operario.has-value .op-avatar{background:var(--t1); color:#fff; box-shadow:0 2px 8px rgba(0,0,0,.15), 0 0 0 1px var(--t1) inset}
-.operario.has-value .op-avatar:active{transform:scale(.92)}
-.operario .op-dot{
-  position:absolute; top:2px; right:4px; width:8px; height:8px; border-radius:50%;
-  background:var(--t4); border:2px solid #F5F5F7; transition:all .32s var(--spring);
-}
-.operario.has-value .op-dot{background:var(--green); border-color:#fff; box-shadow:0 0 0 2px #fff, 0 0 0 4px rgba(52,199,89,.18); animation:pulseDot 2s infinite}
-@keyframes pulseDot{0%,100%{box-shadow:0 0 0 2px #fff, 0 0 0 4px rgba(52,199,89,.18)}50%{box-shadow:0 0 0 2px #fff, 0 0 0 7px rgba(52,199,89,0)}}
-.operario input{border:none; background:transparent; width:118px; font-size:15px; font-weight:550; outline:none; letter-spacing:-.01em; transition:all .2s; box-shadow:none !important; -webkit-appearance:none; appearance:none}
-.operario input:focus{outline:none !important; box-shadow:none !important; border:none !important}
-.operario input:focus-visible{outline:none !important; box-shadow:none !important}
-.operario input::placeholder{color:var(--t3); font-weight:400}
 
 /* SHEET */
 .sheet{
@@ -360,18 +332,12 @@ body.sum-stuck .sum-capsule{opacity:1; transform:translate(-50%,0) scale(1)}
 .search>svg{flex:none; color:var(--t3)}
 .search-cancel{flex:0 0 0px; width:0; height:38px; padding:0; margin-left:-10px; border:0; background:none; color:var(--blue); font:inherit; font-size:15px; font-weight:500; white-space:nowrap; overflow:hidden; opacity:0; cursor:pointer; transition:flex-basis .45s var(--spring),width .45s var(--spring),margin .45s var(--spring),opacity .25s ease}
 .list-head-bottom.searching .search-cancel{flex-basis:72px; width:72px; margin-left:0; opacity:1}
-.admin-btn{max-width:180px; overflow:hidden; transition:max-width .45s var(--spring),padding .45s var(--spring),opacity .25s ease,margin .45s var(--spring),background .25s ease}
-.list-head-bottom.searching .admin-btn{max-width:0; padding-left:0; padding-right:0; margin-left:-10px; opacity:0; pointer-events:none}
 .search:hover{background:rgba(118,118,128,.16)} .search:focus-within{background:#fff; box-shadow:0 0 0 4px var(--blue-soft), 0 0 0 1px var(--blue) inset}
 .search input{padding-right:26px; border:none; background:transparent; font-size:16px; width:100%; outline:none; transition:all .2s; box-shadow:none !important; -webkit-appearance:none; appearance:none}
 .search input:focus{outline:none !important; box-shadow:none !important; border:none !important}
 .search input:focus-visible{outline:none !important; box-shadow:none !important}
 .search input::placeholder{color:var(--t3); transition:all .2s} .search:focus-within input::placeholder{opacity:.6}
-.admin-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;border:0;border-radius:14px;background:rgba(118,118,128,.12);color:#007aff;font:inherit;font-size:13px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.admin-btn:hover{background:rgba(118,118,128,.18)}
-.admin-btn:active{transform:scale(.96)}
-.admin-btn svg{flex:none}
-@media (max-width:380px){.admin-btn{padding:0 11px;font-size:13px;gap:5px}.list-head-bottom{gap:7px}}
+@media (max-width:380px){.list-head-bottom{gap:7px}}
 /* PILLS */
 .pill{
   display:inline-flex; align-items:center; gap:4px; height:20px; padding:0 8px; border-radius:999px;
@@ -465,7 +431,7 @@ body.sum-stuck .sum-capsule{opacity:1; transform:translate(-50%,0) scale(1)}
   .app{padding:0 calc(12px + env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); padding-top:calc(10px + env(safe-area-inset-top)); gap:14px}
   .h-wrap{height:52px} .hdr{height:52px} .h-wrap.is-scrolled .hdr{height:44px} .sheet{border-radius:24px}
    .list{border-radius:24px}
-  .operario input{width:88px} .actions{gap:10px} .kbd-hint{display:none}
+  .actions{gap:10px} .kbd-hint{display:none}
 }
 
 /* Resumen movil: tarjetas Apple compactas en una fila */
@@ -502,14 +468,14 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 /* RESPONSIVE - registro: movil intacto, tablet y ordenador aprovechan pantalla */
 @media (max-width:380px){
   .app{padding-left:10px;padding-right:10px;gap:12px}
-  .logo{font-size:15px}.operario input{width:74px}
+  .logo{font-size:15px}
   .screen{padding:22px 16px 18px}
   .widgets{gap:6px}.w{padding:12px 10px 10px}.w-v{font-size:22px}
 }
 @media (min-width:700px){
   .app{max-width:880px;padding:20px 24px 56px;gap:22px}
   .h-wrap{height:62px} .hdr{height:62px;padding:0 10px 0 18px} .h-wrap.is-scrolled .hdr{height:50px} .logo{font-size:18px}
-  .operario{height:44px}.operario input{width:150px;font-size:15px}
+  
   .screen{padding:36px 32px 28px;gap:20px}
   .input-wrap,.textarea-footer{max-width:540px}
   #toS2{max-width:540px !important;height:54px !important;font-size:16px !important}
@@ -545,7 +511,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 }
 @media (max-width:360px){
   .app{padding-left:calc(8px + env(safe-area-inset-left));padding-right:calc(8px + env(safe-area-inset-right));gap:10px}
-  .hdr{padding:0 6px 0 10px}.logo{font-size:15px}.operario input{width:64px}
+  .hdr{padding:0 6px 0 10px}.logo{font-size:15px}
   .screen{padding:18px 12px 14px}.widgets{gap:5px}.w{padding:10px 7px 8px}.w-v{font-size:20px}.w-k{font-size:11px}
   .actions{gap:8px}
 }
@@ -579,12 +545,31 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .push-gate-card h3{margin:0 0 8px;font-size:20px;font-weight:700;letter-spacing:-.01em}
 .push-gate-card p{margin:0 0 18px;font-size:15px;line-height:1.45;color:var(--t2)}
 .push-gate-msg{min-height:20px;margin-top:12px;font-size:15px;color:#d70015}
-/* Campana fusionada con operario + modal Apple */
-.push-ico{position:relative;width:34px;height:34px;flex:none;border:0;border-radius:50%;background:rgba(118,118,128,.12);color:var(--t2);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.32,.72,0,1),color .25s}
-.push-ico:active{transform:scale(.9)}
-.push-ico.activo{color:#248a3d}
-.push-ico .push-dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:#34C759;border:1.5px solid #fff;opacity:0;transform:scale(.4);transition:all .35s cubic-bezier(.34,1.4,.64,1)}
-.push-ico.activo .push-dot{opacity:1;transform:scale(1)}
+/* Cápsula fusionada estilo barra de estado + abanico 3D */
+.hdr-right{position:relative}
+.capsula{display:flex;align-items:center;gap:13px;height:38px;padding:0 15px;border:0;border-radius:999px;background:rgba(251,251,253,.66);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.14),0 4px 16px rgba(0,0,0,.06);color:var(--t1);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s ease}
+.capsula:active{background:rgba(118,118,128,.18)}
+.capsula .cap-ico{position:relative;display:flex;color:var(--t2);transition:color .25s ease}
+.capsula .cap-ico.activo{color:#248a3d}
+.capsula .cap-dot{position:absolute;top:-2px;right:-3px;width:7px;height:7px;border-radius:50%;background:#34C759;border:1.5px solid #fff;opacity:0;transform:scale(.4);transition:all .35s cubic-bezier(.34,1.4,.64,1)}
+.capsula .cap-ico.activo .cap-dot{opacity:1;transform:scale(1)}
+.abanico{position:absolute;top:calc(100% + 10px);right:0;width:min(272px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;perspective:700px;visibility:hidden;pointer-events:none;z-index:60}
+.abanico.abierto{visibility:visible;pointer-events:auto}
+.fan-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;border:0;border-radius:20px;background:rgba(251,251,253,.82);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.12),0 12px 32px rgba(0,0,0,.12);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;transform-origin:85% 0;transform:translateY(-14px) rotateX(-38deg);transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .32s ease,background .2s ease}
+.abanico.abierto .fan-row{opacity:1;transform:none}
+.abanico.abierto .fan-row:nth-child(2){transition-delay:.05s}
+.abanico.abierto .fan-row:nth-child(3){transition-delay:.1s}
+.fan-row:active{background:rgba(118,118,128,.16)}
+.fan-row:disabled{opacity:.65}
+.fan-ico{width:34px;height:34px;flex:none;border-radius:50%;background:rgba(118,118,128,.12);color:var(--t2);display:flex;align-items:center;justify-content:center;transition:color .25s ease}
+.fan-row.activo .fan-ico{color:#248a3d}
+.fan-txt{flex:1;min-width:0}
+.fan-txt b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fan-txt span{display:block;font-size:13px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fan-estado{flex:none;font-size:13px;font-weight:600;color:var(--blue)}
+.fan-estado.ok{color:#248a3d}
+.fan-chev{flex:none;color:var(--t4);display:flex}
+@media (prefers-reduced-motion:reduce){.fan-row{transform:none}}
 .admin-modal{position:fixed;inset:0;z-index:180;display:none;align-items:flex-end;justify-content:center}
 .admin-modal.abierto{display:flex}
 .admin-modal .bg{position:absolute;inset:0;background:rgba(0,0,0,.32);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);animation:fadeIn .3s ease both}
@@ -658,13 +643,31 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 <div class="app">
   <div class="h-wrap" id="hWrap"><header class="hdr">
     <div class="brand"><span class="badge-code">CODE<svg class="badge-holly" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/><path d="M12 13 Q21 15 22 21 Q14 20 12 14 Z" fill="#106634"/><circle cx="11" cy="10" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="14.5" cy="13.5" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="11" cy="16.5" r="2.6" fill="#e30613" stroke="#fff"/></svg></span><div class="logo"><b>XP<span class="logo-o">O<svg viewBox="0 0 34 52" aria-hidden="true"><circle cx="17" cy="5" r="3.4" fill="none" stroke="#c9a227" stroke-width="1.6"/><line x1="17" y1="8.4" x2="17" y2="17" stroke="#b4a06e" stroke-width="1.6"/><rect x="10.5" y="17" width="13" height="6.5" rx="1.8" fill="#c9a227"/><line x1="14" y1="17.8" x2="14" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/><line x1="17" y1="17.8" x2="17" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/><line x1="20" y1="17.8" x2="20" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/><defs><radialGradient id="hdr-bola-g" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#ff8a7a"/><stop offset="45%" stop-color="#e30613"/><stop offset="100%" stop-color="#8f0a20"/></radialGradient></defs><ellipse cx="17" cy="37" rx="13.5" ry="13" fill="url(#hdr-bola-g)" stroke="#7d0819" stroke-width="1"/><path d="M4.2 40 Q17 46 29.8 40" fill="none" stroke="#f2c14e" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="42.5" r="1" fill="#ffe9a8"/><circle cx="17" cy="44.2" r="1" fill="#ffe9a8"/><circle cx="24" cy="42.5" r="1" fill="#ffe9a8"/><ellipse cx="11.5" cy="31" rx="3.4" ry="2.2" fill="#ffffff" opacity=".75" transform="rotate(-24 11.5 31)"/><path d="M24.5 29.5 l.9 2.1 2.1.9 -2.1.9 -.9 2.1 -.9 -2.1 -2.1 -.9 2.1 -.9 Z" fill="#ffe9a8"/></svg></span></b><i>LOGISTICS</i></div></div>
-    <div class="hdr-right"><button class="push-ico" id="pushBtn" type="button" aria-label="Notificaciones"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="push-dot"></span></button><label class="operario" id="operarioWrap" aria-label="Operario">
-      <span class="op-avatar">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      </span>
-      <span class="op-dot" id="opDot"></span>
-      <input id="operarioInput" aria-label="Operario" placeholder="Operario" maxlength="20" autocomplete="off" spellcheck="false"/>
-    </label></div>
+    <div class="hdr-right">
+      <input type="hidden" id="operarioInput"/>
+      <button class="capsula" id="capsula" type="button" aria-label="Notificaciones, operario y administrador" aria-haspopup="true" aria-expanded="false">
+        <span class="cap-ico" id="capBell"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="cap-dot"></span></span>
+        <span class="cap-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <span class="cap-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3L20 3.5"/><path d="M16.5 7l3 3"/></svg></span>
+      </button>
+      <div class="abanico" id="abanico" role="menu" aria-label="Accesos">
+        <button class="fan-row" id="pushBtn" type="button" role="menuitem" aria-label="Notificaciones">
+          <span class="fan-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></span>
+          <span class="fan-txt"><b>Notificaciones</b><span>Avisos en este dispositivo</span></span>
+          <span class="fan-estado" id="pushEstado">Activar</span>
+        </button>
+        <button class="fan-row" id="fanOperario" type="button" role="menuitem" aria-label="Cambiar operario">
+          <span class="fan-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span class="fan-txt"><b>Operario</b><span id="fanOperarioName">Sin operario</span></span>
+          <span class="fan-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+        </button>
+        <button class="fan-row" id="adminToggle" type="button" role="menuitem" aria-label="Administrador">
+          <span class="fan-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3L20 3.5"/><path d="M16.5 7l3 3"/></svg></span>
+          <span class="fan-txt"><b>Administrador</b><span>Enviar avisos a todos</span></span>
+          <span class="fan-estado" id="adminEstado">Entrar</span>
+        </button>
+      </div>
+    </div>
   </header></div>
 
   <div class="sum-capsule" id="sumCapsule" aria-hidden="true">
@@ -785,7 +788,6 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
       <div class="list-head-bottom">
         <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="searchInput" placeholder="Buscar matrícula…" autocomplete="off" spellcheck="false" enterkeyhint="search"/><span class="kbd-hint">/</span></label>
         <button class="search-cancel" id="searchCancel" type="button">Cancelar</button>
-        <button class="admin-btn" id="adminToggle" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>Administrador</button>
       </div>
     </div>
     <div id="recordsContainer" class="records"></div>
@@ -995,9 +997,10 @@ let pendingAfterOperario=null;
 function requireOperario(cb){ const op=($('operarioInput').value||'').trim(); if(op){ cb(); return true; } pendingAfterOperario=cb; $('operarioModal').classList.add('open'); setTimeout(()=>$('operarioModalInput').focus(), 240); return false; }
 function updateOperarioUI(){
   const val=($('operarioInput').value||'').trim();
-  const wrap=$('operarioWrap'); const sumOp=$('sumOperario');
-  if(val){ wrap.classList.add('has-value'); sumOp.textContent=val; sumOp.style.color='var(--t1)'; sumOp.style.fontWeight='600'; }
-  else { wrap.classList.remove('has-value'); sumOp.textContent='Sin operario'; sumOp.style.color=''; sumOp.style.fontWeight=''; }
+  const sumOp=$('sumOperario'); const fanName=$('fanOperarioName');
+  if(fanName) fanName.textContent=val||'Sin operario';
+  if(val){ sumOp.textContent=val; sumOp.style.color='var(--t1)'; sumOp.style.fontWeight='600'; }
+  else { sumOp.textContent='Sin operario'; sumOp.style.color=''; sumOp.style.fontWeight=''; }
 }
 function updateDupHint(){
   const raw=$('matriculaInput').value; const hint=$('dupHint'); const inp=$('matriculaInput'); const status=$('matStatus');
@@ -2177,6 +2180,30 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
 
   /* Activar notificaciones */
   var pushBtn=$("pushBtn");
+  function marcarPush(activo){
+    pushBtn.classList.toggle("activo",activo);
+    pushBtn.setAttribute("aria-label",activo?"Notificaciones activadas":"Notificaciones");
+    var est=$("pushEstado"); if(est){ est.textContent=activo?"Activadas":"Activar"; est.classList.toggle("ok",activo); }
+    var bell=$("capBell"); if(bell) bell.classList.toggle("activo",activo);
+  }
+  /* Cápsula fusionada: abanico */
+  var capsula=$("capsula"), abanico=$("abanico");
+  function cerrarAbanico(){ abanico.classList.remove("abierto"); capsula.setAttribute("aria-expanded","false"); }
+  function syncAdminEstado(){ var e=$("adminEstado"); if(e) e.textContent=(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion"))?"Dentro":"Entrar"; }
+  capsula.addEventListener("click",function(ev){
+    ev.stopPropagation();
+    var abierto=abanico.classList.toggle("abierto");
+    capsula.setAttribute("aria-expanded",abierto?"true":"false");
+    if(abierto) syncAdminEstado();
+  });
+  abanico.addEventListener("click",function(){ cerrarAbanico(); });
+  document.addEventListener("click",function(ev){ if(!ev.target.closest(".hdr-right")) cerrarAbanico(); });
+  document.addEventListener("keydown",function(ev){ if(ev.key==="Escape") cerrarAbanico(); });
+  $("fanOperario").addEventListener("click",function(){
+    $("operarioModalInput").value=($("operarioInput").value||"").trim();
+    $("operarioModal").classList.add("open");
+    setTimeout(function(){$("operarioModalInput").focus();},240);
+  });
   var gate=$("pushGate"), gateMsg=$("pushGateMsg");
   var esMovil=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
   var esInforme=/[?&](recuento|informe)=/.test(location.search);
@@ -2184,7 +2211,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   function cerrarGate(){ gate.classList.remove("abierto"); document.body.style.overflow=""; }
   function estadoPush(){
     if(!("serviceWorker" in navigator)||!("PushManager" in window)){
-      pushBtn.style.display="none";
+      marcarPush(false);
       abrirGate("Primero añade esta página a la pantalla de inicio y ábrela desde ahí para activar las notificaciones.");
       return;
     }
@@ -2192,7 +2219,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       navigator.serviceWorker.getRegistration("sw.js").then(function(r){
         return r?r.pushManager.getSubscription():null;
       }).then(function(sub){
-        if(sub){pushBtn.setAttribute("aria-label","Notificaciones activadas");pushBtn.classList.add("activo");cerrarGate();}
+        if(sub){marcarPush(true);cerrarGate();}
         else abrirGate();
       }).catch(function(){abrirGate();});
     } else {
@@ -2223,7 +2250,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
         body:JSON.stringify(fila)
       });
       if(!r.ok) throw new Error("No se pudo guardar la suscripción. "+(await r.text()));
-      pushBtn.setAttribute("aria-label","Notificaciones activadas");pushBtn.classList.add("activo");
+      marcarPush(true);
       cerrarGate();
       if(typeof toast==="function") toast("Notificaciones activadas","success");
     }catch(e){
