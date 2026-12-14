@@ -1,5 +1,5 @@
 const APP_URL = 'https://vbenyx.github.io/XPO-LOGISTICS/';
-const AVATAR = 'https://vbenyx.github.io/XPO-LOGISTICS/avatar.png';
+const APP_ICON = 'https://vbenyx.github.io/XPO-LOGISTICS/icon-192.png';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
@@ -11,9 +11,8 @@ self.addEventListener('push', (e) => {
   const url = (!d.url || d.url === '/' || d.url === 'https://vbenyx.github.io/') ? APP_URL : d.url;
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || '',
-    icon: d.icon || AVATAR,
-    badge: d.badge || AVATAR,
-    image: d.image || AVATAR,
+    icon: APP_ICON,
+    badge: APP_ICON,
     tag: 'xpo-aviso',
     renotify: true,
     data: { url }
