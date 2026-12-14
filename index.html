@@ -1404,6 +1404,31 @@ body.inf-mode{background:#ffffff}
 .inf-live .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34c759;margin-right:5px}
 .inf-msg{text-align:center;color:#6e6e73;font-size:14px;padding:40px 16px;line-height:1.5}
 
+.inf-buscar{position:relative;margin-top:10px}
+.inf-buscar input{width:100%;border:1px solid transparent;border-radius:999px;padding:10px 38px 10px 36px;font-size:14px;font-weight:600;text-transform:uppercase;outline:none;background:rgba(118,118,128,.12);color:#1d1d1f;font-family:inherit;transition:background .18s ease,box-shadow .18s ease}
+.inf-buscar input:focus{background:#fff;box-shadow:0 0 0 3.5px rgba(0,113,227,.25)}
+.inf-buscar input::placeholder{text-transform:none;font-weight:500;color:#8e8e93}
+.inf-buscar .lupa{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#8e8e93;display:flex}
+.inf-buscar .limpiar{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:rgba(118,118,128,.25);color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.inf-progreso{margin-top:10px}
+.inf-prog-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:#e9e9ee}
+.inf-prog-bar span{display:block;height:100%;transition:width .5s cubic-bezier(.32,.72,0,1)}
+.inf-prog-libre{background:#d2d2d7}.inf-prog-asignada{background:#0071e3}.inf-prog-descarga{background:#ff9500}.inf-prog-descargada{background:#34c759}
+.inf-prog-chips{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:9.5px;color:#6e6e73;font-weight:600}
+.inf-prog-chips span{display:inline-flex;align-items:center;gap:4px}
+.inf-prog-chips b{color:#1d1d1f}
+.inf-prog-chips .inf-est{width:12px;height:12px}
+.inf-sinres{padding:12px 8px;text-align:center;color:#86868b;font-size:11px}
+@media (min-width:900px){
+  .inf-buscar{max-width:520px;margin:16px auto 0}
+  .inf-buscar input{font-size:16px;padding:13px 42px 13px 40px}
+  .inf-progreso{max-width:760px;margin:14px auto 0}
+  .inf-prog-bar{height:10px}
+  .inf-prog-chips{font-size:12px;gap:6px 18px;justify-content:center}
+  .inf-prog-chips .inf-est{width:14px;height:14px}
+  .inf-sinres{font-size:13px;padding:16px 8px}
+}
+
 .inf-est{width:17px;height:17px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
 .inf-est.libre{border:1.6px solid #d2d2d7;background:#fff}
 .inf-est.asignada{background:#0071e3;box-shadow:0 3px 9px rgba(0,113,227,.35)}
@@ -1573,7 +1598,7 @@ body.inf-mode{background:#ffffff}
   view.style.display="";
   view.innerHTML='<div class="inf-msg">Cargando recuento…</div>';
 
-  var informe=null, selId=null, lastJson="";
+  var informe=null, selId=null, lastJson="", filtro="", filtroFocus=false;
   var holly='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">'+
     '<path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/>'+
     '<path d="M12 13 Q21 15 22 21 Q14 20 12 14 Z" fill="#106634"/>'+
@@ -1645,6 +1670,15 @@ body.inf-mode{background:#ffffff}
     var vacias=plats.filter(function(p){return p.estado==="VACÍA";});
     var averiadas=plats.filter(function(p){return p.estado==="AVERIADA";});
     var seleccionables=cargadas.concat(vacias);
+    var q=limpiaMat(filtro);
+    function coincide(p){return !q||limpiaMat(p.matricula).indexOf(q)>-1||limpiaMat(p.camion).indexOf(q)>-1||String(p.contenido||"").toUpperCase().indexOf(String(filtro).toUpperCase())>-1;}
+    var cF=cargadas.filter(coincide), vF=vacias.filter(coincide), aF=averiadas.filter(coincide);
+    var nLibre=seleccionables.filter(function(p){return !p.camion&&p.fase!=="descargada"&&p.fase!=="descarga";}).length;
+    var nAsig=seleccionables.filter(function(p){return p.camion&&p.fase==="pendiente";}).length;
+    var nDesc=seleccionables.filter(function(p){return p.fase==="descarga";}).length;
+    var nHecha=seleccionables.filter(function(p){return p.fase==="descargada";}).length;
+    var nTot=Math.max(seleccionables.length,1);
+    function pct(n){return (n*100/nTot).toFixed(1)+"%";}
     if(!selId||!seleccionables.some(function(p){return p.id===selId;}))
       selId=seleccionables.length?seleccionables[0].id:null;
     var fecha=new Date(informe.created_at);
@@ -1682,17 +1716,31 @@ body.inf-mode{background:#ffffff}
       '<div class="inf-counter inf-c-vac"><span class="inf-dot"></span>VACÍAS<span class="n">'+vacias.length+'</span></div>'+
       '<div class="inf-counter inf-c-aver"><span class="inf-dot"></span>AVERIADAS<span class="n">'+averiadas.length+'</span></div>'+
       '</div></div>'+
+      '<div class="inf-buscar"><span class="lupa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>'+
+      '<input id="inf-buscar" placeholder="Buscar matrícula, camión o contenido" value="'+esc(filtro)+'" autocapitalize="characters" autocomplete="off" enterkeyhint="search">'+
+      (filtro?'<button class="limpiar" id="inf-limpiar" aria-label="Limpiar búsqueda">×</button>':"")+'</div>'+
+      '<div class="inf-progreso"><div class="inf-prog-bar">'+
+      '<span class="inf-prog-libre" style="width:'+pct(nLibre)+'"></span>'+
+      '<span class="inf-prog-asignada" style="width:'+pct(nAsig)+'"></span>'+
+      '<span class="inf-prog-descarga" style="width:'+pct(nDesc)+'"></span>'+
+      '<span class="inf-prog-descargada" style="width:'+pct(nHecha)+'"></span></div>'+
+      '<div class="inf-prog-chips">'+
+      '<span>'+iconoEstado({fase:"pendiente",camion:null})+'Sin asignar <b>'+nLibre+'</b></span>'+
+      '<span>'+iconoEstado({fase:"pendiente",camion:"X"})+'Asignadas <b>'+nAsig+'</b></span>'+
+      '<span>'+iconoEstado({fase:"descarga",camion:"X"})+'En descarga <b>'+nDesc+'</b></span>'+
+      '<span>'+iconoEstado({fase:"descargada",camion:"X"})+'Descargadas <b>'+nHecha+'</b></span>'+
+      '</div></div>'+
       '<div class="inf-cols"><div>'+
       '<div class="inf-h2">Cargadas <span class="pill inf-p-carg">'+cargadas.length+'</span></div>'+
       '<div class="inf-table"><div class="inf-thead inf-g-carg"><span>MATRÍCULA</span><span>CONTENIDO</span><span></span></div>'+
-      cargadas.map(rowC).join("")+'</div></div>'+
+      (cF.length?cF.map(rowC).join(""):'<div class="inf-sinres">Sin resultados</div>')+'</div></div>'+
       '<div><div class="inf-h2">Vacías <span class="pill inf-p-vac">'+vacias.length+'</span></div>'+
       '<div class="inf-table"><div class="inf-thead inf-g-vac"><span>MATRÍCULA</span><span></span></div>'+
-      vacias.map(rowV).join("")+'</div></div></div>'+
-      (averiadas.length?
+      (vF.length?vF.map(rowV).join(""):'<div class="inf-sinres">Sin resultados</div>')+'</div></div></div>'+
+      (aF.length?
         '<div class="inf-h2">Averiadas <span class="pill inf-p-aver">'+averiadas.length+'</span></div>'+
         '<div class="inf-table"><div class="inf-thead inf-g-aver"><span>MATRÍCULA</span><span>DESCRIPCIÓN</span></div>'+
-        averiadas.map(rowA).join("")+'</div>':"")+
+        aF.map(rowA).join("")+'</div>':"")+
       '<div class="inf-leyenda">'+
       '<span>'+iconoEstado({fase:"pendiente",camion:null})+'Sin asignar</span>'+
       '<span>'+iconoEstado({fase:"pendiente",camion:"X"})+'Asignada</span>'+
@@ -1705,6 +1753,14 @@ body.inf-mode{background:#ffffff}
     view.querySelectorAll("[data-sel]").forEach(function(r){
       r.addEventListener("click",function(){selId=r.getAttribute("data-sel");render();});
     });
+    var busc=document.getElementById("inf-buscar");
+    if(busc){
+      busc.addEventListener("input",function(){filtro=busc.value;filtroFocus=true;render();});
+      busc.addEventListener("blur",function(){filtroFocus=false;});
+      if(filtroFocus){busc.focus();try{busc.setSelectionRange(busc.value.length,busc.value.length);}catch(e){}}
+    }
+    var limp=document.getElementById("inf-limpiar");
+    if(limp) limp.addEventListener("click",function(){filtro="";filtroFocus=true;render();});
     view.querySelectorAll("button[data-act]").forEach(function(b){
       b.addEventListener("click",function(){
         var id=b.getAttribute("data-id"), act=b.getAttribute("data-act");
@@ -1743,7 +1799,7 @@ body.inf-mode{background:#ffffff}
   setInterval(function(){
     if(document.visibilityState!=="visible") return;
     var ae=document.activeElement;
-    if(ae&&ae.id==="inf-in"&&ae.value) return;
+    if(ae&&(ae.id==="inf-buscar"||(ae.id==="inf-in"&&ae.value))) return;
     cargar(false);
   },4000);
 })();
