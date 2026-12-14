@@ -1,27 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
 <meta name="theme-color" content="#FBFBFD"/>
@@ -53,14 +32,14 @@
 <style>
 :root{
   --blue:#0071E3; --blue-hover:#0077ED; --blue-press:#0060C0; --blue-soft:rgba(0,113,227,.11); --blue-ring:rgba(0,113,227,.22);
-  --bg:#F5F5F7; --bg2:#FBFBFD; --card:#FFFFFF;
+  --bg2:#FBFBFD; --card:#FFFFFF;
   --hair:rgba(0,0,0,.06); --hair2:rgba(0,0,0,.10);
   --t1:#1D1D1F; --t2:#6E6E73; --t3:#86868B; --t4:#C7C7CC;
   --r-xl:26px; --r-lg:18px; --r-md:12px; --r-pill:980px;
   --shadow-card:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
   --shadow-float:0 20px 48px rgba(0,0,0,.08), 0 6px 16px rgba(0,0,0,.05);
   --shadow-hover:0 12px 32px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.04);
-  --spring:cubic-bezier(.32,.72,0,1); --bounce:cubic-bezier(.34,1.56,.64,1); --smooth:cubic-bezier(.4,0,.2,1);
+  --spring:cubic-bezier(.32,.72,0,1); --bounce:cubic-bezier(.34,1.56,.64,1);
   --green:#1DAB45; --green-bg:#EAF6EE; --green-border:rgba(29,171,69,.14);
   --blue-bg:#EBF3FF; --blue-border:rgba(0,113,227,.14);
   --orange:#FF7A00; --orange-bg:#FFF2E6; --orange-border:rgba(255,122,0,.16);
@@ -150,19 +129,11 @@ input, textarea{ -webkit-appearance:none; appearance:none }
   position:relative; z-index:2;
 }
 .sheet-title{font-size:11px; font-weight:650; letter-spacing:.08em; text-transform:uppercase; color:var(--t2); transition:all .3s}
-.screens{position:relative; min-height:228px; background:var(--card); z-index:2}
-.screen{
-  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
-  padding:28px 24px 22px; opacity:0; transform:translateY(12px) scale(.985); filter:blur(8px);
-  pointer-events:none; transition:all .62s var(--spring);
-}
-.screen.active{opacity:1; transform:none; filter:none; pointer-events:auto; position:relative}
-
 
 /* Transicion de pasos estilo navegacion iOS */
-.screens{overflow:hidden; transition:height .45s cubic-bezier(.32,.72,0,1)}
-.screen{transform:translateX(28px); filter:none; background:var(--card); transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .32s ease}
-.screen.active{transform:none}
+.screens{position:relative; min-height:228px; background:var(--card); z-index:2; overflow:hidden; transition:height .45s cubic-bezier(.32,.72,0,1)}
+.screen{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:28px 24px 22px; opacity:0; transform:translateX(28px); filter:none; pointer-events:none; transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .32s ease; background:var(--card)}
+.screen.active{opacity:1; transform:none; filter:none; pointer-events:auto; position:relative}
 /* INPUT - con microanimaciones */
 .input-wrap{width:100%; max-width:420px; position:relative}
 .input-apple{
@@ -224,10 +195,8 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 .btn-dark{background:var(--t1); color:#fff; width:100%; box-shadow:0 1px 2px rgba(0,0,0,.08)} 
 .btn-dark:hover{background:#2C2C2E; transform:translateY(-1px); box-shadow:var(--shadow-hover)}
 
-
 .btn-hold{position:relative; overflow:hidden; background:rgba(118,118,128,.12); color:var(--red); border:none; width:100%; isolation:isolate; transition:transform .35s cubic-bezier(.32,.72,0,1),color .25s ease}
 .btn-hold:active{transform:scale(.985)}
-.btn-hold .hold-bg{display:none}
 .btn-hold.holding,.btn-hold.hecho{background:rgba(255,59,48,.13)}
 .hold-content{position:relative; z-index:1; display:flex; gap:7px; align-items:center; justify-content:center}
 .hold-icon{position:relative; width:27px; height:27px; display:flex; align-items:center; justify-content:center; flex:none}
@@ -243,105 +212,49 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 #holdText.cambia{opacity:0; transform:translateY(3px)}
 
 /* STATES - Apple estilo iOS 26 - Texto ultra visible + animación Apple */
-.states{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; width:100%; max-width:480px}
-.state{
-  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
-  padding:22px 10px 18px; border-radius:20px; background:rgba(255,255,255,.92); 
-  border:1px solid rgba(0,0,0,.06); backdrop-filter:blur(20px) saturate(180%); -webkit-backdrop-filter:blur(20px) saturate(180%);
-  cursor:pointer; min-height:128px; text-align:center; overflow:hidden;
-  transition:transform .45s cubic-bezier(0.16,1,0.3,1), background .3s ease, box-shadow .4s cubic-bezier(0.16,1,0.3,1), border-color .3s ease, filter .2s ease;
-  box-shadow:0 1px 2px rgba(0,0,0,.05), 0 4px 12px rgba(0,0,0,.04), 0 0 0 .5px rgba(0,0,0,.04) inset;
-  user-select:none; -webkit-tap-highlight-color:transparent; isolation:isolate;
-}
-.state::before{
-  content:""; position:absolute; inset:0; border-radius:inherit;
-  background:radial-gradient(240px 140px at 50% 0%, rgba(255,255,255,.9), transparent 60%), radial-gradient(200px 120px at 50% 100%, rgba(0,0,0,.02), transparent 70%);
-  opacity:0; transition:opacity .4s ease; pointer-events:none; z-index:0;
-}
-.state::after{
-  content:""; position:absolute; inset:0; border-radius:inherit;
-  background:radial-gradient(120px 120px at var(--mx,50%) var(--my,50%), rgba(0,113,227,.08), transparent 70%);
-  opacity:0; transition:opacity .35s ease; pointer-events:none; z-index:0;
-}
-.state:hover{background:#fff; transform:translateY(-2px); box-shadow:0 2px 6px rgba(0,0,0,.06), 0 12px 24px rgba(0,0,0,.08), 0 0 0 .5px rgba(0,0,0,.06) inset; border-color:rgba(0,0,0,.08)}
-.state:hover::before{opacity:1}
-.state:hover::after{opacity:1}
-.state:active{
-  transform:scale(.92);
-  filter:brightness(.96) saturate(1.1);
-  box-shadow:0 1px 2px rgba(0,0,0,.08) inset, 0 0 0 .5px rgba(0,0,0,.08) inset;
-  transition:transform .12s cubic-bezier(0.34,1.56,0.64,1), filter .12s ease, box-shadow .12s ease, background .12s ease;
-}
 
 .state.selected:active{transform:scale(.97); box-shadow:0 0 0 4px var(--blue-soft), 0 4px 12px rgba(0,113,227,.18)}
-.state .state-ico{width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:all .35s cubic-bezier(.32,.72,0,1); position:relative; z-index:1}
-.state[data-est="CARGADA"] .state-ico{background:rgba(52,199,89,.14); color:#248a3d}
-.state[data-est="VACÍA"] .state-ico{background:rgba(0,113,227,.12); color:var(--blue)}
-.state[data-est="AVERIADA"] .state-ico{background:rgba(255,149,0,.15); color:#c93400}
+
 .state.selected[data-est="CARGADA"] .state-ico{background:var(--green); color:#fff; transform:scale(1.06)}
 .state.selected[data-est="VACÍA"] .state-ico{background:var(--blue); color:#fff; transform:scale(1.06)}
 .state.selected[data-est="AVERIADA"] .state-ico{background:var(--orange); color:#fff; transform:scale(1.06)}
 .state:active .state-ico{transform:scale(.92)}
-.state .lb{
-  font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", system-ui, sans-serif;
-  font-size:14px; font-weight:700; letter-spacing:-.022em; color:#1D1D1F; line-height:1.1; 
-  transition:all .35s cubic-bezier(0.16,1,0.3,1); position:relative; z-index:1;
-  text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
-}
-.state:hover .lb{letter-spacing:-.024em; transform:translateY(-1px)}
-.state.selected .lb{color:#000; font-weight:800; transform:translateY(-1.5px) scale(1.02); letter-spacing:-.025em}
+
 .state:active .lb{transform:scale(.96); transition:transform .12s cubic-bezier(0.34,1.56,0.64,1)}
-.state .sl{
-  font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", system-ui, sans-serif;
-  font-size:11.5px; color:#6E6E73; font-weight:590; line-height:1.15; margin-top:-2px; 
-  transition:all .35s cubic-bezier(0.16,1,0.3,1); position:relative; z-index:1; letter-spacing:-.01em;
-}
-.state:hover .sl{color:#515154}
-.state.selected .sl{color:#424245; font-weight:600; transform:translateY(-.5px)}
-.state.selected::after{
-  content:""; position:absolute; top:10px; right:10px; width:18px; height:18px; border-radius:50%; background:var(--blue);
-  background-image:radial-gradient(circle at 50% 50%, #fff 0 2.4px, transparent 2.8px); 
-  animation:popIn .52s cubic-bezier(0.16,1,0.3,1) both;
-  box-shadow:0 2px 8px rgba(0,113,227,.32), 0 0 0 1px rgba(255,255,255,.8) inset;
-  z-index:2;
-}
-@keyframes popIn{0%{transform:scale(0) rotate(-180deg); opacity:0}60%{transform:scale(1.15) rotate(10deg)}100%{transform:scale(1) rotate(0); opacity:1}}
+
 @keyframes appleTap{0%{transform:scale(1)}40%{transform:scale(.92)}70%{transform:scale(1.04)}100%{transform:scale(1)}}
 .state.tapped{animation:appleTap .42s cubic-bezier(0.16,1,0.3,1)}
 
 /* Segmentado iOS: Cargada / Vacía / Averiada */
-.states{position:relative; background:rgba(118,118,128,.12); border-radius:14px; padding:3px; gap:0}
-.states::before{content:""; position:absolute; top:3px; bottom:3px; left:3px; width:calc((100% - 6px)/3); background:#fff; border-radius:11px; box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.08); opacity:0; transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .25s ease}
+
 .states[data-sel="0"]::before{opacity:1; transform:translateX(0)}
 .states[data-sel="1"]::before{opacity:1; transform:translateX(100%)}
 .states[data-sel="2"]::before{opacity:1; transform:translateX(200%)}
-.state{background:transparent; border:0; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; min-height:62px; padding:9px 4px; border-radius:11px; gap:4px}
-.state::before,.state::after,.state.selected::after{display:none}
-.state:hover{background:transparent; transform:none; box-shadow:none}
-.state:active{transform:scale(.96); filter:none; box-shadow:none}
+
+.state:hover{background:transparent; transform:none; box-shadow:none; border-color:rgba(0,0,0,.08)}
+.state:active{transform:scale(.96); filter:none; box-shadow:none; transition:transform .12s cubic-bezier(0.34,1.56,0.64,1), filter .12s ease, box-shadow .12s ease, background .12s ease}
 .state.selected{background:transparent; border-color:transparent; box-shadow:none; transform:none}
-.state .sl{display:none}
-.state .state-ico{width:24px; height:24px; background:transparent !important}
+
 .state.selected .state-ico{background:transparent !important; transform:none}
-.state[data-est="CARGADA"] .state-ico{color:#248a3d}
-.state[data-est="VACÍA"] .state-ico{color:var(--blue)}
-.state[data-est="AVERIADA"] .state-ico{color:#c93400}
-.state .lb{font-size:12.5px; font-weight:600; color:#6e6e73}
-.state:hover .lb{transform:none}
-.state.selected .lb{transform:none; font-weight:700}
+.state[data-est="CARGADA"] .state-ico{background:rgba(52,199,89,.14); color:#248a3d}
+.state[data-est="VACÍA"] .state-ico{background:rgba(0,113,227,.12); color:var(--blue)}
+.state[data-est="AVERIADA"] .state-ico{background:rgba(255,149,0,.15); color:#c93400}
+
+.state:hover .lb{letter-spacing:-.024em; transform:none}
+
 .state.selected[data-est="CARGADA"] .lb{color:#248a3d}
 .state.selected[data-est="VACÍA"] .lb{color:var(--blue)}
 .state.selected[data-est="AVERIADA"] .lb{color:#c93400}
 
 /* Segmentado iOS compacto: una linea, SF Pro, simbolos rellenos al elegir */
-.states{border-radius:12px}
-.states::before{border-radius:9px; transition:transform .5s cubic-bezier(.34,1.3,.64,1),opacity .25s ease}
-.state{flex-direction:row; min-height:44px; padding:6px 2px; gap:6px; border-radius:9px}
-.state .state-ico{width:19px; height:19px}
+.states{display:grid; grid-template-columns:repeat(3,1fr); gap:0; width:100%; max-width:480px; position:relative; background:rgba(118,118,128,.12); border-radius:12px; padding:3px}
+.states::before{content:""; position:absolute; top:3px; bottom:3px; left:3px; width:calc((100% - 6px)/3); background:#fff; border-radius:9px; box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.08); opacity:0; transition:transform .5s cubic-bezier(.34,1.3,.64,1),opacity .25s ease}
+.state{position:relative; display:flex; flex-direction:row; align-items:center; justify-content:center; gap:6px; padding:6px 2px; border-radius:9px; background:transparent; border:0; backdrop-filter:none; -webkit-backdrop-filter:none; cursor:pointer; min-height:44px; text-align:center; overflow:hidden; transition:transform .45s cubic-bezier(0.16,1,0.3,1), background .3s ease, box-shadow .4s cubic-bezier(0.16,1,0.3,1), border-color .3s ease, filter .2s ease; box-shadow:none; user-select:none; -webkit-tap-highlight-color:transparent; isolation:isolate}
+.state .state-ico{width:19px; height:19px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:all .35s cubic-bezier(.32,.72,0,1); position:relative; z-index:1; background:transparent !important}
 .state .state-ico svg{width:17px; height:17px}
 .state.selected .state-ico svg *{fill:currentColor}
-.state .lb{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif; font-size:13px; font-weight:600; letter-spacing:-.01em}
-.state.selected .lb{font-weight:600}
+.state .lb{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif; font-size:13px; font-weight:600; letter-spacing:-.01em; color:#6e6e73; line-height:1.1; transition:all .35s cubic-bezier(0.16,1,0.3,1); position:relative; z-index:1; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased}
+.state.selected .lb{color:#000; font-weight:600; transform:none; letter-spacing:-.025em}
 .states .state:not(:first-child)::before{display:block; content:""; position:absolute; left:0; top:26%; height:48%; width:1px; background:rgba(0,0,0,.14); opacity:1; transition:opacity .25s ease}
 .states[data-sel="0"] .state:nth-child(2)::before{opacity:0}
 .states[data-sel="1"] .state:nth-child(2)::before,.states[data-sel="1"] .state:nth-child(3)::before{opacity:0}
@@ -383,11 +296,11 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 .w::before{content:""; position:absolute; inset:0; border-radius:inherit; background:radial-gradient(300px 200px at 0% 0%, rgba(0,0,0,.02), transparent 60%); opacity:0; transition:opacity .36s; pointer-events:none}
 .w:hover{transform:translateY(-2px) scale(1.01); box-shadow:var(--shadow-hover)} .w:hover::before{opacity:1}
 .w:active{transform:scale(.98)}
-.w-k{font-size:9.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--t3); display:flex; align-items:center; gap:6px; margin-bottom:10px; transition:all .2s}
+
 .w:hover .w-k{transform:translateX(1px)}
-.w-k::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.9; transition:transform .3s var(--bounce)} .w:hover .w-k::before{transform:scale(1.3)}
+
  .w[data-k="VACÍA"] .w-k{color:var(--blue)}  .w[data-k="TOTAL"] .w-k{color:var(--t2)}
-.w-v{font-size:26px; font-weight:800; letter-spacing:-.03em; line-height:1; transition:all .3s var(--spring)}
+
 .w:hover .w-v{transform:translateY(-1px)}
 .w-v.bump{animation:countBump .52s var(--bounce) both}
 .w-foot{margin-top:6px; font-size:10.5px; color:var(--t3)} .w-foot b{color:var(--t1); font-weight:600}
@@ -451,9 +364,9 @@ input, textarea{ -webkit-appearance:none; appearance:none }
   animation:recIn .56s var(--spring) both;
 }
 @keyframes recIn{from{opacity:0; transform:translateY(10px) scale(.98)}to{opacity:1; transform:none}}
-.rec::before{content:""; position:absolute; left:0; top:0; bottom:0; width:2px; background:transparent; transition:all .3s var(--spring)}
+
 .rec[data-est="CARGADA"]::before{background:var(--green)} .rec[data-est="VACÍA"]::before{background:var(--blue)} .rec[data-est="AVERIADA"]::before{background:var(--orange)}
-.rec::before{transform:scaleY(0); transform-origin:top} .rec:hover::before{transform:scaleY(1)}
+.rec::before{content:""; position:absolute; left:0; top:0; bottom:0; width:2px; background:transparent; transition:all .3s var(--spring); transform:scaleY(0); transform-origin:top} .rec:hover::before{transform:scaleY(1)}
 .rec:last-child{border-bottom:none} .rec:hover{background:#FBFBFD; transform:translateX(2px)} .rec:active{transform:scale(.99)}
 .rec-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
 .mat{font-size:14px; font-weight:650; letter-spacing:-.015em; color:var(--t1); transition:all .2s} .rec:hover .mat{transform:translateX(1px); letter-spacing:-.01em}
@@ -479,7 +392,6 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 .seg-tabs button.active .count-badge{background:rgba(0,0,0,.08); color:var(--t1)}
 .count-badge.bump{animation:badgePop .48s var(--bounce) both; background:var(--blue) !important; color:#fff !important}
 @keyframes badgePop{0%{transform:scale(.5)}50%{transform:scale(1.3) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
-
 
 /* MODAL - micro */
 .modal{position:fixed; inset:0; display:none; place-items:center; padding:18px; z-index:60}
@@ -509,11 +421,10 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 
 @media (max-width:680px){
   .app{padding:0 12px 30px; padding-top:calc(10px + env(safe-area-inset-top)); gap:14px}
-  .hdr{height:52px} .sheet{border-radius:22px} .states{gap:8px} .state{padding:16px 6px 14px; min-height:98px}
+  .hdr{height:52px} .sheet{border-radius:22px}
    .list{border-radius:18px}
   .operario input{width:88px} .actions{gap:10px} .kbd-hint{display:none}
 }
-
 
 /* Resumen movil: tarjetas Apple compactas en una fila */
 @media (max-width:680px){
@@ -521,17 +432,15 @@ input, textarea{ -webkit-appearance:none; appearance:none }
   .widgets{grid-template-columns:repeat(4,1fr); gap:7px}
   .w{padding:11px 9px 10px; border-radius:18px; background:#fff; border:.5px solid rgba(0,0,0,.05); box-shadow:0 1px 3px rgba(0,0,0,.04),0 6px 16px rgba(0,0,0,.03)}
   .w-k{font-size:9px; letter-spacing:.04em; margin-bottom:5px; gap:4px; white-space:nowrap}
-  .w-k::before{width:5px; height:5px}
   .w-v{font-size:21px; font-weight:700; letter-spacing:-.02em}
   .w-foot{display:none}
 }
 
 /* Resumen estilo Apple: sin puntitos, palabra en color SF Pro semibold */
-.w-k{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif; font-size:12px; font-weight:600; letter-spacing:-.01em; text-transform:none; margin-bottom:6px}
-.w-k::before{display:none}
+.w-k{font-size:12px; font-weight:600; letter-spacing:-.01em; text-transform:none; color:var(--t3); display:flex; align-items:center; gap:6px; margin-bottom:6px; transition:all .2s; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif}
 .w[data-k="CARGADA"] .w-k{color:#248a3d}
 .w[data-k="AVERIADA"] .w-k{color:#c93400}
-.w-v{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",system-ui,sans-serif; font-weight:700; color:#1d1d1f}
+.w-v{font-size:26px; font-weight:700; letter-spacing:-.03em; line-height:1; transition:all .3s var(--spring); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",system-ui,sans-serif; color:#1d1d1f}
 @media (max-width:680px){ .w-k{font-size:11px; margin-bottom:4px} .w-v{font-size:22px} }
 
 /* TOAST - isla dinamica: nace con el tamano de la isla/notch y se amplia como iOS */
@@ -552,7 +461,7 @@ body.pantalla-plana .toast{top:14px}
 @media (max-width:380px){
   .app{padding-left:10px;padding-right:10px;gap:12px}
   .logo{font-size:15px}.operario input{width:74px}
-  .screen{padding:22px 16px 18px}.states{gap:6px}
+  .screen{padding:22px 16px 18px}
   .widgets{gap:6px}.w{padding:12px 10px 10px}.w-v{font-size:22px}
 }
 @media (min-width:700px){
@@ -563,7 +472,7 @@ body.pantalla-plana .toast{top:14px}
   .input-wrap,.textarea-footer{max-width:540px}
   #toS2{max-width:540px !important;height:54px !important;font-size:16px !important}
   #s3>div:last-child{max-width:540px !important}
-  .states{max-width:640px;gap:14px}
+  .states{max-width:640px}
   .actions{grid-template-columns:1.2fr 1fr 1fr}
   .btn-share{grid-column:auto}
   .widgets{gap:12px}.w{padding:18px 18px 14px}.w-v{font-size:32px}
@@ -631,9 +540,9 @@ body.pantalla-plana .toast{top:14px}
       <div class="screen" id="s2">
         <div style="font-size:13px; color:var(--t2)">Matrícula <b id="matriculaDisplay" style="color:var(--t1)">—</b></div>
         <div class="states" id="statesRow">
-          <div class="state" data-est="CARGADA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l8 4.5v8l-8 4.5-8-4.5v-8Z"/><path d="M4 8l8 4.5L20 8"/><path d="M12 12.5v8"/></svg></div><div class="lb">Cargada</div><div class="sl">Con carga</div></div>
-          <div class="state" data-est="VACÍA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" stroke-dasharray="3.5 3"/></svg></div><div class="lb">Vacía</div><div class="sl">Directo</div></div>
-          <div class="state" data-est="AVERIADA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L21 20H3Z"/><path d="M12 10v4.5"/><path d="M12 17.4h.01"/></svg></div><div class="lb">Averiada</div><div class="sl">Aviso</div></div>
+          <div class="state" data-est="CARGADA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l8 4.5v8l-8 4.5-8-4.5v-8Z"/><path d="M4 8l8 4.5L20 8"/><path d="M12 12.5v8"/></svg></div><div class="lb">Cargada</div></div>
+          <div class="state" data-est="VACÍA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" stroke-dasharray="3.5 3"/></svg></div><div class="lb">Vacía</div></div>
+          <div class="state" data-est="AVERIADA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L21 20H3Z"/><path d="M12 10v4.5"/><path d="M12 17.4h.01"/></svg></div><div class="lb">Averiada</div></div>
         </div>
         <button class="btn btn-ghost" id="back1">Volver</button>
       </div>
@@ -650,7 +559,7 @@ body.pantalla-plana .toast{top:14px}
   <div class="actions">
     <button class="btn btn-share" id="shareInforme">Compartir informe web</button>
     <button class="btn btn-dark" id="genPdf">Generar PDF</button>
-    <button class="btn btn-hold" id="clearAll"><div class="hold-bg" id="holdBg"></div><div class="hold-content"><span class="hold-icon"><svg class="hold-ring" width="27" height="27" viewBox="0 0 27 27" fill="none" aria-hidden="true"><circle class="ring-fondo" cx="13.5" cy="13.5" r="11" stroke-width="2.2"/><circle class="ring-progreso" id="holdRing" cx="13.5" cy="13.5" r="11" stroke-width="2.2"/></svg><svg class="hold-trash" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.2 7l.8 12.2A1.8 1.8 0 0 0 8.8 21h6.4a1.8 1.8 0 0 0 1.8-1.8L17.8 7"/><path d="M10 11v6M14 11v6"/></svg><svg class="hold-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span><span id="holdText">Mantén para borrar</span></div></button>
+    <button class="btn btn-hold" id="clearAll"><div class="hold-content"><span class="hold-icon"><svg class="hold-ring" width="27" height="27" viewBox="0 0 27 27" fill="none" aria-hidden="true"><circle class="ring-fondo" cx="13.5" cy="13.5" r="11" stroke-width="2.2"/><circle class="ring-progreso" id="holdRing" cx="13.5" cy="13.5" r="11" stroke-width="2.2"/></svg><svg class="hold-trash" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.2 7l.8 12.2A1.8 1.8 0 0 0 8.8 21h6.4a1.8 1.8 0 0 0 1.8-1.8L17.8 7"/><path d="M10 11v6M14 11v6"/></svg><svg class="hold-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span><span id="holdText">Mantén para borrar</span></div></button>
   </div>
   <div style="text-align:center"><button class="btn-last" id="lastInforme" style="display:none">Ver último informe compartido</button></div>
 
@@ -1305,7 +1214,6 @@ function generatePDF_ORIGINAL(){
   toast('PDF Apple generado ✓','success');
 }
 
-
 document.addEventListener('DOMContentLoaded', ()=>{
   const saveOperario=()=>{
     const v=$('operarioModalInput').value.trim(); if(!v){ $('operarioModalInput').classList.add('shake'); setTimeout(()=>$('operarioModalInput').classList.remove('shake'),420); toast('Escribe tu nombre','error'); return; }
@@ -1438,25 +1346,16 @@ body.bola-aterrizada .inf-o{color:rgba(29,29,31,0);animation:none}
 body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-out infinite}
 .inf-fecha{text-align:center;color:#86868b;font-size:10.5px;margin:1px 0 6px}
 
-
-
-
-
-
-
 .inf-cols{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:8px;align-items:start}
 .inf-h2{font-size:10px;margin:6px 1px 5px;display:flex;align-items:center;text-transform:uppercase;
   letter-spacing:.02em;color:#1d1d1f}
-.inf-h2 .pill{margin-left:auto;font-size:10px;font-weight:800;border-radius:999px;padding:1px 7px;border:1px solid}
+
 .inf-h2 .pill::before{display:none}
-.inf-h2 .pill{min-width:24px;text-align:center;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.inf-h2 .pill{margin-left:auto; font-size:10px; font-weight:800; border-radius:999px; padding:1px 7px; border:1px solid; min-width:24px; text-align:center; font-variant-numeric:tabular-nums; box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
 .inf-p-carg{background:#fff2f2;border-color:#ffd6d6;color:#e30613}
 .inf-p-vac{background:#eaf6ee;border-color:#d1ead9;color:#1dab45}
 .inf-p-aver{background:#fff2e6;border-color:#ffdcb5;color:#ff7a00}
-.inf-table{border:1px solid #e8e8ed;border-radius:16px;overflow:hidden;background:#fff;
-  box-shadow:0 6px 20px rgba(0,0,0,.05);padding:3px}
-.inf-thead{display:grid;background:#f5f5f7;color:#86868b;font-size:8px;font-weight:700;
-  letter-spacing:.03em;padding:5px 8px;border-radius:12px 12px 6px 6px}
+
 .inf-trow{display:grid;padding:5px 8px;cursor:pointer;align-items:center;background:#fff;
   column-gap:6px;border-radius:11px;position:relative;
   transition:background .22s ease,transform .14s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease}
@@ -1508,8 +1407,8 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
 
 .inf-trow.entra{animation:inf-entra .55s cubic-bezier(.32,.72,0,1) both}
 @keyframes inf-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.inf-table{overflow:visible}
-.inf-thead{position:sticky;top:8px;z-index:6;border-radius:16px 16px 0 0;background:rgba(245,245,247,.92);backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);box-shadow:0 6px 14px rgba(0,0,0,.05)}
+.inf-table{border:1px solid #e8e8ed; border-radius:16px; overflow:visible; background:#fff; box-shadow:0 6px 20px rgba(0,0,0,.05); padding:3px}
+.inf-thead{display:grid; background:rgba(245,245,247,.92); color:#86868b; font-size:8px; font-weight:700; letter-spacing:.03em; padding:5px 8px; border-radius:16px 16px 0 0; position:sticky; top:8px; z-index:6; backdrop-filter:blur(14px) saturate(180%); -webkit-backdrop-filter:blur(14px) saturate(180%); box-shadow:0 6px 14px rgba(0,0,0,.05)}
 .inf-table .inf-trow:last-child{border-radius:0 0 16px 16px}
 @media (min-width:900px){.inf-thead{top:12px;border-radius:14px}.inf-table .inf-trow:last-child{border-radius:14px}}
 
