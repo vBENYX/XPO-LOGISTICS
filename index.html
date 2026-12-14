@@ -1451,6 +1451,21 @@ body.inf-mode{background:#ffffff}
 .inf-live .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34c759;margin-right:5px}
 .inf-msg{text-align:center;color:#6e6e73;font-size:14px;padding:40px 16px;line-height:1.5}
 
+.inf-act-extra b.bump{animation:inf-bump .55s cubic-bezier(.32,1.6,.4,1) both;display:inline-block}
+@keyframes inf-bump{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
+.inf-trow.recien{animation:inf-recien 1.4s ease-out both}
+@keyframes inf-recien{0%{background:#d9f7e3;box-shadow:inset 0 0 0 1.5px #34c759}100%{background:#fff;box-shadow:none}}
+.inf-skel{max-width:560px;margin:28px auto;padding:0 16px}
+.inf-skel div{border-radius:12px;background:linear-gradient(100deg,#f0f0f3 40%,#fafafc 50%,#f0f0f3 60%);background-size:200% 100%;animation:inf-shimmer 1.3s linear infinite}
+@keyframes inf-shimmer{to{background-position:-200% 0}}
+.inf-skel .s1{height:26px;width:55%;margin:0 auto 10px}
+.inf-skel .s2{height:14px;width:38%;margin:0 auto 22px}
+.inf-skel .s3{height:44px;margin-bottom:10px}
+.inf-panel .inf-h1,.inf-panel .inf-top,.inf-panel .inf-fecha{transition:all .45s cubic-bezier(.32,.72,0,1)}
+.inf-panel.encogido .inf-h1{font-size:19px;margin-top:2px}
+.inf-panel.encogido .inf-fecha{opacity:.55;font-size:11px}
+.inf-panel.encogido .inf-top{opacity:.75}
+
 .inf-ico{width:20px;height:20px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
 .inf-ico-descarga{background:#ff9500;box-shadow:0 3px 9px rgba(255,149,0,.4)}
 .inf-ico-descarga .flecha-baja{animation:inf-baja 1.4s cubic-bezier(.32,.72,0,1) infinite}
@@ -1640,9 +1655,11 @@ body.inf-mode{background:#ffffff}
   document.querySelectorAll(".modal").forEach(function(m){m.style.display="none";});
   var view=document.getElementById("informeView");
   view.style.display="";
-  view.innerHTML='<div class="inf-msg">Cargando recuento…</div>';
+  view.innerHTML='<div class="inf-skel" aria-label="Cargando recuento"><div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s3"></div><div class="s3"></div></div>';
 
   var informe=null, selId=null, lastJson="", filtro="", filtroFocus=false, verDescargas=false;
+  var prevQuedan=null, prevHecha=null, prevFases={};
+  window.addEventListener("scroll",function(){var pn=document.querySelector(".inf-panel");if(pn)pn.classList.toggle("encogido",window.scrollY>90);},{passive:true});
   var holly='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">'+
     '<path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/>'+
     '<path d="M12 13 Q21 15 22 21 Q14 20 12 14 Z" fill="#106634"/>'+
@@ -1726,7 +1743,7 @@ body.inf-mode{background:#ffffff}
     function rowC(p,i){
       var sel=selId===p.id;
       return '<div class="inf-trow inf-g-carg'+(i%2?" alt":"")+(sel?" sel":"")+
-        (p.fase==="descargada"?" done":"")+'" data-sel="'+p.id+'">'+
+        (p.fase==="descargada"?" done":"")+(p.fase==="descargada"&&prevFases[p.id]&&prevFases[p.id]!=="descargada"?" recien":"")+'" data-sel="'+p.id+'">'+
         '<div><div class="inf-mat">'+esc(limpiaMat(p.matricula))+'</div>'+subCargada(p)+'</div>'+
         '<div><div class="inf-cont">'+esc(p.contenido||"")+'</div>'+
         (p.camion&&p.fase!=="pendiente"?'<div class="inf-sub asignada">'+esc(limpiaMat(p.camion))+'</div>':'')+
@@ -1760,8 +1777,9 @@ body.inf-mode{background:#ffffff}
       pad(caduca.getHours())+":"+pad(caduca.getMinutes());
     var quedan=cargadas.length-nHecha;
     var extrasActividad=
-      '<div class="inf-act-extra">Quedan <b>'+quedan+'</b></div>'+
-      '<div class="inf-act-extra">'+'<span class="inf-ico inf-ico-hecha"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path class="tick" d="M2 6.5 L4.8 9 L10 3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+'<b>'+nHecha+' de '+cargadas.length+'</b> descargadas</div>';
+      '<div class="inf-act-extra">Quedan <b'+(prevQuedan!==null&&prevQuedan!==quedan?' class="bump"':"")+'>'+quedan+'</b></div>'+
+      '<div class="inf-act-extra">'+'<span class="inf-ico inf-ico-hecha"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path class="tick" d="M2 6.5 L4.8 9 L10 3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+'<b'+(prevHecha!==null&&prevHecha!==nHecha?' class="bump"':"")+'>'+nHecha+' de '+cargadas.length+'</b> descargadas</div>';
+    var _pq=quedan,_ph=nHecha,_pf={}; plats.forEach(function(p){_pf[p.id]=p.fase;});
     view.innerHTML=
       '<div class="inf-panel"><div class="inf-top">'+
       '<div class="inf-reg">REGISTRADO POR<b>'+esc((informe.operario||"OPERARIO").toUpperCase())+'</b></div>'+
@@ -1802,6 +1820,7 @@ body.inf-mode{background:#ffffff}
       '<span>'+iconoEstado({fase:"descargada",camion:"X"})+'Descargada</span></div>'+
       '<p class="inf-live"><span class="live-dot"></span>En directo · se actualiza solo · enlace activo hasta el '+caducaTxt+'</p>'+
       barra(seleccionables);
+    prevQuedan=_pq; prevHecha=_ph; prevFases=_pf;
     view.querySelectorAll("[data-sel]").forEach(function(r){
       r.addEventListener("click",function(){selId=r.getAttribute("data-sel");render();});
     });
