@@ -635,6 +635,9 @@ body.pantalla-plana .toast{top:14px}
 .toast{overflow:hidden; will-change:width,height,transform}
 body.pantalla-notch .toast{top:0; border-radius:0 0 26px 26px}
 .toast .t-txt{white-space:nowrap}
+
+.toast .t-ico,.toast .t-txt{animation:tContenido .5s ease .18s both}
+@keyframes tContenido{from{opacity:0; transform:scale(.85)}to{opacity:1; transform:none}}
 /* RESPONSIVE - registro: movil intacto, tablet y ordenador aprovechan pantalla */
 @media (max-width:380px){
   .app{padding-left:10px;padding-right:10px;gap:12px}
