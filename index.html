@@ -1451,6 +1451,13 @@ body.inf-mode{background:#ffffff}
 .inf-live .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34c759;margin-right:5px}
 .inf-msg{text-align:center;color:#6e6e73;font-size:14px;padding:40px 16px;line-height:1.5}
 
+.inf-trow.entra{animation:inf-entra .55s cubic-bezier(.32,.72,0,1) both}
+@keyframes inf-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.inf-table{overflow:visible}
+.inf-thead{position:sticky;top:8px;z-index:6;border-radius:16px 16px 0 0;background:rgba(245,245,247,.92);backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);box-shadow:0 6px 14px rgba(0,0,0,.05)}
+.inf-table .inf-trow:last-child{border-radius:0 0 16px 16px}
+@media (min-width:900px){.inf-thead{top:12px;border-radius:14px}.inf-table .inf-trow:last-child{border-radius:14px}}
+
 .inf-act-extra b.bump{animation:inf-bump .55s cubic-bezier(.32,1.6,.4,1) both;display:inline-block}
 @keyframes inf-bump{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
 .inf-trow.recien{animation:inf-recien 1.4s ease-out both}
@@ -1658,7 +1665,7 @@ body.inf-mode{background:#ffffff}
   view.innerHTML='<div class="inf-skel" aria-label="Cargando recuento"><div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s3"></div><div class="s3"></div></div>';
 
   var informe=null, selId=null, lastJson="", filtro="", filtroFocus=false, verDescargas=false;
-  var prevQuedan=null, prevHecha=null, prevFases={};
+  var prevQuedan=null, prevHecha=null, prevFases={}, primeraVez=true;
   window.addEventListener("scroll",function(){var pn=document.querySelector(".inf-panel");if(pn)pn.classList.toggle("encogido",window.scrollY>90);},{passive:true});
   var holly='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">'+
     '<path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/>'+
@@ -1742,8 +1749,8 @@ body.inf-mode{background:#ffffff}
     fechaTxt=fechaTxt.charAt(0).toUpperCase()+fechaTxt.slice(1);
     function rowC(p,i){
       var sel=selId===p.id;
-      return '<div class="inf-trow inf-g-carg'+(i%2?" alt":"")+(sel?" sel":"")+
-        (p.fase==="descargada"?" done":"")+(p.fase==="descargada"&&prevFases[p.id]&&prevFases[p.id]!=="descargada"?" recien":"")+'" data-sel="'+p.id+'">'+
+      return '<div class="inf-trow inf-g-carg'+(primeraVez?" entra":"")+(i%2?" alt":"")+(sel?" sel":"")+
+        (p.fase==="descargada"?" done":"")+(p.fase==="descargada"&&prevFases[p.id]&&prevFases[p.id]!=="descargada"?" recien":"")+'" data-sel="'+p.id+'"'+(primeraVez?' style="animation-delay:'+Math.min(i*45,540)+'ms"':"")+'>'+
         '<div><div class="inf-mat">'+esc(limpiaMat(p.matricula))+'</div>'+subCargada(p)+'</div>'+
         '<div><div class="inf-cont">'+esc(p.contenido||"")+'</div>'+
         (p.camion&&p.fase!=="pendiente"?'<div class="inf-sub asignada">'+esc(limpiaMat(p.camion))+'</div>':'')+
@@ -1751,13 +1758,13 @@ body.inf-mode{background:#ffffff}
     }
     function rowV(p,i){
       var sel=selId===p.id;
-      return '<div class="inf-trow inf-g-vac'+(i%2?" alt":"")+(sel?" sel":"")+
-        '" data-sel="'+p.id+'"><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">'+
+      return '<div class="inf-trow inf-g-vac'+(primeraVez?" entra":"")+(i%2?" alt":"")+(sel?" sel":"")+
+        '" data-sel="'+p.id+'"'+(primeraVez?' style="animation-delay:'+Math.min(i*45,540)+'ms"':"")+'><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">'+
         '<span class="inf-mat">'+esc(limpiaMat(p.matricula))+'</span>'+subVacia(p)+'</div>'+
         iconoEstado(p)+'</div>';
     }
     function rowA(p,i){
-      return '<div class="inf-trow inf-g-aver'+(i%2?" alt":"")+'" style="cursor:default">'+
+      return '<div class="inf-trow inf-g-aver'+(primeraVez?" entra":"")+(i%2?" alt":"")+'" style="cursor:default">'+
         '<div class="inf-mat">'+esc(limpiaMat(p.matricula))+'</div>'+
         '<div class="inf-cont">'+esc(p.contenido||"")+'</div></div>';
     }
@@ -1820,7 +1827,7 @@ body.inf-mode{background:#ffffff}
       '<span>'+iconoEstado({fase:"descargada",camion:"X"})+'Descargada</span></div>'+
       '<p class="inf-live"><span class="live-dot"></span>En directo · se actualiza solo · enlace activo hasta el '+caducaTxt+'</p>'+
       barra(seleccionables);
-    prevQuedan=_pq; prevHecha=_ph; prevFases=_pf;
+    prevQuedan=_pq; prevHecha=_ph; prevFases=_pf; primeraVez=false;
     view.querySelectorAll("[data-sel]").forEach(function(r){
       r.addEventListener("click",function(){selId=r.getAttribute("data-sel");render();});
     });
