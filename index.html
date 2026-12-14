@@ -605,6 +605,14 @@ input, textarea{ -webkit-appearance:none; appearance:none }
   .w-v{font-size:21px; font-weight:700; letter-spacing:-.02em}
   .w-foot{display:none}
 }
+
+/* Resumen estilo Apple: sin puntitos, palabra en color SF Pro semibold */
+.w-k{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif; font-size:12px; font-weight:600; letter-spacing:-.01em; text-transform:none; margin-bottom:6px}
+.w-k::before{display:none}
+.w[data-k="CARGADA"] .w-k{color:#248a3d}
+.w[data-k="AVERIADA"] .w-k{color:#c93400}
+.w-v{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",system-ui,sans-serif; font-weight:700; color:#1d1d1f}
+@media (max-width:680px){ .w-k{font-size:11px; margin-bottom:4px} .w-v{font-size:22px} }
 /* RESPONSIVE - registro: movil intacto, tablet y ordenador aprovechan pantalla */
 @media (max-width:380px){
   .app{padding-left:10px;padding-right:10px;gap:12px}
