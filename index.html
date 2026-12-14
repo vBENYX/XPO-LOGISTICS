@@ -1404,6 +1404,27 @@ body.inf-mode{background:#ffffff}
 .inf-live .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34c759;margin-right:5px}
 .inf-msg{text-align:center;color:#6e6e73;font-size:14px;padding:40px 16px;line-height:1.5}
 
+.inf-actividad{width:100%;border:1px solid #ffe3c2;background:#fff8f1;border-radius:999px;padding:7px 13px;display:flex;align-items:center;gap:8px;font-family:inherit;font-size:11.5px;font-weight:600;color:#1d1d1f;cursor:pointer;text-align:left;transition:transform .12s ease}
+.inf-actividad:active{transform:scale(.985)}
+.inf-actividad .pulso{width:8px;height:8px;border-radius:50%;background:#ff9500;flex:none;box-shadow:0 0 0 0 rgba(255,149,0,.5);animation:inf-pulso 1.8s ease-out infinite}
+.inf-actividad.sin .pulso{background:#c7c7cc;animation:none}
+@keyframes inf-pulso{70%{box-shadow:0 0 0 7px rgba(255,149,0,0)}100%{box-shadow:0 0 0 0 rgba(255,149,0,0)}}
+.inf-actividad b{font-weight:800}
+.inf-actividad .ultima{color:#6e6e73;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inf-actividad .flecha{margin-left:auto;color:#c7c7cc;font-weight:800;flex:none;transition:transform .25s ease}
+.inf-actividad.abierta .flecha{transform:rotate(90deg)}
+.inf-descargas{margin-top:6px;border:1px solid #ffe3c2;background:#fff;border-radius:16px;padding:4px 12px}
+.inf-descargas div{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:11.5px}
+.inf-descargas div+div{border-top:1px solid #f7f0e8}
+.inf-descargas b{font-weight:800}
+.inf-descargas .cam{color:#12803a;font-weight:700}
+.inf-descargas .hace{margin-left:auto;color:#86868b;white-space:nowrap}
+@media (min-width:900px){
+  .inf-actividad{font-size:13.5px;padding:9px 18px;max-width:760px;margin:0 auto}
+  .inf-descargas{max-width:760px;margin:8px auto 0}
+  .inf-descargas div{font-size:13.5px;padding:8px 0}
+}
+
 .inf-buscar{position:relative;margin-top:8px}
 .inf-buscar input{width:100%;border:1px solid transparent;border-radius:999px;padding:10px 38px 10px 36px;font-size:14px;font-weight:600;text-transform:uppercase;outline:none;background:rgba(118,118,128,.12);color:#1d1d1f;font-family:inherit;transition:background .18s ease,box-shadow .18s ease}
 .inf-buscar input:focus{background:#fff;box-shadow:0 0 0 3.5px rgba(0,113,227,.25)}
@@ -1571,7 +1592,7 @@ body.inf-mode{background:#ffffff}
   view.style.display="";
   view.innerHTML='<div class="inf-msg">Cargando recuento…</div>';
 
-  var informe=null, selId=null, lastJson="", filtro="", filtroFocus=false;
+  var informe=null, selId=null, lastJson="", filtro="", filtroFocus=false, verDescargas=false;
   var holly='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">'+
     '<path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/>'+
     '<path d="M12 13 Q21 15 22 21 Q14 20 12 14 Z" fill="#106634"/>'+
@@ -1678,17 +1699,38 @@ body.inf-mode{background:#ffffff}
         '<div class="inf-mat">'+esc(limpiaMat(p.matricula))+'</div>'+
         '<div class="inf-cont">'+esc(p.contenido||"")+'</div></div>';
     }
+    function haceTxt(iso){
+      if(!iso) return "";
+      var seg=Math.max(0,(Date.now()-new Date(iso).getTime())/1000);
+      if(seg<60) return "ahora mismo";
+      if(seg<3600) return "hace "+Math.floor(seg/60)+" min";
+      if(seg<86400) return "hace "+Math.floor(seg/3600)+" h";
+      return "hace "+Math.floor(seg/86400)+" días";
+    }
+    var enDescarga=cargadas.filter(function(p){return p.fase==="descarga";})
+      .sort(function(a,b){return new Date(b.updated_at||0)-new Date(a.updated_at||0);});
+    var ultima=enDescarga[0]||null;
+    var caduca=new Date(fecha.getTime()+2*86400000);
+    var caducaTxt=caduca.toLocaleDateString("es-ES",{day:"numeric",month:"short"})+" "+
+      pad(caduca.getHours())+":"+pad(caduca.getMinutes());
     view.innerHTML=
       '<div class="inf-panel"><div class="inf-top">'+
       '<div class="inf-reg">REGISTRADO POR<b>'+esc((informe.operario||"OPERARIO").toUpperCase())+'</b></div>'+
       '<div class="inf-code">CODE'+holly+'</div></div>'+
       '<div class="inf-h1"><span class="inf-xpo">XP<span class="inf-o">O'+bauble+'</span></span> LOGISTICS</div>'+
       '<div class="inf-fecha">'+esc(fechaTxt)+'</div>'+
-      '<div class="inf-counters">'+
-      '<div class="inf-counter inf-c-carg"><span class="inf-dot"></span>CARGADAS<span class="n">'+cargadas.length+'</span></div>'+
-      '<div class="inf-counter inf-c-vac"><span class="inf-dot"></span>VACÍAS<span class="n">'+vacias.length+'</span></div>'+
-      '<div class="inf-counter inf-c-aver"><span class="inf-dot"></span>AVERIADAS<span class="n">'+averiadas.length+'</span></div>'+
-      '</div></div>'+
+      (enDescarga.length?
+        '<button class="inf-actividad'+(verDescargas?" abierta":"")+'" id="inf-actividad"><span class="pulso"></span>'+
+        '<b>'+enDescarga.length+' en descarga</b>'+
+        '<span class="ultima">última '+esc(limpiaMat(ultima.matricula))+' · '+haceTxt(ultima.updated_at)+'</span>'+
+        '<span class="flecha">›</span></button>'+
+        (verDescargas?'<div class="inf-descargas">'+enDescarga.map(function(p){
+          return '<div>'+iconoEstado(p)+'<b>'+esc(limpiaMat(p.matricula))+'</b>'+
+            (p.camion?'<span class="cam">'+esc(limpiaMat(p.camion))+'</span>':"")+
+            '<span class="hace">'+haceTxt(p.updated_at)+'</span></div>';
+        }).join("")+'</div>':"")
+      :'<div class="inf-actividad sin"><span class="pulso"></span><span class="ultima">Sin descargas en curso</span></div>')+
+      '</div>'+
       '<div class="inf-buscar"><span class="lupa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>'+
       '<input id="inf-buscar" placeholder="Buscar matrícula, camión o contenido" value="'+esc(filtro)+'" autocapitalize="characters" autocomplete="off" enterkeyhint="search">'+
       (filtro?'<button class="limpiar" id="inf-limpiar" aria-label="Limpiar búsqueda">×</button>':"")+'</div>'+
@@ -1721,11 +1763,13 @@ body.inf-mode{background:#ffffff}
       '<span>'+iconoEstado({fase:"descargada",camion:"X"})+'Descargada</span></div>'+
       '<div class="inf-footer"><span>© 2026 XPO LOGISTICS — Informe interno</span>'+
       '<span class="link">CODE.COM</span><span>Página 1 de 1</span></div>'+
-      '<p class="inf-live"><span class="live-dot"></span>En directo · se actualiza solo</p>'+
+      '<p class="inf-live"><span class="live-dot"></span>En directo · se actualiza solo · enlace activo hasta el '+caducaTxt+'</p>'+
       barra(seleccionables);
     view.querySelectorAll("[data-sel]").forEach(function(r){
       r.addEventListener("click",function(){selId=r.getAttribute("data-sel");render();});
     });
+    var act=document.getElementById("inf-actividad");
+    if(act) act.addEventListener("click",function(){verDescargas=!verDescargas;render();});
     var busc=document.getElementById("inf-buscar");
     if(busc){
       busc.addEventListener("input",function(){filtro=busc.value;filtroFocus=true;render();});
