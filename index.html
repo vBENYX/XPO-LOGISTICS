@@ -594,6 +594,17 @@ input, textarea{ -webkit-appearance:none; appearance:none }
   .operario input{width:88px} .actions{gap:10px} .kbd-hint{display:none}
 }
 
+
+/* Resumen movil: tarjetas Apple compactas en una fila */
+@media (max-width:680px){
+  .chart-card{padding:10px 14px; border-radius:18px}
+  .widgets{grid-template-columns:repeat(4,1fr); gap:7px}
+  .w{padding:11px 9px 10px; border-radius:18px; background:#fff; border:.5px solid rgba(0,0,0,.05); box-shadow:0 1px 3px rgba(0,0,0,.04),0 6px 16px rgba(0,0,0,.03)}
+  .w-k{font-size:9px; letter-spacing:.04em; margin-bottom:5px; gap:4px; white-space:nowrap}
+  .w-k::before{width:5px; height:5px}
+  .w-v{font-size:21px; font-weight:700; letter-spacing:-.02em}
+  .w-foot{display:none}
+}
 /* RESPONSIVE - registro: movil intacto, tablet y ordenador aprovechan pantalla */
 @media (max-width:380px){
   .app{padding-left:10px;padding-right:10px;gap:12px}
