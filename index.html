@@ -457,7 +457,57 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .aviso .a-txt{min-width:0;overflow-wrap:anywhere}
 .aviso .a-act{flex:none;border:0;background:none;color:#64b5ff;font:inherit;font-size:15px;font-weight:600;padding:4px 2px 4px 6px;cursor:pointer}
 @media (min-width:700px){.aviso{bottom:24px}body.inf-mode .aviso{bottom:104px}}
-@media (max-height:500px) and (orientation:landscape){.aviso{bottom:calc(env(safe-area-inset-bottom) + 10px);min-height:42px;padding-top:8px;padding-bottom:8px}body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 92px)}}
+
+/* Cápsula grande: se agranda solo a lo largo, hacia la izquierda desde su ancla derecha, sin salir de la cabecera */
+.cap-msg{flex:none;width:0;min-width:0;opacity:0;overflow:hidden;white-space:nowrap;display:flex;flex-direction:column;justify-content:center;gap:1px;transform:translateX(8px);transition:opacity .45s ease,transform .6s cubic-bezier(.34,1.18,.64,1);pointer-events:none}
+.cap-msg b{font-size:15px;line-height:1.15;font-weight:650;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis}
+.cap-msg span{font-size:12.5px;line-height:1.15;color:var(--t2);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.capsula.grande:not(.expandida){height:54px;padding:0 14px 0 10px;background:rgba(251,251,253,.85)}
+.capsula.grande:not(.expandida) .cap-msg{flex:1 1 auto;width:auto;opacity:1;transform:none;transition-delay:.14s}
+.capsula.grande:not(.expandida) .cap-persona-ico{width:50px;height:54px}
+.capsula.grande:not(.expandida) .cap-persona-svg{width:42px;height:42px}
+.capsula.saludo-grande:not(.expandida),.capsula.gorro:not(.expandida){width:min(252px,calc(100vw - 64px))}
+.capsula.contador:not(.expandida){width:min(308px,calc(100vw - 64px))}
+.capsula.duplicada:not(.expandida){width:min(218px,calc(100vw - 64px))}
+.capsula.camion:not(.expandida){width:min(232px,calc(100vw - 64px))}
+.capsula.descanso:not(.expandida),.capsula.sueno:not(.expandida){width:min(224px,calc(100vw - 64px))}
+.capsula.senala:not(.expandida){width:min(196px,calc(100vw - 64px))}
+.capsula.grande:not(.expandida) .cap-brazo{opacity:0;animation:none}
+.capsula.saludo-grande:not(.expandida) .cap-brazo,.capsula.gorro:not(.expandida) .cap-brazo{opacity:1;animation:capSaludoGrande 1.5s ease-in-out infinite}
+@keyframes capSaludoGrande{0%,100%{transform:rotate(-6deg)}30%{transform:rotate(-24deg)}55%{transform:rotate(14deg)}80%{transform:rotate(-16deg)}}
+.capsula.saludo-grande:not(.expandida) .cap-cabeza,.capsula.gorro:not(.expandida) .cap-cabeza{animation:capSaludoCabeza 1.5s ease-in-out infinite}
+.cap-cuenta,.cap-senal,.cap-cafe,.cap-zzz,.cap-gorro,.cap-camion{opacity:0;pointer-events:none;transform-box:view-box;transition:opacity .55s ease,transform .65s cubic-bezier(.34,1.18,.64,1)}
+.cap-cuenta{transform:rotate(-12deg) scale(.9);transform-origin:17px 15px}
+.cap-senal{transform:translateY(-1.5px) scale(.92);transform-origin:17px 15px}
+.cap-cafe{transform:translateY(1px) scale(.92);transform-origin:17px 16px}
+.cap-zzz{transform:translate(-1px,1.5px) scale(.85);transform-origin:17px 5px}
+.cap-gorro{transform:translateY(-2.2px) rotate(-14deg) scale(.85);transform-origin:12px 4.5px}
+.cap-camion{transform:translateX(-1.6px) scale(.94);transform-origin:12px 18px}
+.capsula.contador:not(.expandida) .cap-cuenta,.capsula.senala:not(.expandida) .cap-senal,.capsula.descanso:not(.expandida) .cap-cafe,.capsula.sueno:not(.expandida) .cap-zzz,.capsula.gorro:not(.expandida) .cap-gorro,.capsula.camion:not(.expandida) .cap-camion{opacity:1;transform:none}
+.capsula.contador:not(.expandida) .cap-cuenta{animation:capCuenta .8s ease-in-out infinite}
+@keyframes capCuenta{0%,100%{transform:rotate(0)}35%{transform:rotate(11deg)}70%{transform:rotate(-5deg)}}
+.capsula.contador:not(.expandida) .cap-cabeza{animation:capCuentaCabeza .8s ease-in-out infinite}
+@keyframes capCuentaCabeza{0%,100%{transform:rotate(2deg)}50%{transform:rotate(6deg) translateY(.4px)}}
+.capsula.duplicada:not(.expandida) .cap-cabeza{animation:capNiega .62s ease-in-out 3}
+@keyframes capNiega{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg) translateX(-.8px)}75%{transform:rotate(9deg) translateX(.8px)}}
+.capsula.senala:not(.expandida) .cap-senal{animation:capSenala .62s ease-in-out infinite alternate}
+@keyframes capSenala{from{transform:translateY(0)}to{transform:translateY(1.7px)}}
+.capsula.descanso:not(.expandida) .cap-cafe .cap-vapor{animation:capVapor 1.8s ease-in-out infinite}
+.capsula.descanso:not(.expandida) .cap-cabeza{animation:capCafeCabeza 2.4s ease-in-out infinite}
+@keyframes capVapor{0%,100%{opacity:.25;transform:translateY(.7px)}50%{opacity:.9;transform:translateY(-.7px)}}
+@keyframes capCafeCabeza{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg) translateY(.5px)}}
+.capsula.sueno:not(.expandida) .cap-cabeza{animation:capDuerme 3.2s ease-in-out infinite}
+.capsula.sueno:not(.expandida) .cap-zzz{animation:capZzz 3.2s ease-in-out infinite}
+@keyframes capDuerme{0%,100%{transform:rotate(5deg) translateY(.6px)}50%{transform:rotate(10deg) translateY(1.3px)}}
+@keyframes capZzz{0%,100%{opacity:.35;transform:translate(0,1px) scale(.92)}50%{opacity:1;transform:translate(.8px,-1px) scale(1.05)}}
+.cap-vapor,.cap-zzz{transform-box:view-box}
+.capsula.camion:not(.expandida) .cap-hombros{opacity:0}
+.capsula.camion:not(.expandida) .cap-cabeza{transform:translate(3.4px,-1.1px) scale(.82)}
+.capsula.camion:not(.expandida) .cap-persona-svg{animation:capCamionMarcha .5s ease-in-out infinite alternate}
+.capsula.camion:not(.expandida) .cap-rueda{animation:capRueda .55s linear infinite;transform-box:view-box}
+@keyframes capCamionMarcha{from{transform:translateX(-1.6px)}to{transform:translateX(1.6px)}}
+@keyframes capRueda{to{transform:rotate(360deg)}}
+@media (max-height:500px) and (orientation:landscape){.hdr-right{width:54px;height:42px}.capsula.grande:not(.expandida){height:46px}.capsula.grande:not(.expandida) .cap-persona-ico{width:44px;height:46px}.capsula.grande:not(.expandida) .cap-persona-svg{width:36px;height:36px}.aviso{bottom:calc(env(safe-area-inset-bottom) + 10px);min-height:42px;padding-top:8px;padding-bottom:8px}body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 92px)}}
 .btn-guardado{background:#34C759 !important;color:#fff !important;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn-guardado svg{width:17px;height:17px}
 .btn-guardado path{stroke-dasharray:20;stroke-dashoffset:20;animation:holdTick .45s cubic-bezier(.32,.72,0,1) .05s forwards}
@@ -542,8 +592,8 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .push-gate-card p{margin:0 0 18px;font-size:15px;line-height:1.45;color:var(--t2)}
 .push-gate-msg{min-height:20px;margin-top:12px;font-size:15px;color:#d70015}
 /* Cápsula de cristal líquido: solo la personita; al tocarla emergen campana y escudo, cada uno actúa directo */
-.hdr-right{position:relative}
-.capsula{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;width:58px;height:46px;padding:0 10px;border-radius:999px;background:rgba(251,251,253,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.13),inset 0 1px 0 rgba(255,255,255,.75),0 4px 16px rgba(0,0,0,.06);color:var(--t1);animation:capRespira 5s ease-in-out infinite;transition:width .65s cubic-bezier(.34,1.18,.64,1),height .65s cubic-bezier(.34,1.18,.64,1),padding .65s cubic-bezier(.34,1.18,.64,1),background .45s ease}
+.hdr-right{position:relative;width:58px;height:46px;flex:none}
+.capsula{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:5;overflow:hidden;display:flex;align-items:center;justify-content:center;width:58px;height:46px;padding:0 10px;border-radius:999px;background:rgba(251,251,253,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.13),inset 0 1px 0 rgba(255,255,255,.75),0 4px 16px rgba(0,0,0,.06);color:var(--t1);animation:capRespira 5s ease-in-out infinite;transition:width .65s cubic-bezier(.34,1.18,.64,1),height .65s cubic-bezier(.34,1.18,.64,1),padding .65s cubic-bezier(.34,1.18,.64,1),background .45s ease}
 .capsula.expandida{width:134px;padding:0 8px;background:rgba(251,251,253,.78)}
 .capsula::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.5) 50%,transparent 68%);transform:translateX(-120%);animation:capBrillo 7s ease-in-out infinite;pointer-events:none}
 @keyframes capRespira{0%,100%{box-shadow:inset 0 0 0 .5px rgba(60,60,67,.13),inset 0 1px 0 rgba(255,255,255,.75),0 4px 16px rgba(0,0,0,.06)}50%{box-shadow:inset 0 0 0 .5px rgba(60,60,67,.09),inset 0 1px 0 rgba(255,255,255,.85),0 6px 20px rgba(0,0,0,.085)}}
@@ -641,7 +691,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 @keyframes capCelebraDer{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
 .cap-persona-svg{transition:opacity .45s ease,transform .5s cubic-bezier(.34,1.24,.64,1),width .65s cubic-bezier(.34,1.18,.64,1),height .65s cubic-bezier(.34,1.18,.64,1)}
 @media (max-height:500px) and (orientation:landscape){.capsula{width:54px;height:42px;padding:0 9px}.capsula.expandida{width:118px;padding:0 7px}.capsula.sin-operario:not(.expandida),.capsula.tecleando:not(.expandida),.capsula.guardado-ok:not(.expandida),.capsula.buscando:not(.expandida),.capsula.pensando:not(.expandida),.capsula.celebrando:not(.expandida){width:68px;height:48px;padding:0 11px}.capsula.reloj:not(.expandida){width:118px;height:48px;padding:0 12px}.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.guardado-ok:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg{width:30px;height:30px}.capsula.sin-operario:not(.expandida) .cap-persona-ico,.capsula.tecleando:not(.expandida) .cap-persona-ico,.capsula.guardado-ok:not(.expandida) .cap-persona-ico,.capsula.reloj:not(.expandida) .cap-persona-ico,.capsula.buscando:not(.expandida) .cap-persona-ico,.capsula.pensando:not(.expandida) .cap-persona-ico,.capsula.celebrando:not(.expandida) .cap-persona-ico{width:42px;height:48px}.capsula .cap-btn{width:36px;height:42px}.capsula .cap-btn svg{width:23px;height:23px}.capsula.expandida .cap-lado{width:33px}.capsula.expandida .cap-campana{margin-right:1px}.capsula.expandida .cap-llave{margin-left:1px}.capsula .cap-punto{top:7px;right:3px}}
-@media (prefers-reduced-motion:reduce){.capsula,.capsula::after,#pushBtn svg,.capsula .cap-punto,.capsula.sin-operario .cap-brazo,.capsula.sin-operario .cap-cabeza,.capsula.tecleando .cap-mano-izq,.capsula.tecleando .cap-mano-der,.capsula.guardado-ok .cap-cabeza,.capsula.guardado-ok .cap-tick path,.capsula.buscando .cap-cabeza,.capsula.buscando .cap-lupa,.capsula.pensando .cap-cabeza,.capsula.pensando .cap-rasca,.capsula.pensando .cap-puntos circle,.capsula.celebrando .cap-persona-svg,.capsula.celebrando .cap-celebra-izq,.capsula.celebrando .cap-celebra-der{animation:none;transform:none}.capsula.sin-operario:not(.expandida),.capsula.tecleando:not(.expandida),.capsula.guardado-ok:not(.expandida),.capsula.buscando:not(.expandida),.capsula.pensando:not(.expandida),.capsula.celebrando:not(.expandida){width:58px;height:46px;padding:0 10px}.capsula.reloj:not(.expandida){width:112px;height:46px;padding:0 10px}.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.guardado-ok:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg{width:26px;height:26px}.capsula.sin-operario:not(.expandida) .cap-persona-ico,.capsula.tecleando:not(.expandida) .cap-persona-ico,.capsula.guardado-ok:not(.expandida) .cap-persona-ico,.capsula.reloj:not(.expandida) .cap-persona-ico,.capsula.buscando:not(.expandida) .cap-persona-ico,.capsula.pensando:not(.expandida) .cap-persona-ico,.capsula.celebrando:not(.expandida) .cap-persona-ico{width:38px;height:46px}.capsula,.capsula .cap-btn,.capsula .cap-btn svg,.capsula .cap-btn::before,.cap-brazo,.cap-cabeza,.cap-hombros,.cap-teclado,.cap-brazos-tecleo,.cap-reloj,.cap-tick,.cap-hora,.cap-lupa,.cap-rasca,.cap-puntos,.cap-celebra{transition:opacity .2s ease}}
+@media (prefers-reduced-motion:reduce){.capsula,.capsula::after,#pushBtn svg,.capsula .cap-punto,.capsula.sin-operario .cap-brazo,.capsula.sin-operario .cap-cabeza,.capsula.tecleando .cap-mano-izq,.capsula.tecleando .cap-mano-der,.capsula.guardado-ok .cap-cabeza,.capsula.guardado-ok .cap-tick path,.capsula.buscando .cap-cabeza,.capsula.buscando .cap-lupa,.capsula.pensando .cap-cabeza,.capsula.pensando .cap-rasca,.capsula.pensando .cap-puntos circle,.capsula.celebrando .cap-persona-svg,.capsula.celebrando .cap-celebra-izq,.capsula.celebrando .cap-celebra-der,.capsula.grande .cap-brazo,.capsula.grande .cap-cabeza,.capsula.grande .cap-cuenta,.capsula.grande .cap-senal,.capsula.grande .cap-cafe .cap-vapor,.capsula.grande .cap-zzz,.capsula.grande .cap-persona-svg,.capsula.grande .cap-rueda{animation:none;transform:none}.capsula.sin-operario:not(.expandida),.capsula.tecleando:not(.expandida),.capsula.guardado-ok:not(.expandida),.capsula.buscando:not(.expandida),.capsula.pensando:not(.expandida),.capsula.celebrando:not(.expandida){width:58px;height:46px;padding:0 10px}.capsula.reloj:not(.expandida){width:112px;height:46px;padding:0 10px}.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.guardado-ok:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg{width:26px;height:26px}.capsula.sin-operario:not(.expandida) .cap-persona-ico,.capsula.tecleando:not(.expandida) .cap-persona-ico,.capsula.guardado-ok:not(.expandida) .cap-persona-ico,.capsula.reloj:not(.expandida) .cap-persona-ico,.capsula.buscando:not(.expandida) .cap-persona-ico,.capsula.pensando:not(.expandida) .cap-persona-ico,.capsula.celebrando:not(.expandida) .cap-persona-ico{width:38px;height:46px}.capsula,.capsula .cap-btn,.capsula .cap-btn svg,.capsula .cap-btn::before,.cap-brazo,.cap-cabeza,.cap-hombros,.cap-teclado,.cap-brazos-tecleo,.cap-reloj,.cap-tick,.cap-hora,.cap-lupa,.cap-rasca,.cap-puntos,.cap-celebra,.cap-msg,.cap-cuenta,.cap-senal,.cap-cafe,.cap-zzz,.cap-gorro,.cap-camion{transition:opacity .2s ease}}
 .admin-modal{position:fixed;inset:0;z-index:180;display:none;align-items:flex-end;justify-content:center}
 .admin-modal.abierto{display:flex}
 .admin-modal .bg{position:absolute;inset:0;background:rgba(0,0,0,.32);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);animation:fadeIn .3s ease both}
@@ -719,7 +769,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
       <input type="hidden" id="operarioInput"/>
       <div class="capsula" id="capsula">
         <button class="cap-btn cap-lado cap-campana" id="pushBtn" type="button" aria-label="Notificaciones" aria-hidden="true" tabindex="-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.4" r="1.5"/><path d="M12 5.6c-3.7 0-6.1 2.8-6.1 6.5v2.8c0 1.5-.5 2.6-1.6 3.9-.3.4 0 1 .5 1h14.4c.5 0 .8-.6.5-1-1.1-1.3-1.6-2.4-1.6-3.9v-2.8c0-3.7-2.4-6.5-6.1-6.5Z"/><path d="M9.5 20.9a2.6 2.6 0 0 0 5 0Z"/></svg><span class="cap-punto"></span></button>
-        <button class="cap-btn cap-persona-ico" id="menuOperario" type="button" aria-label="Operario. Tocar para mostrar notificaciones y administrador" aria-expanded="false"><svg class="cap-persona-svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="cap-brazo"><path d="M6.4 16.2Q3.2 14.6 2.7 10.2" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><circle cx="2.7" cy="8.6" r="2.5"/></g><path class="cap-hombros" d="M12 13.4c-4.5 0-8 3-8 6.7 0 .5.4.9.9.9h14.2c.5 0 .9-.4.9-.9 0-3.7-3.5-6.7-8-6.7Z"/><circle class="cap-cabeza" cx="12" cy="7.6" r="4.6"/><g class="cap-reloj"><circle cx="12" cy="7.6" r="4.35" fill="none" stroke="currentColor" stroke-width="2"/><path id="capAgujaH" d="M12 7.6V5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path id="capAgujaM" d="M12 7.6V4.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="7.6" r=".9"/></g><g class="cap-brazos-tecleo"><g class="cap-mano-izq"><path d="M7 15.6Q5.8 17.7 7.2 19" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/><circle cx="7.4" cy="19.2" r="1.85"/></g><g class="cap-mano-der"><path d="M17 15.6Q18.2 17.7 16.8 19" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/><circle cx="16.6" cy="19.2" r="1.85"/></g></g><g class="cap-teclado"><rect x="2.8" y="18.7" width="18.4" height="4" rx="2" fill="rgba(118,118,128,.3)"/><path d="M5.6 20.7h.01M8.8 20.7h.01M12 20.7h.01M15.2 20.7h.01M18.4 20.7h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></g><g class="cap-tick"><path d="M7.6 16.6l3 3 5.8-6.2" fill="none" stroke="#34C759" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cap-lupa"><path d="M17.2 15.2Q19.4 16.4 20 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="18.6" cy="10.8" r="3.5" fill="rgba(251,251,253,.35)" stroke="currentColor" stroke-width="2"/><path d="M21.1 13.3 23 15.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></g><g class="cap-rasca"><path d="M17.6 15Q20.2 12.4 18.6 8.6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="18.3" cy="7.4" r="2.2"/></g><g class="cap-puntos" fill="#007AFF"><circle cx="7.6" cy="1.7" r="1.25"/><circle cx="12" cy="1.1" r="1.25"/><circle cx="16.4" cy="1.7" r="1.25"/></g><g class="cap-celebra"><g class="cap-celebra-izq"><path d="M6.5 15Q3.4 13 2.8 9.4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="2.8" cy="7.8" r="2.4"/></g><g class="cap-celebra-der"><path d="M17.5 15Q20.6 13 21.2 9.4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="21.2" cy="7.8" r="2.4"/></g></g></svg><span class="cap-punto"></span></button><span class="cap-hora" id="capHora" aria-hidden="true"></span>
+        <button class="cap-btn cap-persona-ico" id="menuOperario" type="button" aria-label="Operario. Tocar para mostrar notificaciones y administrador" aria-expanded="false"><svg class="cap-persona-svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="cap-brazo"><path d="M6.4 16.2Q3.4 14.8 2.9 11" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M.9 10.6c-.7-1-.5-2.4.3-3.1-.5-1-.2-2.2.7-2.7.1-1 .9-1.7 1.8-1.5.7-.6 1.8-.4 2.3.4.8.1 1.3.9 1.1 1.7.7.7.7 1.9 0 2.7.4 1.4-.3 2.9-1.6 3.5-1.5.7-3.4.2-4.6-1Z"/><path d="M2.1 5.1c.2 1 .2 2 0 3M4 4.4c.2 1.1.2 2.2 0 3.3M5.8 5.3c.1 1 0 2-.3 2.9" fill="none" stroke="rgba(251,251,253,.85)" stroke-width=".65" stroke-linecap="round"/></g><path class="cap-hombros" d="M12 13.4c-4.5 0-8 3-8 6.7 0 .5.4.9.9.9h14.2c.5 0 .9-.4.9-.9 0-3.7-3.5-6.7-8-6.7Z"/><circle class="cap-cabeza" cx="12" cy="7.6" r="4.6"/><g class="cap-reloj"><circle cx="12" cy="7.6" r="4.35" fill="none" stroke="currentColor" stroke-width="2"/><path id="capAgujaH" d="M12 7.6V5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path id="capAgujaM" d="M12 7.6V4.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="7.6" r=".9"/></g><g class="cap-brazos-tecleo"><g class="cap-mano-izq"><path d="M7 15.6Q5.8 17.7 7.2 19" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/><path d="M5.7 20.2c-.4-.8-.2-1.8.5-2.3.2-.8 1-1.3 1.8-1.2.8-.4 1.8.1 2.1 1 .2 1-.4 2-1.4 2.4-1 .4-2.3.4-3 .1Z"/><path d="M7 17.4c.1.7.1 1.4 0 2M8.5 17.6c.1.7 0 1.3-.2 1.9" fill="none" stroke="rgba(251,251,253,.85)" stroke-width=".5" stroke-linecap="round"/></g><g class="cap-mano-der"><path d="M17 15.6Q18.2 17.7 16.8 19" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/><path d="M18.3 20.2c.4-.8.2-1.8-.5-2.3-.2-.8-1-1.3-1.8-1.2-.8-.4-1.8.1-2.1 1-.2 1 .4 2 1.4 2.4 1 .4 2.3.4 3 .1Z"/><path d="M17 17.4c-.1.7-.1 1.4 0 2M15.5 17.6c-.1.7 0 1.3.2 1.9" fill="none" stroke="rgba(251,251,253,.85)" stroke-width=".5" stroke-linecap="round"/></g></g><g class="cap-teclado"><rect x="2.8" y="18.7" width="18.4" height="4" rx="2" fill="rgba(118,118,128,.3)"/><path d="M5.6 20.7h.01M8.8 20.7h.01M12 20.7h.01M15.2 20.7h.01M18.4 20.7h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></g><g class="cap-tick"><path d="M7.6 16.6l3 3 5.8-6.2" fill="none" stroke="#34C759" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cap-lupa"><path d="M17.2 15.2Q19.4 16.4 20 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="18.6" cy="10.8" r="3.5" fill="rgba(251,251,253,.35)" stroke="currentColor" stroke-width="2"/><path d="M21.1 13.3 23 15.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></g><g class="cap-rasca"><path d="M17.6 15Q20.2 12.4 18.6 8.6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M16.6 8.9c-.5-.9-.3-2 .4-2.5-.3-.8 0-1.8.7-2.2.2-.8.9-1.3 1.6-1.1.6-.4 1.5-.2 1.9.5.6.2 1 .9.8 1.5.5.6.5 1.6 0 2.2.2 1.2-.4 2.3-1.5 2.8-1.2.5-2.8.1-3.9-1.2Z"/><path d="M18 5c.1.8.1 1.6 0 2.4M19.6 4.5c.1.9.1 1.8 0 2.6" fill="none" stroke="rgba(251,251,253,.85)" stroke-width=".55" stroke-linecap="round"/></g><g class="cap-puntos" fill="#007AFF"><circle cx="7.6" cy="1.7" r="1.25"/><circle cx="12" cy="1.1" r="1.25"/><circle cx="16.4" cy="1.7" r="1.25"/></g><g class="cap-celebra"><g class="cap-celebra-izq"><path d="M6.5 15Q3.4 13 2.8 9.4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M.9 9.4c-.6-1-.4-2.2.4-2.8-.4-.9-.1-2 .7-2.4.2-.9 1-1.5 1.8-1.3.7-.5 1.7-.3 2.1.5.7.2 1.1 1 .9 1.7.6.7.6 1.8-.1 2.5.3 1.3-.4 2.6-1.6 3.1-1.4.6-3.1.1-4.2-1.3Z"/><path d="M2.3 4.9c.2.9.2 1.8 0 2.7M4.1 4.3c.2 1 .2 2 0 3" fill="none" stroke="rgba(251,251,253,.85)" stroke-width=".6" stroke-linecap="round"/></g><g class="cap-celebra-der"><path d="M17.5 15Q20.6 13 21.2 9.4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M23.1 9.4c.6-1 .4-2.2-.4-2.8.4-.9.1-2-.7-2.4-.2-.9-1-1.5-1.8-1.3-.7-.5-1.7-.3-2.1.5-.7.2-1.1 1-.9 1.7-.6.7-.6 1.8.1 2.5-.3 1.3.4 2.6 1.6 3.1 1.4.6 3.1.1 4.2-1.3Z"/><path d="M21.7 4.9c-.2.9-.2 1.8 0 2.7M19.9 4.3c-.2 1-.2 2 0 3" fill="none" stroke="rgba(251,251,253,.85)" stroke-width=".6" stroke-linecap="round"/></g></g><g class="cap-cuenta"><path d="M17 15Q19.8 15.6 21 17.4" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/><path d="M19.6 16.2c.9-.5 2-.2 2.5.7.8.3 1.2 1.3.8 2.1.4.8 0 1.8-.9 2.1-.2.9-1.2 1.4-2.1 1-.9.3-1.9-.3-2.1-1.2-.7-.7-.6-1.9.2-2.5-.2-1 .5-2 1.6-2.2Z"/><path d="M20.6 17.1c.6.6 1 1.3 1.2 2.1M19.3 17.8c.5.7.8 1.5.9 2.3" fill="none" stroke="rgba(251,251,253,.85)" stroke-width=".55" stroke-linecap="round"/></g><g class="cap-senal"><path d="M17 15Q19.6 16.2 20.2 18.6" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/><path d="M18.7 17.6c.8-.6 2-.4 2.6.4.7.4 1 1.4.5 2.1.5.9.1 2-.9 2.3-.9.4-2-.1-2.3-1.1-.7-.6-.8-1.7-.2-2.4-.4-.9.1-2 .3-1.3Z"/><path d="M20.5 19.2v3.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g><g class="cap-cafe"><path d="M17 15.4Q19.4 16.4 19.8 18.2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M17.9 16.9h4.6l-.5 3.4c-.1.8-.8 1.4-1.6 1.4h-1c-.8 0-1.5-.6-1.6-1.4l-.5-3.4Z" fill="#fff" stroke="currentColor" stroke-width="1.1"/><path d="M22.5 17.6c1 .1 1.6.8 1.5 1.6-.1.9-.9 1.5-1.9 1.4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path class="cap-vapor" d="M19.2 15.4c-.5-.8.5-1.2 0-2M21.1 15.4c-.5-.8.5-1.2 0-2" fill="none" stroke="#8e8e93" stroke-width="1" stroke-linecap="round"/></g><g class="cap-zzz" fill="#007AFF" font-family="inherit" font-weight="700"><text x="16.6" y="6.4" font-size="4.6">Z</text><text x="19.6" y="3.6" font-size="3.4" opacity=".7">Z</text></g><g class="cap-gorro"><path d="M6.8 5.6C8 2.4 11.4.6 14.8 1.2c2.4.4 4.2 2 4.9 4.2-2.6-1-5.4-1.5-8.2-1.3-1.7.1-3.3.6-4.7 1.5Z" fill="#e30613"/><path d="M14.8 1.2c1.9.3 3.6 1.5 4.6 3.2.6-.1 1.2.4 1.3 1 .1.7-.5 1.3-1.2 1.3-.7 0-1.2-.6-1.2-1.3" fill="#e30613"/><circle cx="19.5" cy="5.7" r="1.7" fill="#fff"/><rect x="6.2" y="4.9" width="12.2" height="2.5" rx="1.25" fill="#fff"/></g><g class="cap-camion"><rect x="1.2" y="10.6" width="11.6" height="7.6" rx="1.4" fill="#007AFF"/><path d="M12.8 13.2h4.2l3.4 3v2H12.8v-5Z" fill="#248a3d"/><path d="M14.6 13.9h2.1l2.2 2h-4.3v-2Z" fill="#dff1ff"/><rect x="1.2" y="17.6" width="19.2" height="1.5" rx=".75"/><g class="cap-rueda" style="transform-origin:5.4px 20.2px"><circle cx="5.4" cy="20.2" r="2.1"/><circle cx="5.4" cy="20.2" r=".8" fill="#fff"/><path d="M5.4 18.4v3.6M3.6 20.2h3.6" stroke="#fff" stroke-width=".7"/></g><g class="cap-rueda" style="transform-origin:16.8px 20.2px"><circle cx="16.8" cy="20.2" r="2.1"/><circle cx="16.8" cy="20.2" r=".8" fill="#fff"/><path d="M16.8 18.4v3.6M15 20.2h3.6" stroke="#fff" stroke-width=".7"/></g></g></svg><span class="cap-punto"></span></button><span class="cap-msg" id="capMsg" aria-hidden="true"><b id="capMsgTit"></b><span id="capMsgSub"></span></span><span class="cap-hora" id="capHora" aria-hidden="true"></span>
         <button class="cap-btn cap-lado cap-llave" id="adminToggle" type="button" aria-label="Administrador" aria-hidden="true" tabindex="-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l7.8 2.8v6c0 4.7-3.2 7.9-7.8 9.4C7.4 19.7 4.2 16.5 4.2 11.8v-6L12 3Z"/><path d="M8.7 12.1l2.3 2.3 4.4-4.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
@@ -1013,7 +1063,7 @@ function findDuplicate(mat, excludeId=null){ const n=normalize(mat); if(!n) retu
 let curStep=1;
 function salienteExiste(n){ const a=document.querySelector('.screen.active'); return !!a && a.id!=='s'+n; }
 function showStep(n){
-  const dir=n>=curStep?1:-1; curStep=n;
+  const avanza=n>curStep; const dir=n>=curStep?1:-1; curStep=n; if(avanza&&window.personaSenala) personaSenala(n);
   const tit=$('flowTitle'), cur=tit.querySelector('.st-cur'), nuevo=['Matrícula','Estado','Detalle'][n-1];
   tit.querySelectorAll('.st-clone').forEach(c=>c.remove()); cur.getAnimations().forEach(a=>a.cancel());
   if(cur.textContent!==nuevo && !REDUCED && salienteExiste(n)){
@@ -1068,7 +1118,7 @@ function updateDupHint(){
   if(dup){
     inp.classList.add('is-duplicate'); inp.classList.remove('is-valid');
     status.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9"/><path d="M12 18.5h.01"/></svg>'; status.classList.add('show','dup'); status.classList.remove('show'); void status.offsetWidth; status.classList.add('show','dup');
-    hint.style.visibility='visible'; hint.innerHTML=`Duplicada — <b>${escHtml(dup.matricula)}</b> · ${escHtml(dup.estado)} · ${escHtml(dup.timestamp)}`;
+    hint.style.visibility='visible'; if(window.personaDuplicada) personaDuplicada(dup.matricula); hint.innerHTML=`Duplicada — <b>${escHtml(dup.matricula)}</b> · ${escHtml(dup.estado)} · ${escHtml(dup.timestamp)}`;
   } else if(r.ok){
     inp.classList.remove('is-duplicate'); inp.classList.add('is-valid');
     status.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>'; status.classList.remove('dup'); status.classList.add('show'); 
@@ -1092,7 +1142,7 @@ function commitRecord(rec){
   data.push(rec); save(); saveLastReg(); triggerBadgeEffect(rec.estado);
   $('matriculaInput').value=''; $('contenidoInput').value=''; $('charCount').textContent='0 / 120'; curMat=''; curEst='';
   document.querySelectorAll('.state').forEach(c=>c.classList.remove('selected'));
-  try{ localStorage.removeItem(DRAFT); }catch{} render(); showStep(1); confirmarGuardado(); updateDupHint();
+  try{ localStorage.removeItem(DRAFT); }catch{} render(); showStep(1); confirmarGuardado(); if(rec.estado==='CARGADA'&&window.personaCamion) personaCamion(rec.matricula); updateDupHint();
 }
 let pickTimer=null;
 function pickEst(est){ clearTimeout(pickTimer); curEst=est; $('statesRow').dataset.sel=['CARGADA','VACÍA','AVERIADA'].indexOf(est); document.querySelectorAll('.state').forEach(c=>{ c.classList.toggle('selected', c.dataset.est===est); c.setAttribute('aria-pressed', c.dataset.est===est?'true':'false'); }); $('estadoDisplay').textContent=est; if(navigator.vibrate) navigator.vibrate(12); if(est==='VACÍA'){ const rec={id:Date.now()+Math.random(), matricula:curMat, estado:'VACÍA', contenido:'', timestamp:hour(), iso:new Date().toISOString()}; handleNewRecord(rec); return; } pickTimer=setTimeout(()=>{ if(curMat&&curEst===est) showStep(3); }, 180); }
@@ -2275,14 +2325,16 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   var sinMovimiento=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var ultimoTecleo=0, tecleoTimer=null, relojTimer=null, relojFin=null, guardadoFin=null, campoActivo=null, relojVisto=false;
   var buscandoTimer=null, pensandoTimer=null, celebrandoTimer=null, campoBusqueda=null;
-  function personaQuieta(){ capsula.classList.remove("tecleando","reloj","guardado-ok","buscando","pensando","celebrando"); }
-  capsula.addEventListener("pointerdown",function(){ personaQuieta(); clearTimeout(tecleoTimer); clearTimeout(relojFin); clearTimeout(guardadoFin); clearTimeout(buscandoTimer); clearTimeout(celebrandoTimer); });
+  var grandeTimer=null, grandeClase="";
+  function cerrarGrande(){ clearTimeout(grandeTimer); var habia=!!grandeClase; if(grandeClase) capsula.classList.remove("grande",grandeClase); grandeClase=""; if(habia&&!secuenciaAbierta){ if(campoActivo) capsula.classList.add("tecleando"); else if(campoBusqueda) capsula.classList.add("buscando"); } }
+  function personaQuieta(){ cerrarGrande(); capsula.classList.remove("tecleando","reloj","guardado-ok","buscando","pensando","celebrando"); }
+  capsula.addEventListener("pointerdown",function(){ ultimaActividad=Date.now(); personaQuieta(); clearTimeout(tecleoTimer); clearTimeout(relojFin); clearTimeout(guardadoFin); clearTimeout(buscandoTimer); clearTimeout(celebrandoTimer); });
   function empezarTecleo(){
     ultimoTecleo=Date.now();
     if(sinMovimiento||secuenciaAbierta||document.querySelector(".push-gate.abierto")) return;
     if(capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")) return;
     clearTimeout(relojFin); clearTimeout(guardadoFin); clearTimeout(tecleoTimer);
-    capsula.classList.remove("reloj","guardado-ok","buscando");
+    cerrarGrande(); capsula.classList.remove("reloj","guardado-ok","buscando");
     capsula.classList.add("tecleando");
   }
   ["matriculaInput","contenidoInput","editMatricula","editContenido"].forEach(function(id){
@@ -2314,7 +2366,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     if(sinMovimiento||secuenciaAbierta||document.querySelector(".push-gate.abierto")) return;
     if(capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")) return;
     clearTimeout(relojFin); clearTimeout(guardadoFin); clearTimeout(buscandoTimer);
-    capsula.classList.remove("reloj","guardado-ok","tecleando");
+    cerrarGrande(); capsula.classList.remove("reloj","guardado-ok","tecleando");
     capsula.classList.add("buscando");
   }
   (function(){
@@ -2366,7 +2418,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   }
   function mostrarReloj(){
     if(sinMovimiento) return;
-    if(document.hidden||secuenciaAbierta||capsula.classList.contains("sin-operario")||capsula.classList.contains("tecleando")||capsula.classList.contains("buscando")||capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")||campoActivo||campoBusqueda||Date.now()-ultimoTecleo<20000||document.querySelector(".modal.open,.admin-modal.abierto,.push-gate.abierto")){
+    if(document.hidden||secuenciaAbierta||capsula.classList.contains("sin-operario")||capsula.classList.contains("tecleando")||capsula.classList.contains("buscando")||capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")||capsula.classList.contains("grande")||campoActivo||campoBusqueda||Date.now()-ultimoTecleo<20000||document.querySelector(".modal.open,.admin-modal.abierto,.push-gate.abierto")){
       clearTimeout(relojTimer);
       relojTimer=setTimeout(mostrarReloj, relojVisto?240000+Math.random()*120000:15000);
       return;
@@ -2382,6 +2434,68 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     relojFin=setTimeout(function(){ capsula.classList.remove("reloj"); },5000);
   }
   if(!sinMovimiento) programarReloj();
+
+  /* Cápsula grande con mensajes: se agranda solo a lo largo dentro de la cabecera */
+  var ultimaActividad=Date.now(), saludoHecho=false, contadorVisto=false, proximoContador=Date.now()+35000, proximoGorro=Date.now()+150000, cafeEnEsteReposo=false, dupAvisada="";
+  ["pointerdown","keydown","input","focusin"].forEach(function(ev){ document.addEventListener(ev,function(){ ultimaActividad=Date.now(); cafeEnEsteReposo=false; if(capsula.classList.contains("sueno")||capsula.classList.contains("descanso")) cerrarGrande(); },{passive:true}); });
+  var ultimoScrollY=window.scrollY;
+  window.addEventListener("scroll",function(){ ultimaActividad=Date.now(); var y=window.scrollY; if(Math.abs(y-ultimoScrollY)>6&&capsula.classList.contains("grande")) cerrarGrande(); ultimoScrollY=y; },{passive:true});
+  function horaCorta(){ var d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+  function nombreOperario(){ return (($("operarioInput").value||"")||(function(){ try{return localStorage.getItem("xpo-operario")||"";}catch(e){return "";} })()).trim(); }
+  function modalAbierto(){ return !!document.querySelector(".modal.open,.admin-modal.abierto,.push-gate.abierto"); }
+  function ocupado(){ return secuenciaAbierta||campoActivo||campoBusqueda||capsula.classList.contains("tecleando")||capsula.classList.contains("buscando")||capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")||capsula.classList.contains("reloj")||modalAbierto()||document.hidden; }
+  function mostrarGrande(clase,titulo,sub,duracion){
+    if(sinMovimiento||secuenciaAbierta||document.hidden) return false;
+    clearTimeout(relojFin); clearTimeout(guardadoFin); clearTimeout(celebrandoTimer);
+    capsula.classList.remove("reloj","guardado-ok","tecleando","buscando","celebrando");
+    cerrarGrande();
+    $("capMsgTit").textContent=titulo; $("capMsgSub").textContent=sub||"";
+    grandeClase=clase; capsula.classList.add("grande",clase);
+    if(duracion) grandeTimer=setTimeout(cerrarGrande,duracion);
+    return true;
+  }
+  function saludoGrande(){
+    if(saludoHecho||sinMovimiento) return;
+    if(ocupado()){ setTimeout(saludoGrande,4000); return; }
+    saludoHecho=true;
+    var nombre=nombreOperario();
+    mostrarGrande("saludo-grande",nombre?("Hola, "+nombre):"Hola",horaCorta()+(nombre?"":" · toca y dime tu nombre"),3200);
+  }
+  setTimeout(saludoGrande,700);
+  function contadorGrande(){
+    var rows=[]; try{ rows=JSON.parse(localStorage.getItem("xpo-mobile-final-v4")||"[]"); }catch(e){}
+    if(!Array.isArray(rows)) rows=[];
+    var c=0,v=0,a=0; rows.forEach(function(r){ if(r.estado==="CARGADA")c++; else if(r.estado==="VACÍA")v++; else if(r.estado==="AVERIADA")a++; });
+    return mostrarGrande("contador",c+" cargadas · "+v+" vacías",a+" averiada"+(a===1?"":"s")+" · "+rows.length+" en total",3600);
+  }
+  window.personaDuplicada=function(mat){
+    if(sinMovimiento||secuenciaAbierta||dupAvisada===mat) return;
+    dupAvisada=mat; setTimeout(function(){ if(dupAvisada===mat) dupAvisada=""; },8000);
+    mostrarGrande("duplicada","Duplicada",mat+" ya está registrada",2800);
+  };
+  window.personaCamion=function(mat){
+    if(sinMovimiento||secuenciaAbierta) return;
+    setTimeout(function(){ mostrarGrande("camion","Cargada en marcha",mat,3200); },350);
+  };
+  window.personaSenala=function(n){
+    if(sinMovimiento||secuenciaAbierta||modalAbierto()) return;
+    if(capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")) return;
+    mostrarGrande("senala",n===2?"Elige el estado":"Añade el detalle","Te sigo desde aquí",1700);
+  };
+  setInterval(function(){
+    if(sinMovimiento||document.hidden||ocupado()||capsula.classList.contains("grande")) return;
+    var ahora=Date.now(), reposo=ahora-ultimaActividad;
+    if(reposo>=240000){ mostrarGrande("sueno","Descansando","Toca y despierto",0); return; }
+    if(reposo>=90000&&!cafeEnEsteReposo){ cafeEnEsteReposo=true; mostrarGrande("descanso","Pausa para un café","Llevas un rato sin tocar",4200); return; }
+    if(ahora>=proximoContador&&reposo>=12000&&!capsula.classList.contains("sin-operario")){
+      if(contadorGrande()){ contadorVisto=true; proximoContador=ahora+240000+Math.random()*120000; }
+      return;
+    }
+    if(ahora>=proximoGorro&&reposo>=20000){
+      proximoGorro=ahora+240000+Math.random()*180000;
+      mostrarGrande("gorro","¡Feliz Navidad!","De parte de la personita",3400);
+    }
+  },5000);
   $("menuOperario").addEventListener("click",function(){
     if(!secuenciaAbierta){ abrirSecuencia(); return; }
     cerrarSecuencia();
