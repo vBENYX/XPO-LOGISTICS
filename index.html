@@ -545,7 +545,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .push-gate-card h3{margin:0 0 8px;font-size:20px;font-weight:700;letter-spacing:-.01em}
 .push-gate-card p{margin:0 0 18px;font-size:15px;line-height:1.45;color:var(--t2)}
 .push-gate-msg{min-height:20px;margin-top:12px;font-size:15px;color:#d70015}
-/* Cápsula fusionada estilo barra de estado + menú circular */
+/* Cápsula fusionada estilo barra de estado + menú contextual de cristal */
 .hdr-right{position:relative}
 .capsula{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;height:38px;padding:0 15px;border:0;border-radius:999px;background:rgba(251,251,253,.66);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.14),0 4px 16px rgba(0,0,0,.06);color:var(--t1);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s ease,transform .35s cubic-bezier(.34,1.4,.64,1);animation:capRespira 5s ease-in-out infinite}
 .capsula::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:capBrillo 7s ease-in-out infinite;pointer-events:none}
@@ -565,25 +565,22 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula .cap-dot{position:absolute;top:-2px;right:-3px;width:7px;height:7px;border-radius:50%;background:#007AFF;border:1.5px solid #fff;opacity:1;transform:scale(1);transition:all .35s cubic-bezier(.34,1.4,.64,1);animation:capPulso 2.6s ease-in-out infinite}
 @keyframes capPulso{0%,100%{box-shadow:0 0 0 0 rgba(0,122,255,.35)}50%{box-shadow:0 0 0 4px rgba(0,122,255,0)}}
 .capsula .cap-ico.activo .cap-dot{background:#34C759;opacity:1;transform:scale(1);animation:none;box-shadow:none}
-.menu-circular{position:absolute;top:calc(100% + 10px);right:0;width:min(264px,calc(100vw - 32px));aspect-ratio:1;border-radius:50%;background:rgba(251,251,253,.78);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.12),0 18px 44px rgba(0,0,0,.14);opacity:0;visibility:hidden;pointer-events:none;transform-origin:82% 0;transform:translateY(-10px) scale(.94);transition:transform .5s cubic-bezier(.34,1.25,.64,1),opacity .3s ease,visibility 0s linear .5s;z-index:60}
-.menu-circular.abierto{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:transform .5s cubic-bezier(.34,1.25,.64,1),opacity .3s ease}
-.menu-op{position:absolute;width:96px;padding:0;border:0;background:none;font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;transform:translate(-50%,calc(-50% + 10px)) scale(.88);transition:transform .5s cubic-bezier(.34,1.35,.64,1),opacity .3s ease}
-.menu-circular.abierto .menu-op{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.menu-circular.abierto .menu-op:nth-child(2){transition-delay:.05s}
-.menu-circular.abierto .menu-op:nth-child(3){transition-delay:.1s}
-.menu-op:nth-child(1){left:50%;top:27%}
-.menu-op:nth-child(2){left:29%;top:72%}
-.menu-op:nth-child(3){left:71%;top:72%}
-.menu-op:disabled{opacity:.65}
-.menu-ico{width:52px;height:52px;flex:none;border-radius:50%;background:rgba(118,118,128,.12);color:var(--t2);display:flex;align-items:center;justify-content:center;transition:background .2s ease,color .25s ease,transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .25s ease}
-.menu-op:active .menu-ico{background:rgba(0,122,255,.16);color:var(--blue);transform:scale(.9);box-shadow:inset 0 0 0 .5px rgba(0,122,255,.25)}
-.menu-op.activo:active .menu-ico{background:rgba(52,199,89,.24);color:#248a3d;box-shadow:inset 0 0 0 .5px rgba(52,199,89,.3)}
-.menu-op.activo .menu-ico{color:#248a3d;background:rgba(52,199,89,.14)}
-.menu-op b{max-width:96px;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1.2;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.menu-estado{max-width:96px;font-size:11px;font-weight:600;line-height:1.2;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-contextual{position:absolute;top:calc(100% + 10px);right:0;width:min(260px,calc(100vw - 32px));border-radius:24px;overflow:hidden;background:rgba(251,251,253,.72);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.12),0 18px 44px rgba(0,0,0,.14);opacity:0;visibility:hidden;pointer-events:none;transform-origin:82% 0;transform:translateY(-8px) scale(.96);transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .28s ease,visibility 0s linear .45s;z-index:60}
+.menu-contextual.abierto{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .28s ease}
+.menu-fila{position:relative;width:100%;min-height:52px;padding:0 16px;border:0;background:none;font:inherit;display:flex;align-items:center;gap:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left;opacity:0;transform:translateY(6px);transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .3s ease,background .15s ease}
+.menu-contextual.abierto .menu-fila{opacity:1;transform:none}
+.menu-contextual.abierto .menu-fila:nth-child(2){transition-delay:.04s}
+.menu-contextual.abierto .menu-fila:nth-child(3){transition-delay:.08s}
+.menu-fila + .menu-fila::before{content:"";position:absolute;top:0;left:52px;right:0;height:.5px;background:rgba(60,60,67,.16)}
+.menu-fila:active{background:rgba(118,118,128,.16)}
+.menu-fila:disabled{opacity:.65}
+.menu-fila-ico{width:24px;flex:none;color:var(--t2);display:flex;align-items:center;justify-content:center;transition:color .25s ease}
+.menu-fila.activo .menu-fila-ico{color:#248a3d}
+.menu-fila-nombre{flex:1;min-width:0;font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1.25;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-estado{flex:none;max-width:104px;font-size:13px;font-weight:500;line-height:1.25;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .menu-estado.ok{color:#248a3d}
-.menu-estado.neutro{color:var(--t2);font-weight:500}
-@media (prefers-reduced-motion:reduce){.capsula,.capsula::after,#capBell,.capsula .cap-dot{animation:none}.menu-circular,.menu-op{transform:none;transition:opacity .2s ease}.menu-op{transform:translate(-50%,-50%)}}
+.menu-estado.neutro{color:var(--t2)}
+@media (prefers-reduced-motion:reduce){.capsula,.capsula::after,#capBell,.capsula .cap-dot{animation:none}.menu-contextual,.menu-fila{transform:none;transition:opacity .2s ease}}
 .admin-modal{position:fixed;inset:0;z-index:180;display:none;align-items:flex-end;justify-content:center}
 .admin-modal.abierto{display:flex}
 .admin-modal .bg{position:absolute;inset:0;background:rgba(0,0,0,.32);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);animation:fadeIn .3s ease both}
@@ -664,20 +661,20 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
         <span class="cap-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
         <span class="cap-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3L20 3.5"/><path d="M16.5 7l3 3"/></svg></span>
       </button>
-      <div class="menu-circular" id="menuCircular" role="menu" aria-label="Accesos">
-        <button class="menu-op" id="pushBtn" type="button" role="menuitem" aria-label="Notificaciones">
-          <span class="menu-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></span>
-          <b>Notificaciones</b>
+      <div class="menu-contextual" id="menuContextual" role="menu" aria-label="Accesos">
+        <button class="menu-fila" id="pushBtn" type="button" role="menuitem" aria-label="Notificaciones">
+          <span class="menu-fila-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></span>
+          <span class="menu-fila-nombre">Notificaciones</span>
           <span class="menu-estado" id="pushEstado">Activar</span>
         </button>
-        <button class="menu-op" id="menuOperario" type="button" role="menuitem" aria-label="Cambiar operario">
-          <span class="menu-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-          <b>Operario</b>
+        <button class="menu-fila" id="menuOperario" type="button" role="menuitem" aria-label="Cambiar operario">
+          <span class="menu-fila-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span class="menu-fila-nombre">Operario</span>
           <span class="menu-estado neutro" id="menuOperarioName">Sin operario</span>
         </button>
-        <button class="menu-op" id="adminToggle" type="button" role="menuitem" aria-label="Administrador">
-          <span class="menu-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3L20 3.5"/><path d="M16.5 7l3 3"/></svg></span>
-          <b>Administrador</b>
+        <button class="menu-fila" id="adminToggle" type="button" role="menuitem" aria-label="Administrador">
+          <span class="menu-fila-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3L20 3.5"/><path d="M16.5 7l3 3"/></svg></span>
+          <span class="menu-fila-nombre">Administrador</span>
           <span class="menu-estado" id="adminEstado">Entrar</span>
         </button>
       </div>
@@ -2200,17 +2197,17 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     var est=$("pushEstado"); if(est){ est.textContent=activo?"Activadas":"Activar"; est.classList.toggle("ok",activo); }
     var bell=$("capBell"); if(bell) bell.classList.toggle("activo",activo);
   }
-  /* Cápsula fusionada: menú circular */
-  var capsula=$("capsula"), menuCircular=$("menuCircular");
-  function cerrarMenu(){ menuCircular.classList.remove("abierto"); capsula.setAttribute("aria-expanded","false"); }
+  /* Cápsula fusionada: menú contextual */
+  var capsula=$("capsula"), menuContextual=$("menuContextual");
+  function cerrarMenu(){ menuContextual.classList.remove("abierto"); capsula.setAttribute("aria-expanded","false"); }
   function syncAdminEstado(){ var e=$("adminEstado"); if(e) e.textContent=(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion"))?"Dentro":"Entrar"; }
   capsula.addEventListener("click",function(ev){
     ev.stopPropagation();
-    var abierto=menuCircular.classList.toggle("abierto");
+    var abierto=menuContextual.classList.toggle("abierto");
     capsula.setAttribute("aria-expanded",abierto?"true":"false");
     if(abierto) syncAdminEstado();
   });
-  menuCircular.addEventListener("click",function(){ cerrarMenu(); });
+  menuContextual.addEventListener("click",function(){ cerrarMenu(); });
   document.addEventListener("click",function(ev){ if(!ev.target.closest(".hdr-right")) cerrarMenu(); });
   document.addEventListener("keydown",function(ev){ if(ev.key==="Escape") cerrarMenu(); });
   $("menuOperario").addEventListener("click",function(){
