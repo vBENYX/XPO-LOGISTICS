@@ -624,6 +624,12 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 .toast.success .t-ico path{stroke-dasharray:20; stroke-dashoffset:20; animation:holdTick .45s cubic-bezier(.32,.72,0,1) .15s forwards}
 
 @media (min-width:700px){ .toast{top:18px} }
+
+/* Deteccion de pantalla: isla / notch / plana */
+body.pantalla-isla .toast{top:11px}
+body.pantalla-notch .toast{top:6px}
+body.pantalla-plana .toast{top:14px}
+@media (min-width:700px){ body .toast{top:18px} }
 /* RESPONSIVE - registro: movil intacto, tablet y ordenador aprovechan pantalla */
 @media (max-width:380px){
   .app{padding-left:10px;padding-right:10px;gap:12px}
@@ -855,6 +861,16 @@ document.querySelectorAll('.state').forEach(el=>{
 });
 const save=()=>{ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch{} };
 const saveLastReg=()=>{ try{ localStorage.setItem(LAST_REG_KEY, String(Date.now())); }catch{} };
+
+(function(){
+  const probe=document.createElement('div');
+  probe.style.cssText='position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+  const inset=probe.getBoundingClientRect().height;
+  probe.remove();
+  const tipo=inset>=54?'isla':(inset>=36?'notch':'plana');
+  document.body.classList.add('pantalla-'+tipo);
+})();
 const toast=(m,type='default')=>{
   const el=$('toast');
   const ico=type==='error'||type==='warn'
