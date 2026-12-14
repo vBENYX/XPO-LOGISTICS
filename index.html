@@ -203,21 +203,23 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:inf-balanceo 3.4s ease-in-out
 .btn-dark{background:#E8E8ED; color:var(--t1); width:100%} 
 .btn-dark:hover{background:#DFDFE4}
 
-.btn-hold{position:relative; overflow:hidden; background:rgba(118,118,128,.12); color:var(--red); border:none; width:100%; isolation:isolate; transition:transform .35s cubic-bezier(.32,.72,0,1),color .25s ease}
-.btn-hold:active{transform:scale(.985)}
+.btn-hold{position:relative; overflow:hidden; background:rgba(118,118,128,.12); color:var(--red); border:none; width:100%; isolation:isolate; transition:background .3s ease; touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
+.btn-hold::before{display:none}
+.btn-hold:active{transform:none; background:rgba(118,118,128,.18)}
 .btn-hold.holding,.btn-hold.hecho{background:rgba(255,59,48,.13)}
-.hold-content{position:relative; z-index:1; display:flex; gap:7px; align-items:center; justify-content:center}
-.hold-icon{position:relative; width:27px; height:27px; display:flex; align-items:center; justify-content:center; flex:none}
+.hold-content{position:relative; z-index:1; display:grid; grid-template-columns:27px 172px; column-gap:7px; align-items:center; justify-content:center; width:206px; margin:0 auto}
+.hold-icon{position:relative; width:27px; height:27px; flex:none}
 .hold-ring{position:absolute; inset:0; transform:rotate(-90deg)}
 .hold-ring .ring-fondo{stroke:rgba(255,59,48,.18)}
 .hold-ring .ring-progreso{stroke:var(--red); stroke-linecap:round; stroke-dasharray:69.12; stroke-dashoffset:69.12}
-.hold-icon .hold-check{display:none}
-.btn-hold.hecho .hold-trash{display:none}
-.btn-hold.hecho .hold-check{display:block}
+.hold-trash,.hold-check{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); transition:opacity .25s ease}
+.hold-check{opacity:0}
+.btn-hold.hecho .hold-trash{opacity:0}
+.btn-hold.hecho .hold-check{opacity:1}
 .btn-hold.hecho .hold-check path{stroke-dasharray:20; stroke-dashoffset:20; animation:holdTick .45s cubic-bezier(.32,.72,0,1) .05s forwards}
 @keyframes holdTick{to{stroke-dashoffset:0}}
-#holdText{transition:opacity .18s ease,transform .18s ease}
-#holdText.cambia{opacity:0; transform:translateY(3px)}
+#holdText{width:172px; text-align:center; white-space:nowrap; transition:opacity .16s ease}
+#holdText.cambia{opacity:0}
 
 /* STATES - Apple estilo iOS 26 - Texto ultra visible + animación Apple */
 
