@@ -1514,6 +1514,7 @@ body.navidad-viva .inf-o svg{transform-origin:50% 0;animation:inf-balanceo 3.4s 
 }
 
 .inf-buscar{position:relative;margin-top:8px}
+.inf-trow mark{background:#ffef9f;color:inherit;border-radius:3px;padding:0 1px}
 .inf-buscar input{width:100%;border:1px solid transparent;border-radius:999px;padding:10px 38px 10px 36px;font-size:14px;font-weight:600;text-transform:uppercase;outline:none;background:rgba(118,118,128,.12);color:#1d1d1f;font-family:inherit;transition:background .18s ease,box-shadow .18s ease}
 .inf-buscar input:focus{background:#fff;box-shadow:0 0 0 3.5px rgba(0,113,227,.25)}
 .inf-buscar input::placeholder{text-transform:none;font-weight:500;color:#8e8e93}
@@ -1744,6 +1745,12 @@ body.navidad-viva .inf-o svg{transform-origin:50% 0;animation:inf-balanceo 3.4s 
     var seleccionables=cargadas.concat(vacias);
     var q=limpiaMat(filtro);
     function coincide(p){return !q||limpiaMat(p.matricula).indexOf(q)>-1||limpiaMat(p.camion).indexOf(q)>-1||String(p.contenido||"").toUpperCase().indexOf(String(filtro).toUpperCase())>-1;}
+    function resalta(txt,esMat){
+      txt=String(txt||""); var needle=esMat?q:String(filtro).trim().toUpperCase();
+      if(!needle) return esc(txt);
+      var i=txt.toUpperCase().indexOf(needle); if(i<0) return esc(txt);
+      return esc(txt.slice(0,i))+"<mark>"+esc(txt.slice(i,i+needle.length))+"</mark>"+esc(txt.slice(i+needle.length));
+    }
     var cF=cargadas.filter(coincide), vF=vacias.filter(coincide), aF=averiadas.filter(coincide);
     var nHecha=seleccionables.filter(function(p){return p.fase==="descargada";}).length;
     if(!selId||!seleccionables.some(function(p){return p.id===selId;}))
@@ -1755,8 +1762,8 @@ body.navidad-viva .inf-o svg{transform-origin:50% 0;animation:inf-balanceo 3.4s 
       var sel=selId===p.id;
       return '<div class="inf-trow inf-g-carg'+(primeraVez?" entra":"")+(i%2?" alt":"")+(sel?" sel":"")+
         (p.fase==="descargada"?" done":"")+(p.fase==="descargada"&&prevFases[p.id]&&prevFases[p.id]!=="descargada"?" recien":"")+'" data-sel="'+p.id+'"'+(primeraVez?' style="animation-delay:'+Math.min(i*45,540)+'ms"':"")+'>'+
-        '<div><div class="inf-mat">'+esc(limpiaMat(p.matricula))+'</div>'+subCargada(p)+'</div>'+
-        '<div><div class="inf-cont">'+esc(p.contenido||"")+'</div>'+
+        '<div><div class="inf-mat">'+resalta(limpiaMat(p.matricula),true)+'</div>'+subCargada(p)+'</div>'+
+        '<div><div class="inf-cont">'+resalta(p.contenido||"",false)+'</div>'+
         (p.camion&&p.fase!=="pendiente"?'<div class="inf-sub asignada">'+esc(limpiaMat(p.camion))+'</div>':'')+
         '</div>'+iconoEstado(p)+'</div>';
     }
@@ -1764,13 +1771,13 @@ body.navidad-viva .inf-o svg{transform-origin:50% 0;animation:inf-balanceo 3.4s 
       var sel=selId===p.id;
       return '<div class="inf-trow inf-g-vac'+(primeraVez?" entra":"")+(i%2?" alt":"")+(sel?" sel":"")+
         '" data-sel="'+p.id+'"'+(primeraVez?' style="animation-delay:'+Math.min(i*45,540)+'ms"':"")+'><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">'+
-        '<span class="inf-mat">'+esc(limpiaMat(p.matricula))+'</span>'+subVacia(p)+'</div>'+
+        '<span class="inf-mat">'+resalta(limpiaMat(p.matricula),true)+'</span>'+subVacia(p)+'</div>'+
         iconoEstado(p)+'</div>';
     }
     function rowA(p,i){
       return '<div class="inf-trow inf-g-aver'+(primeraVez?" entra":"")+(i%2?" alt":"")+'" style="cursor:default">'+
-        '<div class="inf-mat">'+esc(limpiaMat(p.matricula))+'</div>'+
-        '<div class="inf-cont">'+esc(p.contenido||"")+'</div></div>';
+        '<div class="inf-mat">'+resalta(limpiaMat(p.matricula),true)+'</div>'+
+        '<div class="inf-cont">'+resalta(p.contenido||"",false)+'</div></div>';
     }
     function haceTxt(iso){
       if(!iso) return "";
