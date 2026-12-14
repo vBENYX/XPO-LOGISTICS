@@ -222,6 +222,11 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 }
 .screen.active{opacity:1; transform:none; filter:none; pointer-events:auto; position:relative}
 
+
+/* Transicion de pasos estilo navegacion iOS */
+.screens{overflow:hidden; transition:height .45s cubic-bezier(.32,.72,0,1)}
+.screen{transform:translateX(28px); filter:none; transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .32s ease}
+.screen.active{transform:none}
 /* INPUT - con microanimaciones */
 .input-wrap{width:100%; max-width:420px; position:relative}
 .input-apple{
@@ -834,13 +839,32 @@ const timeAgo=(iso)=>{
   return new Date(iso).toLocaleDateString('es-ES',{day:'2-digit', month:'short'});
 };
 function findDuplicate(mat, excludeId=null){ const n=normalize(mat); if(!n) return null; return data.find(d=> normalize(d.matricula)===n && String(d.id)!==String(excludeId)) || null; }
+let curStep=1;
 function showStep(n){
+  const dir=n>=curStep?1:-1; curStep=n;
   $('flowTitle').textContent=['Matrícula','Estado','Detalle'][n-1];
-  document.querySelectorAll('.screen').forEach((s,i)=>{ 
-    const isActive = i===n-1;
-    s.classList.toggle('active', isActive);
-    if(isActive){ s.style.animation='none'; void s.offsetWidth; }
-  });
+  const cont=document.querySelector('.screens');
+  const screens=[...document.querySelectorAll('.screen')];
+  const saliente=screens.find(x=>x.classList.contains('active'));
+  const entrante=screens[n-1];
+  if(saliente && saliente!==entrante){
+    cont.style.height=saliente.offsetHeight+'px';
+    saliente.classList.remove('active');
+    saliente.style.opacity='1';
+    saliente.style.transform='translateX('+(-28*dir)+'px)';
+    entrante.style.transition='none';
+    entrante.style.transform='translateX('+(36*dir)+'px)';
+    entrante.style.opacity='0';
+    void entrante.offsetWidth;
+    entrante.classList.add('active');
+    entrante.style.transition='';
+    entrante.style.transform='';
+    entrante.style.opacity='';
+    cont.style.height=entrante.offsetHeight+'px';
+    setTimeout(()=>{ saliente.style.opacity=''; saliente.style.transform=''; cont.style.height=''; },480);
+  } else {
+    screens.forEach((x,i)=>x.classList.toggle('active', i===n-1));
+  }
   document.querySelectorAll('.pd').forEach((d,i)=>{ d.classList.toggle('active', i===n-1); d.classList.toggle('done', i<n-1); });
   if(n===1) setTimeout(()=>$('matriculaInput').focus(), 200);
 }
