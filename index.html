@@ -463,8 +463,10 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula.duplicada:not(.expandida) .cap-aviso{opacity:1;animation:capAviso 1.15s ease-in-out 2}
 @keyframes capAviso{0%,100%{opacity:.45}50%{opacity:1}}
 /* Personita fija en su sitio: vida sutil solo en fundidos y símbolo acompañante, sin desplazarse ni inclinarse */
-.cap-senal,.cap-zzz,.cap-gorro{opacity:0;pointer-events:none;transition:opacity .55s ease}
-.capsula.senala:not(.expandida) .cap-senal,.capsula.sueno:not(.expandida) .cap-zzz,.capsula.gorro:not(.expandida) .cap-gorro{opacity:1}
+.cap-senal,.cap-zzz,.cap-gorro,.cap-estrella,.cap-sobre,.cap-escudo,.cap-nube,.cap-gafas,.cap-sol,.cap-flor,.cap-hoja,.cap-copo{opacity:0;pointer-events:none;transition:opacity .55s ease}
+.capsula.senala:not(.expandida) .cap-senal,.capsula.sueno:not(.expandida) .cap-zzz,.capsula.navidad:not(.expandida) .cap-gorro,.capsula.navidad:not(.expandida) .cap-estrella,.capsula.compartido:not(.expandida) .cap-estrella,.capsula.aviso-enviado:not(.expandida) .cap-sobre,.capsula.admin-dentro:not(.expandida) .cap-escudo,.capsula.sin-conexion:not(.expandida) .cap-nube,.capsula.verano:not(.expandida) .cap-gafas,.capsula.verano:not(.expandida) .cap-sol,.capsula.primavera:not(.expandida) .cap-flor,.capsula.otono:not(.expandida) .cap-hoja,.capsula.invierno:not(.expandida) .cap-copo{opacity:1}
+.capsula.compartido:not(.expandida) .cap-estrella,.capsula.navidad:not(.expandida) .cap-estrella{animation:capEstrella 1.8s ease-in-out infinite}
+@keyframes capEstrella{0%,100%{opacity:.55}50%{opacity:1}}
 /* Contador: información clara y quieta, sin gesto */
 .capsula.senala:not(.expandida) .cap-senal{animation:capSenala 1.6s ease-in-out infinite}
 @keyframes capSenala{0%,100%{opacity:.65}50%{opacity:1}}
@@ -585,7 +587,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .cap-persona-svg{transition:width .65s cubic-bezier(.34,1.10,.64,1),height .65s cubic-bezier(.34,1.10,.64,1)}
 .capsula .cap-persona-ico:active .cap-persona-svg{transform:none}
 /* Al animar, la cápsula no se abre: todo ocurre dentro, en su sitio */
-.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg{width:30px;height:30px}
+.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg,.capsula.navidad:not(.expandida) .cap-persona-svg,.capsula.verano:not(.expandida) .cap-persona-svg,.capsula.primavera:not(.expandida) .cap-persona-svg,.capsula.otono:not(.expandida) .cap-persona-svg,.capsula.invierno:not(.expandida) .cap-persona-svg,.capsula.compartido:not(.expandida) .cap-persona-svg,.capsula.aviso-enviado:not(.expandida) .cap-persona-svg,.capsula.admin-dentro:not(.expandida) .cap-persona-svg,.capsula.sin-conexion:not(.expandida) .cap-persona-svg{width:30px;height:30px}
 
 /* La misma personita, fija: teclea y marca la hora solo con su símbolo, todo fundido */
 .cap-cabeza,.cap-hombros{transition:opacity .6s ease}
@@ -622,7 +624,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula.celebrando:not(.expandida) .cap-confeti.c4{animation-delay:1.2s}
 @keyframes capConfeti{0%{opacity:0}40%{opacity:.9}100%{opacity:0}}
 .cap-persona-svg{transition:opacity .45s ease,width .65s cubic-bezier(.34,1.10,.64,1),height .65s cubic-bezier(.34,1.10,.64,1)}
-@media (max-height:500px) and (orientation:landscape){.capsula{width:54px;height:42px;padding:0 9px}.capsula.expandida{width:118px;padding:0 7px}.capsula .cap-btn{width:36px;height:42px}.capsula .cap-btn svg{width:23px;height:23px}.capsula.expandida .cap-lado{width:33px}.capsula.expandida .cap-campana{margin-right:1px}.capsula.expandida .cap-llave{margin-left:1px}.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg,.capsula.guardando:not(.expandida) .cap-persona-svg,.capsula.duplicada:not(.expandida) .cap-persona-svg,.capsula.senala:not(.expandida) .cap-persona-svg,.capsula.gorro:not(.expandida) .cap-persona-svg,.capsula.descanso:not(.expandida) .cap-persona-svg,.capsula.sueno:not(.expandida) .cap-persona-svg{width:28px;height:28px}}
+@media (max-height:500px) and (orientation:landscape){.capsula{width:54px;height:42px;padding:0 9px}.capsula.expandida{width:118px;padding:0 7px}.capsula .cap-btn{width:36px;height:42px}.capsula .cap-btn svg{width:23px;height:23px}.capsula.expandida .cap-lado{width:33px}.capsula.expandida .cap-campana{margin-right:1px}.capsula.expandida .cap-llave{margin-left:1px}.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg,.capsula.guardando:not(.expandida) .cap-persona-svg,.capsula.duplicada:not(.expandida) .cap-persona-svg,.capsula.senala:not(.expandida) .cap-persona-svg,.capsula.navidad:not(.expandida) .cap-persona-svg,.capsula.verano:not(.expandida) .cap-persona-svg,.capsula.primavera:not(.expandida) .cap-persona-svg,.capsula.otono:not(.expandida) .cap-persona-svg,.capsula.invierno:not(.expandida) .cap-persona-svg,.capsula.compartido:not(.expandida) .cap-persona-svg,.capsula.aviso-enviado:not(.expandida) .cap-persona-svg,.capsula.admin-dentro:not(.expandida) .cap-persona-svg,.capsula.sin-conexion:not(.expandida) .cap-persona-svg,.capsula.descanso:not(.expandida) .cap-persona-svg,.capsula.sueno:not(.expandida) .cap-persona-svg{width:28px;height:28px}}
 /* Tablet y escritorio: la cápsula crece con el resto, mismo diseño y gestos sutiles */
 @media (min-width:700px) and (min-height:501px){
 .hdr-right{width:62px;height:50px}
@@ -631,7 +633,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula .cap-btn svg{width:28px;height:28px}
 .capsula.expandida{width:140px}
 .capsula.expandida .cap-lado{width:40px}
-.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg,.capsula.guardando:not(.expandida) .cap-persona-svg,.capsula.duplicada:not(.expandida) .cap-persona-svg,.capsula.senala:not(.expandida) .cap-persona-svg,.capsula.gorro:not(.expandida) .cap-persona-svg,.capsula.descanso:not(.expandida) .cap-persona-svg,.capsula.sueno:not(.expandida) .cap-persona-svg{width:32px;height:32px}
+.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg,.capsula.guardando:not(.expandida) .cap-persona-svg,.capsula.duplicada:not(.expandida) .cap-persona-svg,.capsula.senala:not(.expandida) .cap-persona-svg,.capsula.navidad:not(.expandida) .cap-persona-svg,.capsula.verano:not(.expandida) .cap-persona-svg,.capsula.primavera:not(.expandida) .cap-persona-svg,.capsula.otono:not(.expandida) .cap-persona-svg,.capsula.invierno:not(.expandida) .cap-persona-svg,.capsula.compartido:not(.expandida) .cap-persona-svg,.capsula.aviso-enviado:not(.expandida) .cap-persona-svg,.capsula.admin-dentro:not(.expandida) .cap-persona-svg,.capsula.sin-conexion:not(.expandida) .cap-persona-svg,.capsula.descanso:not(.expandida) .cap-persona-svg,.capsula.sueno:not(.expandida) .cap-persona-svg{width:32px;height:32px}
 }
 @media (min-width:1024px) and (min-height:501px){
 .hdr-right{width:64px;height:50px}
@@ -640,9 +642,14 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula .cap-btn svg{width:29px;height:29px}
 .capsula.expandida{width:148px;padding:0 9px}
 .capsula.expandida .cap-lado{width:42px}
-.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg,.capsula.guardando:not(.expandida) .cap-persona-svg,.capsula.duplicada:not(.expandida) .cap-persona-svg,.capsula.senala:not(.expandida) .cap-persona-svg,.capsula.gorro:not(.expandida) .cap-persona-svg,.capsula.descanso:not(.expandida) .cap-persona-svg,.capsula.sueno:not(.expandida) .cap-persona-svg{width:33px;height:33px}
+.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg,.capsula.guardando:not(.expandida) .cap-persona-svg,.capsula.duplicada:not(.expandida) .cap-persona-svg,.capsula.senala:not(.expandida) .cap-persona-svg,.capsula.navidad:not(.expandida) .cap-persona-svg,.capsula.verano:not(.expandida) .cap-persona-svg,.capsula.primavera:not(.expandida) .cap-persona-svg,.capsula.otono:not(.expandida) .cap-persona-svg,.capsula.invierno:not(.expandida) .cap-persona-svg,.capsula.compartido:not(.expandida) .cap-persona-svg,.capsula.aviso-enviado:not(.expandida) .cap-persona-svg,.capsula.admin-dentro:not(.expandida) .cap-persona-svg,.capsula.sin-conexion:not(.expandida) .cap-persona-svg,.capsula.descanso:not(.expandida) .cap-persona-svg,.capsula.sueno:not(.expandida) .cap-persona-svg{width:33px;height:33px}
 }
-@media (prefers-reduced-motion:reduce){.capsula .cap-persona-svg{width:26px;height:26px}.capsula,.capsula .cap-btn,.capsula .cap-btn svg,.capsula .cap-btn::before,.cap-cabeza,.cap-hombros,.cap-teclado,.cap-puntos,.cap-celebra,.cap-senal,.cap-zzz,.cap-gorro,.cap-aviso,.cap-pack{transition:opacity .2s ease}}
+/* Solo cuando el símbolo lo necesita, la cápsula se alarga un poco; nunca tapa el logo */
+.capsula.alarga:not(.expandida){width:68px}
+@media (max-height:500px) and (orientation:landscape){.capsula.alarga:not(.expandida){width:62px}}
+@media (min-width:700px) and (min-height:501px){.capsula.alarga:not(.expandida){width:72px}}
+@media (min-width:1024px) and (min-height:501px){.capsula.alarga:not(.expandida){width:74px}}
+@media (prefers-reduced-motion:reduce){.capsula .cap-persona-svg{width:26px;height:26px}.capsula,.capsula .cap-btn,.capsula .cap-btn svg,.capsula .cap-btn::before,.cap-cabeza,.cap-hombros,.cap-teclado,.cap-puntos,.cap-celebra,.cap-senal,.cap-zzz,.cap-gorro,.cap-estrella,.cap-sobre,.cap-escudo,.cap-nube,.cap-gafas,.cap-sol,.cap-flor,.cap-hoja,.cap-copo,.cap-aviso,.cap-pack{transition:opacity .2s ease}}
 .admin-modal{position:fixed;inset:0;z-index:180;display:none;align-items:flex-end;justify-content:center}
 .admin-modal.abierto{display:flex}
 .admin-modal .bg{position:absolute;inset:0;background:rgba(0,0,0,.32);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);animation:fadeIn .3s ease both}
@@ -720,7 +727,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
       <input type="hidden" id="operarioInput"/>
       <div class="capsula" id="capsula">
         <button class="cap-btn cap-lado cap-campana" id="pushBtn" type="button" aria-label="Notificaciones" aria-hidden="true" tabindex="-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.4" r="1.5"/><path d="M12 5.6c-3.7 0-6.1 2.8-6.1 6.5v2.8c0 1.5-.5 2.6-1.6 3.9-.3.4 0 1 .5 1h14.4c.5 0 .8-.6.5-1-1.1-1.3-1.6-2.4-1.6-3.9v-2.8c0-3.7-2.4-6.5-6.1-6.5Z"/><path d="M9.5 20.9a2.6 2.6 0 0 0 5 0Z"/></svg></button>
-        <button class="cap-btn cap-persona-ico" id="menuOperario" type="button" aria-label="Operario. Tocar para mostrar notificaciones y administrador" aria-expanded="false"><svg class="cap-persona-svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="cap-hombros" d="M12 13.4c-4.5 0-8 3-8 6.7 0 .5.4.9.9.9h14.2c.5 0 .9-.4.9-.9 0-3.7-3.5-6.7-8-6.7Z"/><circle class="cap-cabeza" cx="12" cy="7.6" r="4.6"/><g class="cap-teclado"><rect x="2.8" y="18.7" width="18.4" height="4" rx="2" fill="rgba(118,118,128,.35)"/><circle class="cap-tecla" cx="8" cy="20.7" r="1.05" fill="#fff"/><circle class="cap-tecla t2" cx="12" cy="20.7" r="1.05" fill="#fff"/><circle class="cap-tecla t3" cx="16" cy="20.7" r="1.05" fill="#fff"/></g><g class="cap-puntos" fill="#007AFF"><circle cx="7.6" cy="1.7" r="1.25"/><circle cx="12" cy="1.1" r="1.25"/><circle cx="16.4" cy="1.7" r="1.25"/></g><g class="cap-celebra"><circle class="cap-confeti" cx="4.2" cy="6" r="1.15" fill="#34C759"/><circle class="cap-confeti c2" cx="19.8" cy="5.2" r="1.15" fill="#FF9500"/><rect class="cap-confeti c3" x="3.2" y="10.6" width="2" height="2" rx=".6" fill="#007AFF"/><rect class="cap-confeti c4" x="19" y="10.2" width="2" height="2" rx=".6" fill="#FF3B30"/></g><g class="cap-senal"><path d="M17.2 15.6l3 3 3-3" fill="none" stroke="#007AFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cap-zzz" fill="#007AFF" font-family="inherit" font-weight="700"><text x="16.6" y="6.4" font-size="4.6">Z</text><text x="19.6" y="3.6" font-size="3.4" opacity=".7">Z</text></g><g class="cap-aviso" fill="#FF9500"><rect x="17.4" y="2.2" width="3" height="7.4" rx="1.5"/><circle cx="18.9" cy="12.2" r="1.7"/></g><g class="cap-gorro"><path d="M6.6 5.8C7.6 2.2 11.2.4 14.9 1c2.6.5 4.6 2.3 5.2 4.8-2.8-1.1-5.8-1.6-8.8-1.4-1.8.1-3.4.6-4.7 1.4Z" fill="#e30613"/><circle class="cap-pompon" cx="19.9" cy="6" r="1.8" fill="#fff"/><rect x="6" y="5" width="12.6" height="2.6" rx="1.3" fill="#fff"/></g></svg><span class="cap-pack" id="capPack" aria-hidden="true"></span></button>        <button class="cap-btn cap-lado cap-llave" id="adminToggle" type="button" aria-label="Administrador" aria-hidden="true" tabindex="-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l7.8 2.8v6c0 4.7-3.2 7.9-7.8 9.4C7.4 19.7 4.2 16.5 4.2 11.8v-6L12 3Z"/><path d="M8.7 12.1l2.3 2.3 4.4-4.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="cap-btn cap-persona-ico" id="menuOperario" type="button" aria-label="Operario. Tocar para mostrar notificaciones y administrador" aria-expanded="false"><svg class="cap-persona-svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="cap-hombros" d="M12 13.4c-4.5 0-8 3-8 6.7 0 .5.4.9.9.9h14.2c.5 0 .9-.4.9-.9 0-3.7-3.5-6.7-8-6.7Z"/><circle class="cap-cabeza" cx="12" cy="7.6" r="4.6"/><g class="cap-teclado"><rect x="2.8" y="18.7" width="18.4" height="4" rx="2" fill="rgba(118,118,128,.35)"/><circle class="cap-tecla" cx="8" cy="20.7" r="1.05" fill="#fff"/><circle class="cap-tecla t2" cx="12" cy="20.7" r="1.05" fill="#fff"/><circle class="cap-tecla t3" cx="16" cy="20.7" r="1.05" fill="#fff"/></g><g class="cap-puntos" fill="#007AFF"><circle cx="7.6" cy="1.7" r="1.25"/><circle cx="12" cy="1.1" r="1.25"/><circle cx="16.4" cy="1.7" r="1.25"/></g><g class="cap-celebra"><circle class="cap-confeti" cx="4.2" cy="6" r="1.15" fill="#34C759"/><circle class="cap-confeti c2" cx="19.8" cy="5.2" r="1.15" fill="#FF9500"/><rect class="cap-confeti c3" x="3.2" y="10.6" width="2" height="2" rx=".6" fill="#007AFF"/><rect class="cap-confeti c4" x="19" y="10.2" width="2" height="2" rx=".6" fill="#FF3B30"/></g><g class="cap-senal"><path d="M17.2 15.6l3 3 3-3" fill="none" stroke="#007AFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cap-zzz" fill="#007AFF" font-family="inherit" font-weight="700"><text x="16.6" y="6.4" font-size="4.6">Z</text><text x="19.6" y="3.6" font-size="3.4" opacity=".7">Z</text></g><g class="cap-aviso" fill="#FF9500"><rect x="17.4" y="2.2" width="3" height="7.4" rx="1.5"/><circle cx="18.9" cy="12.2" r="1.7"/></g><g class="cap-gorro"><path d="M6.6 5.8C7.6 2.2 11.2.4 14.9 1c2.6.5 4.6 2.3 5.2 4.8-2.8-1.1-5.8-1.6-8.8-1.4-1.8.1-3.4.6-4.7 1.4Z" fill="#e30613"/><circle class="cap-pompon" cx="19.9" cy="6" r="1.8" fill="#fff"/><rect x="6" y="5" width="12.6" height="2.6" rx="1.3" fill="#fff"/></g><g class="cap-estrella"><path d="M19.6 1.6l1.1 2.4 2.6.3-1.9 1.8.5 2.6-2.3-1.3-2.3 1.3.5-2.6-1.9-1.8 2.6-.3Z" fill="#FFCC00"/></g><g class="cap-sobre"><rect x="15.8" y="3.4" width="7.6" height="5.4" rx="1.2" fill="#007AFF"/><path d="M16.4 4.2l3.4 2.6 3.4-2.6" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cap-escudo"><path d="M19.6 1.8l3.6 1.3v2.8c0 2.2-1.5 3.7-3.6 4.4-2.1-.7-3.6-2.2-3.6-4.4V3.1Z" fill="#34C759"/><path d="M17.9 5.9l1.2 1.2 2.2-2.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="cap-nube"><path d="M8.4 8.6a3 3 0 0 1 .6-5.9 4.2 4.2 0 0 1 8 .8 2.9 2.9 0 0 1-.4 5.1Z" fill="#8E8E93" transform="translate(4.6,-1.6)"/><path d="M15.4 1.8l7.4 7.4" stroke="#FF3B30" stroke-width="1.8" stroke-linecap="round"/></g><g class="cap-gafas"><rect x="5.6" y="6.2" width="5.4" height="3.2" rx="1.6" fill="#1c1c1e"/><rect x="13" y="6.2" width="5.4" height="3.2" rx="1.6" fill="#1c1c1e"/><rect x="10.8" y="7.1" width="2.4" height="1.1" rx=".55" fill="#1c1c1e"/></g><g class="cap-sol" stroke="#FF9500" stroke-width="1.5" stroke-linecap="round"><circle cx="19.8" cy="4.6" r="2.2" fill="#FFCC00" stroke="none"/><path d="M19.8 1v.9M19.8 7.3v.9M16.2 4.6h.9M22.5 4.6h.9M17.3 2.1l.6.6M21.7 6.5l.6.6M22.3 2.1l-.6.6M17.9 6.5l-.6.6"/></g><g class="cap-flor"><circle cx="19.6" cy="2.6" r="1.5" fill="#FF6482"/><circle cx="17.9" cy="4.4" r="1.5" fill="#FF6482"/><circle cx="21.3" cy="4.4" r="1.5" fill="#FF6482"/><circle cx="18.6" cy="6.4" r="1.5" fill="#FF6482"/><circle cx="20.6" cy="6.4" r="1.5" fill="#FF6482"/><circle cx="19.6" cy="4.6" r="1.3" fill="#FFCC00"/><path d="M19.6 7.6v3.2" stroke="#34C759" stroke-width="1.4" stroke-linecap="round"/></g><g class="cap-hoja"><path d="M22.6 1.8c-4.4-.4-7.4 2.2-7.8 6.6 4.4.4 7.4-2.2 7.8-6.6Z" fill="#FF9500"/><path d="M15.6 9.4C17.4 6.6 19.6 4.4 22 2.6" fill="none" stroke="#B25E00" stroke-width="1.2" stroke-linecap="round"/></g><g class="cap-copo" stroke="#64B5FF" stroke-width="1.5" stroke-linecap="round"><path d="M19.6 1.6v7M16.6 3.3l6 3.6M22.6 3.3l-6 3.6"/></g></svg><span class="cap-pack" id="capPack" aria-hidden="true"></span></button>        <button class="cap-btn cap-lado cap-llave" id="adminToggle" type="button" aria-label="Administrador" aria-hidden="true" tabindex="-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l7.8 2.8v6c0 4.7-3.2 7.9-7.8 9.4C7.4 19.7 4.2 16.5 4.2 11.8v-6L12 3Z"/><path d="M8.7 12.1l2.3 2.3 4.4-4.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
   </header></div>
@@ -1953,7 +1960,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
         var titulo="XPO RECUENTO · "+fecha;
         var link=location.origin+location.pathname+"?recuento="+fechaLink+"-"+token;
         try{localStorage.setItem("xpo-ultimo-informe",link);localStorage.setItem("xpo-ultimo-informe-ts",String(Date.now()));}catch(e){}
-        refreshLast(); if(window.personaCelebra) personaCelebra();
+        refreshLast(); if(window.personaEstrella) personaEstrella(); else if(window.personaCelebra) personaCelebra();
         shareBtn.disabled=false; shareBtn.textContent="Compartir informe web";
         var copiar=function(){
           if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -2302,7 +2309,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   var ultimoTecleo=0, tecleoTimer=null, relojTimer=null, relojFin=null, campoActivo=null, relojVisto=false;
   var buscandoTimer=null, pensandoTimer=null, celebrandoTimer=null, campoBusqueda=null;
   var momentoTimer=null, momentoClase="";
-  function cerrarMomento(){ clearTimeout(momentoTimer); var habia=!!momentoClase; if(momentoClase) capsula.classList.remove(momentoClase); momentoClase=""; if(habia&&!secuenciaAbierta){ if(campoActivo) capsula.classList.add("tecleando"); else if(campoBusqueda) capsula.classList.add("buscando"); } }
+  function cerrarMomento(){ clearTimeout(momentoTimer); var habia=!!momentoClase; if(momentoClase) capsula.classList.remove(momentoClase); if(!capsula.classList.contains("sin-conexion")) capsula.classList.remove("alarga"); momentoClase=""; if(habia&&!secuenciaAbierta){ if(campoActivo) capsula.classList.add("tecleando"); else if(campoBusqueda) capsula.classList.add("buscando"); } }
   function personaQuieta(){ cerrarMomento(); capsula.classList.remove("tecleando","reloj","buscando","pensando","celebrando"); }
   capsula.addEventListener("pointerdown",function(){ ultimaActividad=Date.now(); personaQuieta(); clearTimeout(tecleoTimer); clearTimeout(relojFin); clearTimeout(buscandoTimer); clearTimeout(celebrandoTimer); });
   function empezarTecleo(){
@@ -2399,7 +2406,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   if(!sinMovimiento) programarReloj();
 
   /* Momentos sin texto dentro de la cápsula en reposo: nunca se abre */
-  var ultimaActividad=Date.now(), proximoGorro=Date.now()+150000, cafeEnEsteReposo=false, dupAvisada="";
+  var ultimaActividad=Date.now(), proximaEstacion=Date.now()+45000, cafeEnEsteReposo=false, dupAvisada="", momentoPendiente="";
   ["pointerdown","keydown","input","focusin"].forEach(function(ev){ document.addEventListener(ev,function(){ ultimaActividad=Date.now(); cafeEnEsteReposo=false; if(capsula.classList.contains("sueno")||capsula.classList.contains("descanso")) cerrarMomento(); },{passive:true}); });
   var ultimoScrollY=window.scrollY;
   window.addEventListener("scroll",function(){ ultimaActividad=Date.now(); var y=window.scrollY; if(Math.abs(y-ultimoScrollY)>6&&momentoClase) cerrarMomento(); ultimoScrollY=y; },{passive:true});
@@ -2411,6 +2418,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     cerrarMomento();
     capsula.classList.remove("reloj","tecleando","buscando","celebrando");
     momentoClase=clase; capsula.classList.add(clase);
+    capsula.classList.toggle("alarga",["navidad","verano","primavera","otono","invierno","compartido","aviso-enviado","admin-dentro"].indexOf(clase)>=0||capsula.classList.contains("sin-conexion"));
     if(duracion) momentoTimer=setTimeout(cerrarMomento,duracion);
     return true;
   }
@@ -2429,14 +2437,41 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     if(capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")) return;
     mostrarMomento("senala",1700);
   };
+  /* Estación según la fecha: Navidad con Reyes, verano, primavera, otoño e invierno */
+  function estacionActual(){
+    var h=new Date(), m=h.getMonth()+1, d=h.getDate(), md=m*100+d;
+    if(m===12||md<=106) return "navidad";
+    if(md>=621&&md<=922) return "verano";
+    if(md>=320&&md<621) return "primavera";
+    if(md>=923&&md<=1130) return "otono";
+    return "invierno";
+  }
+  window.personaEstrella=function(){ if(!sinMovimiento&&!secuenciaAbierta) mostrarMomento("compartido",3000); };
+  /* Administrador: el símbolo espera a que se cierre su hoja y entonces se ve en la cápsula */
+  window.personaAdmin=function(clase){ momentoPendiente=clase; };
+  setInterval(function(){
+    if(!momentoPendiente||sinMovimiento||document.hidden||secuenciaAbierta||modalAbierto()||momentoClase) return;
+    var clase=momentoPendiente; momentoPendiente="";
+    mostrarMomento(clase,3000);
+  },600);
+  /* Sin conexión: nubecita tachada fija mientras no haya red, también con movimiento reducido */
+  function estadoConexion(){
+    var sin=!navigator.onLine;
+    capsula.classList.toggle("sin-conexion",sin);
+    if(sin) capsula.classList.add("alarga");
+    else if(!momentoClase) capsula.classList.remove("alarga");
+  }
+  window.addEventListener("offline",estadoConexion);
+  window.addEventListener("online",estadoConexion);
+  estadoConexion();
   setInterval(function(){
     if(sinMovimiento||document.hidden||ocupado()||momentoClase) return;
     var ahora=Date.now(), reposo=ahora-ultimaActividad;
     if(reposo>=240000){ mostrarMomento("sueno",0); return; }
     if(reposo>=90000&&!cafeEnEsteReposo){ cafeEnEsteReposo=true; mostrarMomento("descanso",4200); return; }
-    if(ahora>=proximoGorro&&reposo>=20000){
-      proximoGorro=ahora+240000+Math.random()*180000;
-      mostrarMomento("gorro",3400);
+    if(ahora>=proximaEstacion&&reposo>=12000){
+      proximaEstacion=ahora+240000+Math.random()*180000;
+      mostrarMomento(estacionActual(),3800);
     }
   },5000);
   $("menuOperario").addEventListener("click",function(){
@@ -2557,7 +2592,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       if(window.PasswordCredential&&navigator.credentials&&navigator.credentials.store){
         try{ await navigator.credentials.store(new PasswordCredential(form)); }catch(e){}
       }
-      mostrar(); $("adminPanel").classList.add("abierto"); burbuja();
+      mostrar(); $("adminPanel").classList.add("abierto"); burbuja(); if(window.personaAdmin) personaAdmin("admin-dentro");
     }catch(e){ msg.className="admin-msg err"; msg.textContent="No se pudo comprobar. "+e.message; }
   });
   $("adminSalir").addEventListener("click",function(){
@@ -2584,7 +2619,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       $("pushMensaje").value=""; $("pushMensaje").style.height="auto"; $("pushCount").textContent="0 / 300"; burbuja();
       $("imDelivered").textContent=d.total===0?"Entregado a 0 dispositivos · aún no hay nadie suscrito":("Entregado a "+d.enviadas+" de "+d.total+" dispositivos");
       $("imBubble").style.display="block"; $("imEmpty").style.display="none";
-      $("imChat").scrollTop=$("imChat").scrollHeight;
+      $("imChat").scrollTop=$("imChat").scrollHeight; if(window.personaAdmin) personaAdmin("aviso-enviado");
     }catch(e){ msg.className="im-msg err"; msg.textContent="No se pudo enviar. "+e.message; $("imDelivered").textContent="No entregado"; }
     finally{ window._pushSending=false; burbuja(); }
   });
