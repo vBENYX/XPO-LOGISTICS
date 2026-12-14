@@ -541,23 +541,28 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .push-gate-card h3{margin:0 0 8px;font-size:20px;font-weight:700;letter-spacing:-.01em}
 .push-gate-card p{margin:0 0 18px;font-size:15px;line-height:1.45;color:var(--t2)}
 .push-gate-msg{min-height:20px;margin-top:12px;font-size:15px;color:#d70015}
-/* Cápsula con un solo símbolo fusionado (campana+persona+llave) + menú contextual de cristal */
+/* Cápsula de cristal líquido con tres símbolos SF (campana, persona, llave) + menú contextual */
 .hdr-right{position:relative}
-.capsula{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:999px;background:rgba(251,251,253,.66);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.14),0 4px 16px rgba(0,0,0,.06);color:var(--t1);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s ease,transform .35s cubic-bezier(.34,1.4,.64,1);animation:capRespira 5s ease-in-out infinite}
+.capsula{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;height:38px;padding:0 14px;border:0;border-radius:999px;background:rgba(251,251,253,.66);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.14),0 4px 16px rgba(0,0,0,.06);color:var(--t1);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s ease,transform .35s cubic-bezier(.34,1.4,.64,1);animation:capRespira 5s ease-in-out infinite}
 .capsula::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:capBrillo 7s ease-in-out infinite;pointer-events:none}
 @keyframes capRespira{0%,100%{box-shadow:inset 0 0 0 .5px rgba(60,60,67,.14),0 4px 16px rgba(0,0,0,.06)}50%{box-shadow:inset 0 0 0 .5px rgba(60,60,67,.10),0 6px 20px rgba(0,0,0,.09)}}
 @keyframes capBrillo{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
-.capsula:active{background:rgba(118,118,128,.18);transform:scale(.965)}
+.capsula:active{background:rgba(118,118,128,.18);transform:scale(.97)}
 .capsula[aria-expanded="true"]{background:rgba(0,122,255,.10)}
-.capsula[aria-expanded="true"] .cap-simbolo{color:var(--blue)}
-.capsula .cap-glifo{position:relative;z-index:1;display:block;overflow:visible;transition:transform .35s cubic-bezier(.34,1.4,.64,1)}
-.capsula:active .cap-glifo{transform:scale(.94)}
-.capsula .cap-simbolo{color:var(--t1);transition:color .25s ease}
-#capBell{transform-box:fill-box;transform-origin:50% 0;animation:capCampana 9s ease-in-out infinite}
-@keyframes capCampana{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(5deg)}94%{transform:rotate(-4deg)}97%{transform:rotate(2deg)}}
-.capsula .cap-punto{fill:#007AFF;stroke:#fff;stroke-width:1.4;transform-box:fill-box;transform-origin:center;transition:fill .25s ease;animation:capPulso 2.6s ease-in-out infinite}
-@keyframes capPulso{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.82}}
-.capsula #capBell.activo .cap-punto{fill:#34C759;animation:none}
+.capsula[aria-expanded="true"] .cap-ico{color:var(--blue)}
+.capsula .cap-ico{position:relative;z-index:1;display:flex;flex:none;color:var(--t1);transition:color .25s ease,transform .35s cubic-bezier(.34,1.4,.64,1)}
+.capsula:active .cap-ico{transform:scale(.88)}
+.capsula:active .cap-ico:nth-child(2){transition-delay:.03s}
+.capsula:active .cap-ico:nth-child(3){transition-delay:.06s}
+.capsula .cap-ico svg{display:block;overflow:visible}
+.capsula .cap-sec{opacity:.45}
+#capBell svg{transform-origin:50% 12%;animation:capCampana 9s ease-in-out infinite}
+@keyframes capCampana{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(6deg)}94%{transform:rotate(-5deg)}97%{transform:rotate(2.5deg)}}
+.capsula .cap-punto{position:absolute;top:-1px;right:-3px;width:7px;height:7px;border-radius:50%;background:#007AFF;box-shadow:0 0 0 1.4px #fff;transition:background .25s ease;animation:capPulso 2.6s ease-in-out infinite}
+@keyframes capPulso{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.82}}
+.capsula #capBell.activo{color:#248a3d}
+.capsula[aria-expanded="true"] #capBell.activo{color:#248a3d}
+.capsula #capBell.activo .cap-punto{background:#34C759;animation:none}
 .menu-contextual{position:absolute;top:calc(100% + 10px);right:0;width:min(260px,calc(100vw - 32px));border-radius:24px;overflow:hidden;background:rgba(251,251,253,.72);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.12),0 18px 44px rgba(0,0,0,.14);opacity:0;visibility:hidden;pointer-events:none;transform-origin:82% 0;transform:translateY(-8px) scale(.96);transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .28s ease,visibility 0s linear .45s;z-index:60}
 .menu-contextual.abierto{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .28s ease}
 .menu-fila{position:relative;width:100%;min-height:52px;padding:0 16px;border:0;background:none;font:inherit;display:flex;align-items:center;gap:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left;opacity:0;transform:translateY(6px);transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .3s ease,background .15s ease}
@@ -573,7 +578,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .menu-estado{flex:none;max-width:104px;font-size:13px;font-weight:500;line-height:1.25;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .menu-estado.ok{color:#248a3d}
 .menu-estado.neutro{color:var(--t2)}
-@media (prefers-reduced-motion:reduce){.capsula,.capsula::after,#capBell,.capsula .cap-punto{animation:none}.menu-contextual,.menu-fila{transform:none;transition:opacity .2s ease}}
+@media (prefers-reduced-motion:reduce){.capsula,.capsula::after,#capBell svg,.capsula .cap-punto{animation:none}.menu-contextual,.menu-fila{transform:none;transition:opacity .2s ease}}
 .admin-modal{position:fixed;inset:0;z-index:180;display:none;align-items:flex-end;justify-content:center}
 .admin-modal.abierto{display:flex}
 .admin-modal .bg{position:absolute;inset:0;background:rgba(0,0,0,.32);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);animation:fadeIn .3s ease both}
@@ -650,7 +655,9 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
     <div class="hdr-right">
       <input type="hidden" id="operarioInput"/>
       <button class="capsula" id="capsula" type="button" aria-label="Notificaciones, operario y administrador" aria-haspopup="true" aria-expanded="false">
-        <svg class="cap-glifo" width="28" height="28" viewBox="0.9 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="cap-simbolo" id="capBell"><circle cx="15" cy="3.1" r="1.35"/><path d="M15 4.5v1.7"/><path d="M7.6 20c1.1-1.3 1.6-2.7 1.6-5v-2.8a5.8 5.8 0 0 1 11.6 0V15c0 2.3.5 3.7 1.6 5"/><circle cx="15" cy="12.2" r="2.7"/><path d="M10.8 20c.5-3.1 2.2-4.6 4.2-4.6s3.7 1.5 4.2 4.6"/><path d="M5.6 20h18.8"/><path d="M8.1 20v1.2"/><circle cx="8.1" cy="23.7" r="2.5"/><path d="M19.4 20v3h1.9"/><path d="M22.7 20v3.9h1.7"/><circle class="cap-punto" cx="23.6" cy="6.4" r="2.6"/></g></svg>
+        <span class="cap-ico" id="capBell"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="cap-sec" cx="12" cy="3.3" r="1.25"/><path class="cap-sec" d="M12 4.6v1.1"/><path d="M17.5 16.3c-.92-.95-1.35-2.05-1.35-3.85V9.85a4.15 4.15 0 1 0-8.3 0v2.6c0 1.8-.43 2.9-1.35 3.85"/><path class="cap-sec" d="M5.5 16.3h13"/><path class="cap-sec" d="M9.85 19.05a2.2 2.2 0 0 0 4.3 0"/></svg><span class="cap-punto" aria-hidden="true"></span></span>
+        <span class="cap-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.8" r="3.55"/><path class="cap-sec" d="M5.15 19.7c.72-3.62 3.32-5.42 6.85-5.42s6.13 1.8 6.85 5.42"/></svg></span>
+        <span class="cap-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.8" cy="15.8" r="4.4"/><path d="M11.05 12.55 19.7 3.9"/><path class="cap-sec" d="M16.25 7.3l2.9 2.9"/><path class="cap-sec" d="M13.95 9.6l2.3 2.3"/></svg></span>
       </button>
       <div class="menu-contextual" id="menuContextual" role="menu" aria-label="Accesos">
         <button class="menu-fila" id="pushBtn" type="button" role="menuitem" aria-label="Notificaciones">
