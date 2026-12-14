@@ -82,6 +82,17 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 }
 .logo{font-size:16.5px; font-weight:700; letter-spacing:-.03em; display:flex; gap:5px; align-items:baseline}
 .logo b{color:var(--red); font-weight:800} .logo i{font-style:normal; font-weight:500; opacity:.9}
+/* Bola navideña en la O de cabecera (misma que el informe) */
+.badge-code{position:relative}
+.badge-holly{position:absolute;top:-8px;right:-9px;width:15px;height:15px;pointer-events:none}
+.logo-o{position:relative;display:inline-block}
+.logo-o>svg{position:absolute;left:50%;top:-.62em;width:1.06em;height:auto;transform:translateX(-50%);overflow:visible;opacity:0;pointer-events:none}
+body.navidad-cabecera .logo-o>svg{transform-origin:50% 0;animation:inf-caida 1.15s cubic-bezier(.34,1.3,.64,1) both,inf-balanceo 3.4s ease-in-out 1.15s infinite}
+body.navidad-cabecera .logo-o{animation:logo-o-fusion 1.15s ease both}
+@keyframes logo-o-fusion{0%,55%{color:var(--red)}100%{color:rgba(255,59,48,0)}}
+body.bola-cabecera .logo-o{color:rgba(255,59,48,0);animation:none}
+body.bola-cabecera .logo-o>svg{opacity:1;animation:inf-balanceo 3.4s ease-in-out infinite}
+
 
 /* OPERARIO - microanimaciones */
 .operario{
@@ -610,7 +621,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 
 <div class="app">
   <div class="h-wrap" id="hWrap"><header class="hdr">
-    <div class="brand"><span class="badge-code">CODE</span><div class="logo"><b>XPO</b><i>LOGISTICS</i></div></div>
+    <div class="brand"><span class="badge-code">CODE<svg class="badge-holly" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/><path d="M12 13 Q21 15 22 21 Q14 20 12 14 Z" fill="#106634"/><circle cx="11" cy="10" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="14.5" cy="13.5" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="11" cy="16.5" r="2.6" fill="#e30613" stroke="#fff"/></svg></span><div class="logo"><b>XP<span class="logo-o">O<svg viewBox="0 0 34 52" aria-hidden="true"><circle cx="17" cy="5" r="3.4" fill="none" stroke="#c9a227" stroke-width="1.6"/><line x1="17" y1="8.4" x2="17" y2="17" stroke="#b4a06e" stroke-width="1.6"/><rect x="10.5" y="17" width="13" height="6.5" rx="1.8" fill="#c9a227"/><line x1="14" y1="17.8" x2="14" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/><line x1="17" y1="17.8" x2="17" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/><line x1="20" y1="17.8" x2="20" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/><defs><radialGradient id="hdr-bola-g" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#ff8a7a"/><stop offset="45%" stop-color="#e30613"/><stop offset="100%" stop-color="#8f0a20"/></radialGradient></defs><ellipse cx="17" cy="37" rx="13.5" ry="13" fill="url(#hdr-bola-g)" stroke="#7d0819" stroke-width="1"/><path d="M4.2 40 Q17 46 29.8 40" fill="none" stroke="#f2c14e" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="42.5" r="1" fill="#ffe9a8"/><circle cx="17" cy="44.2" r="1" fill="#ffe9a8"/><circle cx="24" cy="42.5" r="1" fill="#ffe9a8"/><ellipse cx="11.5" cy="31" rx="3.4" ry="2.2" fill="#ffffff" opacity=".75" transform="rotate(-24 11.5 31)"/><path d="M24.5 29.5 l.9 2.1 2.1.9 -2.1.9 -.9 2.1 -.9 -2.1 -2.1 -.9 2.1 -.9 Z" fill="#ffe9a8"/></svg></span></b><i>LOGISTICS</i></div></div>
     <div class="hdr-right"><button class="push-ico" id="pushBtn" type="button" aria-label="Notificaciones"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="push-dot"></span></button><label class="operario" id="operarioWrap" aria-label="Operario">
       <span class="op-avatar">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -789,6 +800,11 @@ document.addEventListener('dblclick', e=>{ if(e.target.closest('input, textarea,
 document.addEventListener('contextmenu', e=>{ if(e.target.closest('input, textarea')) return; e.preventDefault(); });
 
 const $=id=>document.getElementById(id);
+/* Bola navideña cabecera: cae al segundo, como en el informe */
+if(!/[?&](recuento|informe)=/.test(location.search)){
+  setTimeout(()=>document.body.classList.add('navidad-cabecera'),1000);
+  setTimeout(()=>document.body.classList.add('bola-cabecera'),2300);
+}
 // Apple touch tracking para .state
 document.addEventListener('pointermove', e=>{
   const st = e.target.closest('.state');
