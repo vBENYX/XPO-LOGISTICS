@@ -543,24 +543,23 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .push-gate-msg{min-height:20px;margin-top:12px;font-size:15px;color:#d70015}
 /* Cápsula fusionada estilo barra de estado + menú contextual de cristal */
 .hdr-right{position:relative}
-.capsula{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;height:38px;padding:0 15px;border:0;border-radius:999px;background:rgba(251,251,253,.66);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.14),0 4px 16px rgba(0,0,0,.06);color:var(--t1);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s ease,transform .35s cubic-bezier(.34,1.4,.64,1);animation:capRespira 5s ease-in-out infinite}
+.capsula{position:relative;overflow:hidden;display:flex;align-items:center;height:38px;padding:0 14px;border:0;border-radius:999px;background:rgba(251,251,253,.66);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.14),0 4px 16px rgba(0,0,0,.06);color:var(--t1);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s ease,transform .35s cubic-bezier(.34,1.4,.64,1);animation:capRespira 5s ease-in-out infinite}
 .capsula::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:capBrillo 7s ease-in-out infinite;pointer-events:none}
 @keyframes capRespira{0%,100%{box-shadow:inset 0 0 0 .5px rgba(60,60,67,.14),0 4px 16px rgba(0,0,0,.06)}50%{box-shadow:inset 0 0 0 .5px rgba(60,60,67,.10),0 6px 20px rgba(0,0,0,.09)}}
 @keyframes capBrillo{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 .capsula:active{background:rgba(118,118,128,.18);transform:scale(.965)}
 .capsula[aria-expanded="true"]{background:rgba(0,122,255,.10)}
-.capsula[aria-expanded="true"] .cap-ico{color:var(--blue)}
-.capsula[aria-expanded="true"] .cap-ico.activo{color:#248a3d}
-.capsula .cap-ico{position:relative;z-index:1;display:flex;color:var(--t2);transition:color .25s ease,transform .35s cubic-bezier(.34,1.4,.64,1)}
-.capsula:active .cap-ico{transform:scale(.9)}
-.capsula:active .cap-ico:nth-child(2){transition-delay:.03s}
-.capsula:active .cap-ico:nth-child(3){transition-delay:.06s}
-#capBell{transform-origin:50% 12%;animation:capCampana 9s ease-in-out infinite}
+.capsula[aria-expanded="true"] .cap-parte{color:var(--blue)}
+.capsula[aria-expanded="true"] .cap-parte.activo{color:#248a3d}
+.capsula .cap-glifo{position:relative;z-index:1;display:block;overflow:visible;transition:transform .35s cubic-bezier(.34,1.4,.64,1)}
+.capsula:active .cap-glifo{transform:scale(.94)}
+.capsula .cap-parte{color:var(--t2);transition:color .25s ease}
+#capBell{transform-box:fill-box;transform-origin:50% 0;animation:capCampana 9s ease-in-out infinite}
 @keyframes capCampana{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(5deg)}94%{transform:rotate(-4deg)}97%{transform:rotate(2deg)}}
-.capsula .cap-ico.activo{color:#248a3d}
-.capsula .cap-dot{position:absolute;top:-2px;right:-3px;width:7px;height:7px;border-radius:50%;background:#007AFF;border:1.5px solid #fff;opacity:1;transform:scale(1);transition:all .35s cubic-bezier(.34,1.4,.64,1);animation:capPulso 2.6s ease-in-out infinite}
-@keyframes capPulso{0%,100%{box-shadow:0 0 0 0 rgba(0,122,255,.35)}50%{box-shadow:0 0 0 4px rgba(0,122,255,0)}}
-.capsula .cap-ico.activo .cap-dot{background:#34C759;opacity:1;transform:scale(1);animation:none;box-shadow:none}
+.capsula .cap-parte.activo{color:#248a3d}
+.capsula .cap-punto{fill:#007AFF;stroke:#fff;stroke-width:1.4;transform-box:fill-box;transform-origin:center;transition:fill .25s ease;animation:capPulso 2.6s ease-in-out infinite}
+@keyframes capPulso{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.82}}
+.capsula .cap-parte.activo .cap-punto{fill:#34C759;animation:none}
 .menu-contextual{position:absolute;top:calc(100% + 10px);right:0;width:min(260px,calc(100vw - 32px));border-radius:24px;overflow:hidden;background:rgba(251,251,253,.72);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.12),0 18px 44px rgba(0,0,0,.14);opacity:0;visibility:hidden;pointer-events:none;transform-origin:82% 0;transform:translateY(-8px) scale(.96);transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .28s ease,visibility 0s linear .45s;z-index:60}
 .menu-contextual.abierto{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .28s ease}
 .menu-fila{position:relative;width:100%;min-height:52px;padding:0 16px;border:0;background:none;font:inherit;display:flex;align-items:center;gap:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left;opacity:0;transform:translateY(6px);transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .3s ease,background .15s ease}
@@ -576,7 +575,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .menu-estado{flex:none;max-width:104px;font-size:13px;font-weight:500;line-height:1.25;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .menu-estado.ok{color:#248a3d}
 .menu-estado.neutro{color:var(--t2)}
-@media (prefers-reduced-motion:reduce){.capsula,.capsula::after,#capBell,.capsula .cap-dot{animation:none}.menu-contextual,.menu-fila{transform:none;transition:opacity .2s ease}}
+@media (prefers-reduced-motion:reduce){.capsula,.capsula::after,#capBell,.capsula .cap-punto{animation:none}.menu-contextual,.menu-fila{transform:none;transition:opacity .2s ease}}
 .admin-modal{position:fixed;inset:0;z-index:180;display:none;align-items:flex-end;justify-content:center}
 .admin-modal.abierto{display:flex}
 .admin-modal .bg{position:absolute;inset:0;background:rgba(0,0,0,.32);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);animation:fadeIn .3s ease both}
@@ -653,9 +652,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
     <div class="hdr-right">
       <input type="hidden" id="operarioInput"/>
       <button class="capsula" id="capsula" type="button" aria-label="Notificaciones, operario y administrador" aria-haspopup="true" aria-expanded="false">
-        <span class="cap-ico" id="capBell"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="cap-dot"></span></span>
-        <span class="cap-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-        <span class="cap-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3L20 3.5"/><path d="M16.5 7l3 3"/></svg></span>
+        <svg class="cap-glifo" width="59" height="20" viewBox="0 0 59 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="cap-parte" id="capBell"><circle cx="9.5" cy="3.8" r="1"/><path d="M9.5 4.8v2"/><path d="M5.5 15.2c.7-.8 1-1.8 1-3.2V9.8a3 3 0 0 1 6 0V12c0 1.4.3 2.4 1 3.2"/><path d="M4.1 15.2h10.8"/><path d="M8.1 17.4a1.6 1.6 0 0 0 2.8 0"/><circle class="cap-punto" cx="14.6" cy="4.2" r="2.6"/></g><g class="cap-parte"><circle cx="27.5" cy="6.2" r="3.1"/><path d="M21.1 17.4c.4-3.4 3-5.2 6.4-5.2s6 1.8 6.4 5.2"/></g><g class="cap-parte"><circle cx="45.5" cy="13.6" r="3.7"/><path d="M48.1 10.9L54.7 4.3"/><path d="M51.7 7.3l2.4 2.4"/></g></svg>
       </button>
       <div class="menu-contextual" id="menuContextual" role="menu" aria-label="Accesos">
         <button class="menu-fila" id="pushBtn" type="button" role="menuitem" aria-label="Notificaciones">
