@@ -622,6 +622,8 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 .toast .t-ico{display:flex; flex:none}
 .toast.success .t-ico{color:#30d158} .toast.error .t-ico{color:#ff453a} .toast.warn .t-ico{color:#ff9f0a} .toast.default .t-ico{color:#fff}
 .toast.success .t-ico path{stroke-dasharray:20; stroke-dashoffset:20; animation:holdTick .45s cubic-bezier(.32,.72,0,1) .15s forwards}
+
+@media (min-width:700px){ .toast{top:18px} }
 /* RESPONSIVE - registro: movil intacto, tablet y ordenador aprovechan pantalla */
 @media (max-width:380px){
   .app{padding-left:10px;padding-right:10px;gap:12px}
