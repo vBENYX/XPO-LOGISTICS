@@ -1397,9 +1397,6 @@ body.inf-mode{background:#ffffff}
 .inf-chip button{margin-left:auto;padding:5px 11px;font-size:11px;background:#fff;color:#d70015;
   border:0;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;
   box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.inf-footer{margin-top:16px;border-top:1px solid #e8e8ed;padding-top:8px;display:flex;
-  justify-content:space-between;gap:8px;font-size:10px;color:#86868b}
-.inf-footer .link{color:#3c5ab4}
 .inf-live{text-align:center;color:#86868b;font-size:11px;margin-top:10px}
 .inf-live .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34c759;margin-right:5px}
 .inf-msg{text-align:center;color:#6e6e73;font-size:14px;padding:40px 16px;line-height:1.5}
@@ -1501,7 +1498,6 @@ body.inf-mode{background:#ffffff}
   .inf-bar-row input{font-size:15px;padding:10px 16px}
   .inf-btn{font-size:14.5px;padding:10px 18px}
   .inf-chip{font-size:14.5px;padding:5px 5px 5px 14px}
-  .inf-footer{font-size:12px}
   .inf-live{font-size:13px}
 }
 
@@ -1754,8 +1750,6 @@ body.inf-mode{background:#ffffff}
       '<span>'+iconoEstado({fase:"pendiente",camion:"X"})+'Asignada</span>'+
       '<span>'+iconoEstado({fase:"descarga",camion:"X"})+'En descarga</span>'+
       '<span>'+iconoEstado({fase:"descargada",camion:"X"})+'Descargada</span></div>'+
-      '<div class="inf-footer"><span>© 2026 XPO LOGISTICS — Informe interno</span>'+
-      '<span class="link">CODE.COM</span><span>Página 1 de 1</span></div>'+
       '<p class="inf-live"><span class="live-dot"></span>En directo · se actualiza solo · enlace activo hasta el '+caducaTxt+'</p>'+
       barra(seleccionables);
     view.querySelectorAll("[data-sel]").forEach(function(r){
