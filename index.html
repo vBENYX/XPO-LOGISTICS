@@ -309,28 +309,36 @@ body.sum-stuck .sum-capsule{opacity:1; transform:translate(-50%,0) scale(1)}
 .list{width:100%}
 .list-head{display:flex; flex-direction:column; gap:10px; padding:12px; background:var(--card); border:.5px solid var(--hair); border-radius:24px; box-shadow:var(--shadow-card); position:sticky; top:calc(env(safe-area-inset-top) + 62px + var(--hdr-h)); z-index:38; transition:background .35s ease,box-shadow .35s ease,border-color .35s ease}
 .list-head.stuck{background:var(--glass); -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur); border-color:rgba(255,255,255,.6); box-shadow:0 14px 36px rgba(0,0,0,.10), var(--glass-edge)}
-.list-head.stuck .seg-tabs,.list-head.stuck .search{background:linear-gradient(135deg,rgba(255,255,255,.46),rgba(118,118,128,.10)); box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 .5px rgba(60,60,67,.05)}
+.list-head.stuck .search{background:linear-gradient(135deg,rgba(255,255,255,.46),rgba(118,118,128,.10)); box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 .5px rgba(60,60,67,.05)}
 .list-head.stuck .search:focus-within{background:var(--glass-soft)}
 @media (min-width:1024px){.list-head{top:calc(env(safe-area-inset-top) + 86px)}}
 .list-head-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
 .list-head-bottom{display:flex; align-items:center; justify-content:space-between; gap:10px}
-/* Filtros: segmentado iOS, cuatro partes iguales, pastilla deslizante */
-.seg-tabs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); height:38px; padding:3px; border-radius:14px; background:rgba(118,118,128,.12); flex:1; position:relative}
-.seg-indicator{position:absolute; top:3px; bottom:3px; left:3px; width:calc((100% - 6px)/4); background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.72) 55%,rgba(255,255,255,.88)); -webkit-backdrop-filter:blur(14px) saturate(170%); backdrop-filter:blur(14px) saturate(170%); border-radius:11px; box-shadow:0 3px 10px rgba(0,0,0,.10),0 1px 2px rgba(0,0,0,.06),var(--glass-edge); transition:transform .5s cubic-bezier(.34,1.12,.64,1); pointer-events:none; z-index:0}
-.seg-tabs[data-sel="1"] .seg-indicator{transform:translateX(100%)}
-.seg-tabs[data-sel="2"] .seg-indicator{transform:translateX(200%)}
-.seg-tabs[data-sel="3"] .seg-indicator{transform:translateX(300%)}
-.seg-tabs button{min-width:0; border:0; background:transparent; padding:0 3px; border-radius:11px; font:inherit; font-size:13px; font-weight:600; letter-spacing:-.01em; color:#6e6e73; white-space:nowrap; display:flex; align-items:center; justify-content:center; gap:4px; position:relative; z-index:1; cursor:pointer; transition:color .25s ease}
-.seg-tabs .seg-lb{min-width:0; overflow:hidden; text-overflow:ellipsis}
-.seg-tabs button:not(:first-of-type)::before{content:""; position:absolute; left:0; top:26%; height:48%; width:1px; background:rgba(0,0,0,.14); transition:opacity .25s ease}
-.seg-tabs[data-sel="0"] button:nth-of-type(2)::before{opacity:0}
-.seg-tabs[data-sel="1"] button:nth-of-type(2)::before,.seg-tabs[data-sel="1"] button:nth-of-type(3)::before{opacity:0}
-.seg-tabs[data-sel="2"] button:nth-of-type(3)::before,.seg-tabs[data-sel="2"] button:nth-of-type(4)::before{opacity:0}
-.seg-tabs[data-sel="3"] button:nth-of-type(4)::before{opacity:0}
-.seg-tabs button.active[data-tab="TODAS"]{color:#000}
-.seg-tabs button.active[data-tab="CARGADA"]{color:#248a3d}
-.seg-tabs button.active[data-tab="VACÍA"]{color:#007aff}
-.seg-tabs button.active[data-tab="AVERIADA"]{color:#b25e00}
+/* Filtro de abajo: una sola cápsula de cristal con la elegida; al presionarla se expande y salen las cuatro */
+.list-head-top{justify-content:center}
+.filtro-cap{position:relative;display:flex;align-items:center;height:44px;padding:3px;margin:0 auto;border-radius:999px;overflow:hidden;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid rgba(255,255,255,.65);box-shadow:0 8px 24px rgba(0,0,0,.08),var(--glass-edge);transition:width .65s cubic-bezier(.34,1.10,.64,1),background .45s ease,box-shadow .45s ease}
+.filtro-cap[data-sel="0"]{width:114px}.filtro-cap[data-sel="1"]{width:134px}.filtro-cap[data-sel="2"]{width:118px}.filtro-cap[data-sel="3"]{width:140px}
+.filtro-cap.abierta{width:100%;background:var(--glass-soft);box-shadow:0 14px 36px rgba(0,0,0,.10),var(--glass-edge)}
+.filtro-cap::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.28) 50%,transparent 68%);transform:translateX(-120%);animation:capBrillo 7s ease-in-out infinite;pointer-events:none}
+.filtro-cap button{min-width:0;border:0;background:transparent;padding:0 10px;height:38px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;letter-spacing:-.01em;color:#6e6e73;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:4px;position:relative;z-index:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:flex-grow .65s cubic-bezier(.34,1.10,.64,1),flex-basis .65s cubic-bezier(.34,1.10,.64,1),padding .65s cubic-bezier(.34,1.10,.64,1),opacity .35s ease,transform .6s cubic-bezier(.34,1.12,.64,1),color .25s ease,background .35s ease}
+.filtro-cap button .seg-lb{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.filtro-cap button:active{transform:scale(.96)}
+.filtro-cap button:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.filtro-cap:not(.abierta) button:not(.active){flex:0 0 0px;padding:0;opacity:0;transform:scale(.6);pointer-events:none}
+.filtro-cap:not(.abierta) button.active{flex:1 1 auto}
+.filtro-cap.abierta button{flex:1 1 0;padding:0 3px;opacity:1;transform:none}
+.filtro-cap.abierta button:nth-of-type(1){transition-delay:0s,0s,0s,.04s,.04s,0s,0s}
+.filtro-cap.abierta button:nth-of-type(2){transition-delay:0s,0s,0s,.09s,.09s,0s,0s}
+.filtro-cap.abierta button:nth-of-type(3){transition-delay:0s,0s,0s,.14s,.14s,0s,0s}
+.filtro-cap.abierta button:nth-of-type(4){transition-delay:0s,0s,0s,.19s,.19s,0s,0s}
+.filtro-cap.abierta button.active{background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.72) 55%,rgba(255,255,255,.88));box-shadow:0 3px 10px rgba(0,0,0,.10),0 1px 2px rgba(0,0,0,.06),var(--glass-edge)}
+.filtro-cap button.active[data-tab="TODAS"]{color:#000}
+.filtro-cap button.active[data-tab="CARGADA"]{color:#248a3d}
+.filtro-cap button.active[data-tab="VACÍA"]{color:#007aff}
+.filtro-cap button.active[data-tab="AVERIADA"]{color:#b25e00}
+.filtro-chev{flex:0 0 18px;width:18px;display:flex;align-items:center;justify-content:center;color:var(--t3);overflow:hidden;transition:flex-basis .65s cubic-bezier(.34,1.10,.64,1),width .65s cubic-bezier(.34,1.10,.64,1),opacity .3s ease,transform .55s cubic-bezier(.34,1.12,.64,1);pointer-events:none}
+.filtro-cap.abierta .filtro-chev{flex-basis:0px;width:0;opacity:0;transform:rotate(180deg) scale(.6)}
+@media (max-width:360px){.filtro-cap button{font-size:12.5px}.filtro-cap[data-sel="3"]{width:134px}}
 .search{display:flex; align-items:center; gap:7px; height:38px; padding:0 12px; border-radius:14px; background:rgba(118,118,128,.12); flex:1; min-width:0; transition:background .3s ease,box-shadow .3s ease; position:relative; border:none; box-shadow:0 0 0 .5px rgba(0,0,0,.04) inset}
 .search>svg{flex:none; color:var(--t3)}
 .search-cancel{flex:0 0 0px; width:0; height:38px; padding:0; margin-left:-10px; border:0; background:none; color:var(--blue); font:inherit; font-size:15px; font-weight:500; white-space:nowrap; overflow:hidden; opacity:0; cursor:pointer; transition:flex-basis .45s var(--spring),width .45s var(--spring),margin .45s var(--spring),opacity .25s ease}
@@ -889,12 +897,12 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
   <section class="list">
     <div class="list-head" id="listHead">
       <div class="list-head-top">
-        <div class="seg-tabs" id="segTabs" data-sel="0">
-          <div class="seg-indicator" id="segIndicator"></div>
-          <button data-tab="TODAS" class="active"><span class="seg-lb">Todas</span><span class="count-badge" id="bAll">0</span></button>
-          <button data-tab="CARGADA"><span class="seg-lb">Cargadas</span><span class="count-badge" id="bCargadas">0</span></button>
-          <button data-tab="VACÍA"><span class="seg-lb">Vacías</span><span class="count-badge" id="bVacias">0</span></button>
-          <button data-tab="AVERIADA"><span class="seg-lb">Averiadas</span><span class="count-badge" id="bAveriadas">0</span></button>
+        <div class="filtro-cap" id="segTabs" data-sel="0" role="group" aria-label="Filtro de plataformas">
+          <button type="button" data-tab="TODAS" class="active" aria-expanded="false"><span class="seg-lb">Todas</span><span class="count-badge" id="bAll">0</span></button>
+          <button type="button" data-tab="CARGADA" tabindex="-1" aria-hidden="true"><span class="seg-lb">Cargadas</span><span class="count-badge" id="bCargadas">0</span></button>
+          <button type="button" data-tab="VACÍA" tabindex="-1" aria-hidden="true"><span class="seg-lb">Vacías</span><span class="count-badge" id="bVacias">0</span></button>
+          <button type="button" data-tab="AVERIADA" tabindex="-1" aria-hidden="true"><span class="seg-lb">Averiadas</span><span class="count-badge" id="bAveriadas">0</span></button>
+          <span class="filtro-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </div>
       </div>
       <div class="list-head-bottom">
@@ -1161,15 +1169,10 @@ function animateCount(el,to){ if(!el) return; const from=parseInt(el.textContent
 function triggerBadgeEffect(tipo){
   const key=tipo; const widget=document.querySelector(`.w[data-k="${key}"]`); const countEl=widget?widget.querySelector('.w-v'):null;
   if(countEl){ countEl.classList.remove('bump'); void countEl.offsetWidth; countEl.classList.add('bump'); const plus=document.createElement('div'); plus.className='float-plus'+(key==='CARGADA'?' green':key==='AVERIADA'?' orange':''); plus.textContent='+1'; widget.appendChild(plus); setTimeout(()=>plus.remove(), 960); }
-  const segBtn=document.querySelector(`.seg-tabs [data-tab="${key}"] .count-badge`);
+  const segBtn=document.querySelector(`.filtro-cap [data-tab="${key}"] .count-badge`);
   if(segBtn){ segBtn.classList.remove('bump'); void segBtn.offsetWidth; segBtn.classList.add('bump'); setTimeout(()=>segBtn.classList.remove('bump'), 420); }
-  const totalBtn=document.querySelector(`.seg-tabs [data-tab="TODAS"] .count-badge`);
+  const totalBtn=document.querySelector(`.filtro-cap [data-tab="TODAS"] .count-badge`);
   if(totalBtn){ totalBtn.classList.remove('bump'); void totalBtn.offsetWidth; totalBtn.classList.add('bump'); setTimeout(()=>totalBtn.classList.remove('bump'), 420); }
-}
-function updateSegIndicator(){
-  const tabs=[...document.querySelectorAll('.seg-tabs button')];
-  const i=tabs.findIndex(b=>b.classList.contains('active'));
-  if(i>=0) $('segTabs').dataset.sel=i;
 }
 const seenRecs=new Set();
 const recObserver=('IntersectionObserver' in window && !REDUCED)?new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.remove('pre'); en.target.classList.add('in'); seenRecs.add(en.target.dataset.id); recObserver.unobserve(en.target); } }); },{threshold:.08,rootMargin:'0px 0px -4% 0px'}):null;
@@ -1209,7 +1212,7 @@ function render(){
     const sub=q?`No hay ninguna plataforma que coincida con "${q}".`:(curTab==='TODAS'?'Registra la primera plataforma arriba y aparecerá aquí.':'Cuando registres una plataforma en este estado, aparecerá aquí.');
     em.innerHTML=`<div class="empty-ico">${ico}</div><div class="empty-t">${titulo}</div><div class="empty-s"></div>`;
     em.querySelector('.empty-s').textContent=sub;
-    box.appendChild(em); updateSegIndicator(); return;
+    box.appendChild(em); return;
   }
   const frag=document.createDocumentFragment();
   filtered.forEach(it=>{
@@ -1232,7 +1235,7 @@ function render(){
     const b2=document.createElement('button'); b2.className='mini danger'; b2.textContent='Borrar'; b2.dataset.act='del';
     acts.append(b1,b2); main.append(top,note,acts); cell.append(del,main); frag.appendChild(cell);
   });
-  box.appendChild(frag); updateSegIndicator(); observeRecs();
+  box.appendChild(frag); observeRecs();
 }
 let holdRaf=null, holdProgress=0, holdActive=false, holdStart=0;
 const HOLD_MS=900;
@@ -1631,10 +1634,25 @@ document.addEventListener('DOMContentLoaded', ()=>{
   $('searchInput').addEventListener('blur', ()=>{ if(!$('searchInput').value) searchRow.classList.remove('searching'); });
   $('searchInput').addEventListener('keydown', e=>{ if(e.key==='Escape'){ $('searchCancel').click(); } });
   $('searchCancel').addEventListener('click', ()=>{ $('searchInput').value=''; q=''; searchRow.classList.remove('searching'); $('searchInput').blur(); render(); });
-  document.querySelectorAll('.seg-tabs button').forEach(b=> b.addEventListener('click', ()=>{
-    document.querySelectorAll('.seg-tabs button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); curTab=b.dataset.tab;
-    updateSegIndicator(); render(); if(navigator.vibrate) navigator.vibrate(10);
+  /* Filtro de abajo: una cápsula con la elegida; al presionarla se expande, al elegir/fuera/scroll se recoge */
+  const filtroCap=$('segTabs'); let filtroScrollY=0;
+  const syncFiltro=()=>{ const abierta=filtroCap.classList.contains('abierta');
+    filtroCap.querySelectorAll('button').forEach(x=>{ const activa=x.classList.contains('active');
+      if(activa) x.setAttribute('aria-expanded',abierta?'true':'false'); else x.removeAttribute('aria-expanded');
+      if(abierta||activa){ x.removeAttribute('tabindex'); x.removeAttribute('aria-hidden'); }
+      else { x.setAttribute('tabindex','-1'); x.setAttribute('aria-hidden','true'); }
+    }); };
+  const cerrarFiltro=()=>{ if(!filtroCap.classList.contains('abierta')) return; filtroCap.classList.remove('abierta'); syncFiltro(); };
+  const abrirFiltro=()=>{ filtroCap.classList.add('abierta'); filtroScrollY=window.scrollY; syncFiltro(); };
+  filtroCap.querySelectorAll('button').forEach(b=> b.addEventListener('click', ()=>{
+    if(!filtroCap.classList.contains('abierta')){ abrirFiltro(); if(navigator.vibrate) navigator.vibrate(10); return; }
+    filtroCap.querySelectorAll('button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); curTab=b.dataset.tab;
+    filtroCap.dataset.sel=[...filtroCap.querySelectorAll('button')].indexOf(b);
+    cerrarFiltro(); render(); if(navigator.vibrate) navigator.vibrate(10);
   }));
+  document.addEventListener('pointerdown', e=>{ if(filtroCap.classList.contains('abierta') && !filtroCap.contains(e.target)) cerrarFiltro(); }, {passive:true});
+  window.addEventListener('scroll', ()=>{ if(filtroCap.classList.contains('abierta') && Math.abs(window.scrollY-filtroScrollY)>6) cerrarFiltro(); }, {passive:true});
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') cerrarFiltro(); });
   $('recordsContainer').addEventListener('click', e=>{
     const cell=e.target.closest('.rec'); if(!cell) return;
     if(Date.now()<swipeSuppressUntil) return;
@@ -1733,8 +1751,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   // time ago updater
   setInterval(()=>{ if(data.length && !document.querySelector('.rec.expanded,.rec.swiping,.rec.open') && !$('recordsContainer').contains(document.activeElement)) render(); }, 60000);
   scheduleInactivityCheck(); try{ if(!localStorage.getItem(LAST_REG_KEY) && data.length===0) saveLastReg(); }catch{}
-  updateDupHint(); updateOperarioUI(); updateSegIndicator();
-  window.addEventListener('resize', updateSegIndicator);
+  updateDupHint(); updateOperarioUI();
 });
 </script>
 <!-- Informe web interactivo compartido (recuento, tiempo real) -->
