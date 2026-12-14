@@ -543,7 +543,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .push-gate-msg{min-height:20px;margin-top:12px;font-size:15px;color:#d70015}
 /* Cápsula de cristal líquido con tres símbolos SF (campana, persona, llave) + menú contextual */
 .hdr-right{position:relative}
-.capsula{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;height:38px;padding:0 14px;border:0;border-radius:999px;background:rgba(251,251,253,.66);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.14),0 4px 16px rgba(0,0,0,.06);color:var(--t1);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s ease,transform .35s cubic-bezier(.34,1.4,.64,1);animation:capRespira 5s ease-in-out infinite}
+.capsula{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px;height:46px;padding:0 16px;border:0;border-radius:999px;background:rgba(251,251,253,.66);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.14),0 4px 16px rgba(0,0,0,.06);color:var(--t1);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s ease,transform .35s cubic-bezier(.34,1.4,.64,1);animation:capRespira 5s ease-in-out infinite}
 .capsula::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:capBrillo 7s ease-in-out infinite;pointer-events:none}
 @keyframes capRespira{0%,100%{box-shadow:inset 0 0 0 .5px rgba(60,60,67,.14),0 4px 16px rgba(0,0,0,.06)}50%{box-shadow:inset 0 0 0 .5px rgba(60,60,67,.10),0 6px 20px rgba(0,0,0,.09)}}
 @keyframes capBrillo{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
@@ -555,10 +555,10 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula:active .cap-ico:nth-child(2){transition-delay:.03s}
 .capsula:active .cap-ico:nth-child(3){transition-delay:.06s}
 .capsula .cap-ico svg{display:block;overflow:visible}
-.capsula .cap-sec{opacity:.45}
+.capsula .cap-sec{opacity:.68}
 #capBell svg{transform-origin:50% 12%;animation:capCampana 9s ease-in-out infinite}
 @keyframes capCampana{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(6deg)}94%{transform:rotate(-5deg)}97%{transform:rotate(2.5deg)}}
-.capsula .cap-punto{position:absolute;top:-1px;right:-3px;width:7px;height:7px;border-radius:50%;background:#007AFF;box-shadow:0 0 0 1.4px #fff;transition:background .25s ease;animation:capPulso 2.6s ease-in-out infinite}
+.capsula .cap-punto{position:absolute;top:-1px;right:-3px;width:8px;height:8px;border-radius:50%;background:#007AFF;box-shadow:0 0 0 1.4px #fff;transition:background .25s ease;animation:capPulso 2.6s ease-in-out infinite}
 @keyframes capPulso{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.82}}
 .capsula #capBell.activo{color:#248a3d}
 .capsula[aria-expanded="true"] #capBell.activo{color:#248a3d}
@@ -578,6 +578,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .menu-estado{flex:none;max-width:104px;font-size:13px;font-weight:500;line-height:1.25;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .menu-estado.ok{color:#248a3d}
 .menu-estado.neutro{color:var(--t2)}
+@media (max-height:500px) and (orientation:landscape){.capsula{height:42px;gap:10px;padding:0 14px}.capsula .cap-ico svg{width:23px;height:23px}}
 @media (prefers-reduced-motion:reduce){.capsula,.capsula::after,#capBell svg,.capsula .cap-punto{animation:none}.menu-contextual,.menu-fila{transform:none;transition:opacity .2s ease}}
 .admin-modal{position:fixed;inset:0;z-index:180;display:none;align-items:flex-end;justify-content:center}
 .admin-modal.abierto{display:flex}
@@ -655,9 +656,9 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
     <div class="hdr-right">
       <input type="hidden" id="operarioInput"/>
       <button class="capsula" id="capsula" type="button" aria-label="Notificaciones, operario y administrador" aria-haspopup="true" aria-expanded="false">
-        <span class="cap-ico" id="capBell"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="cap-sec" cx="12" cy="3.3" r="1.25"/><path class="cap-sec" d="M12 4.6v1.1"/><path d="M17.5 16.3c-.92-.95-1.35-2.05-1.35-3.85V9.85a4.15 4.15 0 1 0-8.3 0v2.6c0 1.8-.43 2.9-1.35 3.85"/><path class="cap-sec" d="M5.5 16.3h13"/><path class="cap-sec" d="M9.85 19.05a2.2 2.2 0 0 0 4.3 0"/></svg><span class="cap-punto" aria-hidden="true"></span></span>
-        <span class="cap-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.8" r="3.55"/><path class="cap-sec" d="M5.15 19.7c.72-3.62 3.32-5.42 6.85-5.42s6.13 1.8 6.85 5.42"/></svg></span>
-        <span class="cap-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.8" cy="15.8" r="4.4"/><path d="M11.05 12.55 19.7 3.9"/><path class="cap-sec" d="M16.25 7.3l2.9 2.9"/><path class="cap-sec" d="M13.95 9.6l2.3 2.3"/></svg></span>
+        <span class="cap-ico" id="capBell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="cap-sec" cx="12" cy="2.9" r="1.35"/><path class="cap-sec" d="M12 4.3v1.2"/><path d="M17.6 16.2c-.95-.95-1.4-2.1-1.4-3.95V9.7a4.2 4.2 0 1 0-8.4 0v2.55c0 1.85-.45 3-1.4 3.95"/><path class="cap-sec" d="M5.3 16.2c2.2.55 4.45.85 6.7.85s4.5-.3 6.7-.85"/><path d="M9.7 19.1a2.35 2.35 0 0 0 4.6 0"/><circle cx="12" cy="19.55" r=".55" fill="currentColor" stroke="none"/></svg><span class="cap-punto" aria-hidden="true"></span></span>
+        <span class="cap-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.4" r="3.7"/><path class="cap-sec" d="M10.1 10.7v1.9M13.9 10.7v1.9"/><path d="M4.9 20.1c.65-3.85 3.35-5.85 7.1-5.85s6.45 2 7.1 5.85"/></svg></span>
+        <span class="cap-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.7" cy="15.9" r="4.55"/><circle class="cap-sec" cx="7.7" cy="15.9" r="2.15"/><path d="M11.05 12.55 20 3.6"/><path d="M16.6 7l3.15 3.15"/><path class="cap-sec" d="M14.05 9.55l2.6 2.6"/></svg></span>
       </button>
       <div class="menu-contextual" id="menuContextual" role="menu" aria-label="Accesos">
         <button class="menu-fila" id="pushBtn" type="button" role="menuitem" aria-label="Notificaciones">
