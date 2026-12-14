@@ -74,9 +74,9 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 }
 .h-wrap.is-scrolled .hdr{height:46px; background:rgba(251,251,253,.72); -webkit-backdrop-filter:blur(22px) saturate(170%); backdrop-filter:blur(22px) saturate(170%); border-color:rgba(255,255,255,.65); box-shadow:0 10px 30px rgba(0,0,0,.08), inset 0 0 0 .5px rgba(255,255,255,.5)}
 .brand{transform-origin:left center; transition:transform .45s var(--spring)}
-.h-wrap.is-scrolled .brand{transform:scale(.9)}
+.h-wrap.is-scrolled .brand{transform:scale(.92)}
 .hdr-right{display:flex;align-items:center;gap:8px;transform-origin:right center;transition:transform .45s var(--spring)}
-.h-wrap.is-scrolled .hdr-right{transform:scale(.94)}
+.h-wrap.is-scrolled .hdr-right{transform:scale(.92)}
 .brand{display:flex; align-items:center; gap:10px; min-width:0}
 .brand:active{transform:scale(.97)}
 .badge-code{
@@ -153,14 +153,14 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:bola-balanceo 3.4s ease-in-ou
 /* INPUT - con microanimaciones */
 .input-wrap{width:100%; max-width:420px; position:relative}
 .input-apple{
-  width:100%; height:54px; padding:0 16px; border-radius:var(--r-md);
+  width:100%; height:54px; padding:0 44px 0 16px; border-radius:var(--r-md);
   border:1px solid var(--hair2); background:#F5F5F7; font-size:17px; font-weight:400;
   letter-spacing:-.01em; transition:all .32s var(--spring); appearance:none; text-align:left;
 }
 .input-apple::placeholder{color:var(--t3); transition:all .2s}
 .input-apple:focus{background:#fff; border-color:var(--blue); box-shadow:0 0 0 4px var(--blue-soft)}
 .input-apple:focus::placeholder{opacity:.6}
-.input-apple.is-duplicate{border-color:var(--orange); background:#FFFBF2; box-shadow:0 0 0 4px rgba(255,149,0,.12); animation:shake .4s var(--spring)}
+.input-apple.is-duplicate{border-color:var(--orange); background:#FFFBF2; box-shadow:0 0 0 4px rgba(255,149,0,.12);}
 .input-apple.is-valid{border-color:var(--green); background:#F3FBF5; box-shadow:0 0 0 4px rgba(52,199,89,.10)}
 .input-status{
   position:absolute; right:12px; top:50%; transform:translateY(-50%) scale(0); opacity:0;
@@ -171,13 +171,11 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:bola-balanceo 3.4s ease-in-ou
 .input-status.show{transform:translateY(-50%) scale(1); opacity:1}
 .input-status.dup{background:var(--orange)}
 .dup-hint{
-  margin-top:8px; font-size:13px; line-height:1.35; color:var(--orange); font-weight:500;
-  display:flex; align-items:center; justify-content:center; gap:6px; min-height:16px; text-align:center;
-  animation:slideDown .32s var(--spring) both;
+  margin-top:8px; font-size:13px; line-height:1.35; color:#B25E00; font-weight:500;
+  display:flex; align-items:center; justify-content:center; gap:6px; min-height:16px; text-align:center; visibility:hidden;
 }
 @keyframes slideDown{from{opacity:0; transform:translateY(-6px)}to{opacity:1; transform:none}}
-.dup-hint b{color:var(--t1); font-weight:600} .dot-h{width:5px; height:5px; border-radius:50%; background:var(--orange); display:inline-block; animation:pulseDotMini 1.5s infinite}
-@keyframes pulseDotMini{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+.dup-hint b{color:var(--t1); font-weight:600}
 .textarea-apple{
   width:100%; min-height:96px; padding:14px 16px; border-radius:var(--r-md);
   border:1px solid var(--hair2); background:#F5F5F7; font-size:16px; line-height:1.4; resize:none; transition:all .32s var(--spring);
@@ -205,7 +203,7 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:bola-balanceo 3.4s ease-in-ou
 .btn-primary{background:var(--blue); color:#fff} 
 .btn-primary:hover{background:var(--blue-hover)}
 .btn-primary:active{background:var(--blue-press); box-shadow:0 0 0 4px var(--blue-soft)}
-.btn-secondary{background:#E8E8ED; color:var(--t1)} .btn-secondary:hover{background:#DFDFE4} 
+.btn-secondary{background:#E8E8ED; color:var(--blue)} .btn-secondary:hover{background:#DFDFE4} 
 .btn-ghost{background:transparent; color:var(--blue); font-weight:500; height:36px}
 .btn-ghost:hover{background:var(--blue-soft)}
 .btn-dark{background:#E8E8ED; color:var(--t1); width:100%} 
@@ -236,9 +234,7 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:bola-balanceo 3.4s ease-in-ou
 .state.selected[data-est="CARGADA"] .state-ico{background:var(--green); color:#fff; transform:scale(1.06)}
 .state.selected[data-est="VACÍA"] .state-ico{background:var(--blue); color:#fff; transform:scale(1.06)}
 .state.selected[data-est="AVERIADA"] .state-ico{background:var(--orange); color:#fff; transform:scale(1.06)}
-.state:active .state-ico{transform:scale(.92)}
 
-.state:active .lb{transform:scale(.96); transition:transform .2s var(--spring)}
 
 @keyframes appleTap{0%{transform:scale(1)}40%{transform:scale(.92)}70%{transform:scale(1.04)}100%{transform:scale(1)}}
 .state.tapped{animation:appleTap .45s var(--spring)}
@@ -258,7 +254,7 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:bola-balanceo 3.4s ease-in-ou
 .state[data-est="VACÍA"] .state-ico{background:rgba(0,122,255,.12); color:var(--blue)}
 .state[data-est="AVERIADA"] .state-ico{background:rgba(255,149,0,.15); color:#B25E00}
 
-.state:hover .lb{letter-spacing:-.024em; transform:none}
+
 
 .state.selected[data-est="CARGADA"] .lb{color:#248a3d}
 .state.selected[data-est="VACÍA"] .lb{color:var(--blue)}
@@ -272,7 +268,7 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:bola-balanceo 3.4s ease-in-ou
 .state .state-ico svg{width:17px; height:17px}
 .state.selected .state-ico svg *{fill:currentColor}
 .state .lb{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif; font-size:13px; font-weight:600; letter-spacing:-.01em; color:#6e6e73; line-height:1.1; transition:all .35s cubic-bezier(0.16,1,0.3,1); position:relative; z-index:1; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased}
-.state.selected .lb{color:#000; font-weight:600; transform:none; letter-spacing:-.025em}
+.state.selected .lb{color:#000; font-weight:600; transform:none; letter-spacing:-.01em}
 .states .state:not(:first-child)::before{display:block; content:""; position:absolute; left:0; top:26%; height:48%; width:1px; background:rgba(0,0,0,.14); opacity:1; transition:opacity .25s ease}
 .states[data-sel="0"] .state:nth-child(2)::before{opacity:0}
 .states[data-sel="1"] .state:nth-child(2)::before,.states[data-sel="1"] .state:nth-child(3)::before{opacity:0}
@@ -284,7 +280,7 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:bola-balanceo 3.4s ease-in-ou
 @keyframes shimmer{0%{background-position:-100% 0}100%{background-position:200% 0}}
 
 /* ACTIONS */
-.actions{display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%}
+.actions{display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%} .btn-share{grid-column:1/-1}
 
 /* SUMMARY - micro */
 .summary{width:100%; display:flex; flex-direction:column; gap:10px}
@@ -304,7 +300,7 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:bola-balanceo 3.4s ease-in-ou
 .seg.c{background:var(--green)} .seg.v{background:var(--blue)} .seg.a{background:var(--orange)}
 .chart-legend{display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; font-size:11px; color:var(--t2); justify-content:center}
 .legend{display:flex; align-items:center; gap:6px; transition:all .2s; cursor:default}
-.legend:hover{transform:translateY(-1px); color:var(--t1)} .legend i{width:7px; height:7px; border-radius:50%; display:inline-block; transition:transform .2s var(--bounce)} .legend:hover i{transform:scale(1.4)}
+.legend{color:var(--t2)}
 .widgets{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
 .w{
   background:var(--card); border:.5px solid var(--hair); border-radius:var(--r-lg);
@@ -367,10 +363,10 @@ body.sum-stuck .sum-capsule{opacity:1; transform:translate(-50%,0) scale(1)}
 .admin-btn{max-width:180px; overflow:hidden; transition:max-width .45s var(--spring),padding .45s var(--spring),opacity .25s ease,margin .45s var(--spring),background .25s ease}
 .list-head-bottom.searching .admin-btn{max-width:0; padding-left:0; padding-right:0; margin-left:-10px; opacity:0; pointer-events:none}
 .search:hover{background:rgba(118,118,128,.16)} .search:focus-within{background:#fff; box-shadow:0 0 0 4px var(--blue-soft), 0 0 0 1px var(--blue) inset}
-.search input{border:none; background:transparent; font-size:16px; width:100%; outline:none; transition:all .2s; box-shadow:none !important; -webkit-appearance:none; appearance:none}
+.search input{padding-right:26px; border:none; background:transparent; font-size:16px; width:100%; outline:none; transition:all .2s; box-shadow:none !important; -webkit-appearance:none; appearance:none}
 .search input:focus{outline:none !important; box-shadow:none !important; border:none !important}
 .search input:focus-visible{outline:none !important; box-shadow:none !important}
-.search input::placeholder{color:var(--t3); transition:all .2s} .search:focus-within input::placeholder{transform:translateX(2px); opacity:.6}
+.search input::placeholder{color:var(--t3); transition:all .2s} .search:focus-within input::placeholder{opacity:.6}
 .admin-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;border:0;border-radius:14px;background:rgba(118,118,128,.12);color:#007aff;font:inherit;font-size:13px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .admin-btn:hover{background:rgba(118,118,128,.18)}
 .admin-btn:active{transform:scale(.96)}
@@ -378,15 +374,13 @@ body.sum-stuck .sum-capsule{opacity:1; transform:translate(-50%,0) scale(1)}
 @media (max-width:380px){.admin-btn{padding:0 11px;font-size:13px;gap:5px}.list-head-bottom{gap:7px}}
 /* PILLS */
 .pill{
-  display:inline-flex; align-items:center; gap:4px; height:20px; padding:0 8px; border-radius:10px;
+  display:inline-flex; align-items:center; gap:4px; height:20px; padding:0 8px; border-radius:999px;
   font-size:11px; font-weight:650; letter-spacing:.03em; line-height:1; white-space:nowrap; border:.5px solid transparent;
   transition:all .22s var(--spring);
 }
-.pill:hover{transform:scale(1.05) translateY(-1px); box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.pill::before{content:""; width:4.5px; height:4.5px; border-radius:50%; background:currentColor; opacity:.9; transition:transform .2s var(--bounce)} .pill:hover::before{transform:scale(1.4)}
-.pill.CARGADA{background:var(--green-bg); color:var(--green); border-color:var(--green-border)}
+.pill.CARGADA{background:var(--green-bg); color:#248A3D; border-color:var(--green-border)}
 .pill.VACÍA{background:var(--blue-bg); color:var(--blue); border-color:var(--blue-border)}
-.pill.AVERIADA{background:var(--orange-bg); color:var(--orange); border-color:var(--orange-border)}
+.pill.AVERIADA{background:var(--orange-bg); color:#B25E00; border-color:var(--orange-border)}
 
 /* RECORDS - stagger animation */
 .records{margin-top:10px; background:var(--card); border:.5px solid var(--hair); border-radius:24px; box-shadow:var(--shadow-card); overflow:hidden}
@@ -417,16 +411,16 @@ body.sum-stuck .sum-capsule{opacity:1; transform:translate(-50%,0) scale(1)}
 @media (hover:hover){.rec:hover .rec-actions{opacity:1; transform:none; pointer-events:auto}} .rec.expanded .rec-actions{opacity:1; transform:none; pointer-events:auto}
 .mini{
   border:none; background:#F2F2F5; height:28px; padding:0 12px; border-radius:999px;
-  font-size:11px; font-weight:550; color:var(--t2); cursor:pointer; transition:all .24s var(--spring); position:relative; overflow:hidden;
+  font-size:11px; font-weight:550; color:var(--blue); cursor:pointer; transition:all .24s var(--spring); position:relative; overflow:hidden;
 }
 .mini::before{content:""; position:absolute; inset:0; background:rgba(0,0,0,.04); opacity:0; transition:opacity .2s}
-.mini:hover::before{opacity:1} .mini:hover{background:#E8E8ED; color:var(--t1); transform:translateY(-1px); box-shadow:0 2px 8px rgba(0,0,0,.06)} .mini:active{transform:scale(.95)}
+.mini:hover::before{opacity:1} .mini:hover{background:#E8E8ED} .mini:active{transform:scale(.95)}
 .mini.danger:hover{background:#FFECEB; color:var(--red)}
 .empty{padding:56px 28px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px; animation:emptyIn .55s var(--spring) both}
 @keyframes emptyIn{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
 .empty-ico{width:64px; height:64px; border-radius:50%; background:rgba(118,118,128,.10); color:var(--t3); display:grid; place-items:center; margin-bottom:8px}
 .empty-t{font-weight:600; font-size:17px; letter-spacing:-.01em} .empty-s{font-size:13px; color:var(--t3); line-height:1.45; max-width:280px}
-.count-badge{display:inline-block; font-weight:600; color:var(--t3); font-variant-numeric:tabular-nums}
+.count-badge{display:inline-block; min-width:14px; text-align:center; font-weight:600; color:var(--t3); font-variant-numeric:tabular-nums}
 .count-badge.bump{animation:badgePop .45s var(--spring) both}
 @keyframes badgePop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
 
@@ -441,7 +435,7 @@ body.sum-stuck .sum-capsule{opacity:1; transform:translate(-50%,0) scale(1)}
 }
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes sheetIn{from{opacity:0; transform:translateY(20px) scale(.96); filter:blur(8px)}to{opacity:1; transform:none; filter:none}}
-@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}} .shake{animation:shake .42s var(--spring)}
+
 .modal.dup-sheet{align-items:end; justify-items:center; padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 .dup-wrap{position:relative; width:100%; max-width:440px; display:flex; flex-direction:column; gap:8px; animation:dupUp .5s var(--spring) both}
 @keyframes dupUp{from{opacity:0; transform:translateY(48px)}to{opacity:1; transform:none}}
@@ -479,8 +473,7 @@ body.sum-stuck .sum-capsule{opacity:1; transform:translate(-50%,0) scale(1)}
   .chart-card{padding:10px 14px; border-radius:24px}
   .widgets{grid-template-columns:repeat(4,1fr); gap:7px}
   .w{padding:11px 9px 10px; border-radius:24px; background:#fff; border:.5px solid rgba(0,0,0,.05); box-shadow:var(--shadow-card)}
-  .w-k{font-size:9px; letter-spacing:.04em; margin-bottom:5px; gap:4px; white-space:nowrap}
-  .w-v{font-size:21px; font-weight:700; letter-spacing:-.02em}
+  .w-k{white-space:nowrap}
   .w-foot{display:none}
 }
 
@@ -587,7 +580,6 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .push-gate-card p{margin:0 0 18px;font-size:15px;line-height:1.45;color:var(--t2)}
 .push-gate-msg{min-height:20px;margin-top:12px;font-size:15px;color:#d70015}
 /* Campana fusionada con operario + modal Apple */
-.hdr-right{display:flex;align-items:center;gap:8px}
 .push-ico{position:relative;width:34px;height:34px;flex:none;border:0;border-radius:50%;background:rgba(118,118,128,.12);color:var(--t2);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.32,.72,0,1),color .25s}
 .push-ico:active{transform:scale(.9)}
 .push-ico.activo{color:#248a3d}
@@ -600,7 +592,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 @keyframes sheetUp{from{transform:translateY(64px);opacity:.4}to{transform:none;opacity:1}}
 .admin-sheet .grab{width:36px;height:5px;border-radius:999px;background:rgba(60,60,67,.22);margin:2px auto 18px}
 .admin-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
-.admin-ico{width:52px;height:52px;flex:none;border-radius:14px;background:linear-gradient(180deg,#1a8cff,#007aff);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,122,255,.28)}
+.admin-ico{width:52px;height:52px;flex:none;border-radius:14px;background:#007AFF;color:#fff;display:flex;align-items:center;justify-content:center}
 .admin-titles{flex:1;min-width:0}
 .admin-sheet h3{margin:0;font-size:20px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--t1)}
 .admin-sheet .sub{margin:3px 0 0;font-size:13px;line-height:1.35;color:var(--t2)}
@@ -614,8 +606,6 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .admin-sheet textarea{min-height:112px;resize:none}
 .admin-sheet input::placeholder,.admin-sheet textarea::placeholder{color:rgba(60,60,67,.38)}
 .admin-sheet input:focus,.admin-sheet textarea:focus{background:#fff;box-shadow:0 0 0 4px var(--blue-soft),0 0 0 1px var(--blue) inset}
-.admin-note{display:flex;align-items:center;gap:9px;border-radius:14px;background:rgba(0,122,255,.09);padding:12px 14px;margin-bottom:18px;font-size:13px;font-weight:600;color:#0066D6}
-.admin-note i{width:8px;height:8px;flex:none;border-radius:50%;background:#34C759}
 .admin-sheet .admin-main{margin-top:0;padding:16px;border-radius:14px;font-size:15px}
 .admin-salir{display:block;width:100%;margin-top:8px;padding:12px;border:0;background:none;font:inherit;font-size:15px;font-weight:500;color:#ff3b30;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .admin-salir:active{opacity:.55}
@@ -673,7 +663,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </span>
       <span class="op-dot" id="opDot"></span>
-      <input id="operarioInput" placeholder="Operario" maxlength="20" autocomplete="off" spellcheck="false"/>
+      <input id="operarioInput" aria-label="Operario" placeholder="Operario" maxlength="20" autocomplete="off" spellcheck="false"/>
     </label></div>
   </header></div>
 
@@ -690,9 +680,9 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
       <div class="screen active" id="s1">
         <div class="step-desc">Matrícula de la plataforma</div>
         <div class="input-wrap">
-          <input id="matriculaInput" class="input-apple" placeholder="1234 BCD" maxlength="30" autocomplete="off" autocapitalize="characters" enterkeyhint="next" spellcheck="false"/>
-          <div class="input-status" id="matStatus">✓</div>
-          <div id="dupHint" class="dup-hint" style="display:none"></div>
+          <input id="matriculaInput" aria-label="Matrícula de la plataforma" class="input-apple" placeholder="1234 BCD" maxlength="30" autocomplete="off" autocapitalize="characters" enterkeyhint="next" spellcheck="false"/>
+          <div class="input-status" id="matStatus" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>
+          <div id="dupHint" class="dup-hint" aria-live="polite"></div>
         </div>
         <button class="btn btn-primary" id="toS2" style="width:100%; max-width:420px; height:50px; font-size:15px; font-weight:600">Continuar</button>
         <div style="font-size:11px; color:var(--t3); text-align:center; letter-spacing:.01em; display:flex; gap:6px; align-items:center">
@@ -702,15 +692,15 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
       <div class="screen" id="s2">
         <div class="step-desc">Matrícula <b id="matriculaDisplay">—</b></div>
         <div class="states" id="statesRow">
-          <div class="state" data-est="CARGADA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l8 4.5v8l-8 4.5-8-4.5v-8Z"/><path d="M4 8l8 4.5L20 8"/><path d="M12 12.5v8"/></svg></div><div class="lb">Cargada</div></div>
-          <div class="state" data-est="VACÍA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" stroke-dasharray="3.5 3"/></svg></div><div class="lb">Vacía</div></div>
-          <div class="state" data-est="AVERIADA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L21 20H3Z"/><path d="M12 10v4.5"/><path d="M12 17.4h.01"/></svg></div><div class="lb">Averiada</div></div>
+          <div class="state" data-est="CARGADA" role="button" tabindex="0" aria-pressed="false" aria-label="CARGADA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l8 4.5v8l-8 4.5-8-4.5v-8Z"/><path d="M4 8l8 4.5L20 8"/><path d="M12 12.5v8"/></svg></div><div class="lb">Cargada</div></div>
+          <div class="state" data-est="VACÍA" role="button" tabindex="0" aria-pressed="false" aria-label="VACÍA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" stroke-dasharray="3.5 3"/></svg></div><div class="lb">Vacía</div></div>
+          <div class="state" data-est="AVERIADA" role="button" tabindex="0" aria-pressed="false" aria-label="AVERIADA"><div class="state-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L21 20H3Z"/><path d="M12 10v4.5"/><path d="M12 17.4h.01"/></svg></div><div class="lb">Averiada</div></div>
         </div>
         <button class="btn btn-ghost" id="back1">Volver</button>
       </div>
       <div class="screen" id="s3">
         <div class="step-desc"><b id="matriculaDisplay2">—</b> · <b id="estadoDisplay">—</b></div>
-        <div class="input-wrap"><textarea id="contenidoInput" class="textarea-apple" placeholder="Describe el contenido o avería…" maxlength="120"></textarea></div>
+        <div class="input-wrap"><textarea id="contenidoInput" aria-label="Descripción del contenido o avería" class="textarea-apple" placeholder="Describe el contenido o avería…" maxlength="120"></textarea></div>
         <div class="textarea-footer"><span>Detalle opcional</span><span class="char-count" id="charCount">0 / 120</span></div>
         <div style="display:flex; gap:10px; width:100%; max-width:420px"><button class="btn btn-secondary" style="flex:1" id="back2">Volver</button><button class="btn btn-primary" style="flex:1" id="btnRegistrar">Registrar</button></div>
       </div>
@@ -805,11 +795,11 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 <div class="modal" id="editModal"><div class="bg"></div><div class="card" role="dialog" aria-modal="true">
   <div style="font-weight:700; font-size:17px; letter-spacing:-.02em">Editar registro</div>
   <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
-    <input id="editMatricula" class="input-apple" style="height:46px"/>
+    <input id="editMatricula" maxlength="30" aria-label="Matrícula" class="input-apple" style="height:46px"/>
     <select id="editEstado" class="input-apple" style="height:46px"><option value="CARGADA">CARGADA</option><option value="VACÍA">VACÍA</option><option value="AVERIADA">AVERIADA</option></select>
   </div>
-  <div id="editDupHint" class="dup-hint" style="display:none"></div>
-  <textarea id="editContenido" class="textarea-apple" placeholder="Contenido"></textarea>
+  <div id="editDupHint" class="dup-hint" aria-live="polite"></div>
+  <textarea id="editContenido" maxlength="120" aria-label="Descripción" class="textarea-apple" placeholder="Contenido"></textarea>
   <div style="display:flex; gap:10px; justify-content:flex-end"><button class="btn btn-secondary" id="editCancel">Cancelar</button><button class="btn btn-primary" id="editSave">Guardar</button></div>
 </div></div>
 
@@ -833,12 +823,12 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
   </div>
   <div style="font-weight:700; font-size:20px">¿Quién registra?</div>
   <div style="font-size:13px; color:var(--t2)">Necesitamos tu nombre para el informe PDF.</div>
-  <input id="operarioModalInput" class="input-apple" placeholder="Nombre del operario" maxlength="20" style="text-align:center"/>
+  <input id="operarioModalInput" class="input-apple" placeholder="Nombre del operario" maxlength="20" aria-label="Nombre del operario"/>
   <div style="display:flex; gap:10px"><button class="btn btn-secondary" style="flex:1" id="operarioSkip">Omitir</button><button class="btn btn-primary" style="flex:1" id="operarioSave">Guardar</button></div>
 </div></div>
 
 <div class="modal" id="inactivityModal"><div class="bg"></div><div class="card" style="max-width:400px; text-align:center">
-  <div style="width:56px; height:56px; border-radius:50%; background:#FFF2E6; display:grid; place-items:center; margin:0 auto; font-size:24px">⏰</div>
+  <div style="width:56px; height:56px; border-radius:50%; background:#FFF2E6; display:grid; place-items:center; margin:0 auto; color:#B25E00"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
   <div style="font-weight:700; font-size:20px">¿Nueva tanda?</div>
   <div style="font-size:13px; color:var(--t2); line-height:1.45">Llevas más de <b style="color:var(--t1)">5 horas</b> sin registrar.</div>
   <div style="display:flex; gap:10px; margin-top:6px"><button class="btn btn-secondary" style="flex:1" id="inactKeep">Seguir</button><button class="btn btn-dark" style="flex:1" id="inactClear">Limpiar y empezar</button></div>
@@ -879,13 +869,16 @@ let pendingDup={rec:null, existing:null};
 let swipeSuppressUntil=0;
 
 const normalize = s => (s||'').toString().trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+const escHtml = s => (s||'').toString().replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const displayNormalize = s => (s||'').toString().trim().toUpperCase().replace(/\s+/g,' ').trim();
-const load=()=>{ try{ const r=localStorage.getItem(KEY); data=r?JSON.parse(r):[]; if(!Array.isArray(data)) data=[]; }catch{ data=[]; }
-  try{ if(!data.length){ const old=localStorage.getItem('xpo-mobile-final-v3'); if(old){ const arr=JSON.parse(old); if(Array.isArray(arr)&&arr.length){ data=arr; localStorage.setItem(KEY, JSON.stringify(data)); } } } }catch{}
+const sanear=arr=>{ const vistos=new Set(); return (Array.isArray(arr)?arr:[]).filter(d=>d&&typeof d==='object'&&typeof d.matricula==='string'&&d.matricula.trim()&&['CARGADA','VACÍA','AVERIADA'].includes(d.estado)).map(d=>({id:(d.id!=null&&!vistos.has(String(d.id)))?(vistos.add(String(d.id)),d.id):Date.now()+Math.random(),matricula:d.matricula,estado:d.estado,contenido:typeof d.contenido==='string'?d.contenido:'',timestamp:typeof d.timestamp==='string'?d.timestamp:'',iso:typeof d.iso==='string'?d.iso:new Date().toISOString()})); };
+const load=()=>{ try{ const r=localStorage.getItem(KEY); data=sanear(r?JSON.parse(r):[]); }catch{ data=[]; }
+  try{ if(!data.length){ const old=localStorage.getItem('xpo-mobile-final-v3'); if(old){ const arr=JSON.parse(old); if(Array.isArray(arr)&&arr.length){ data=sanear(arr); localStorage.setItem(KEY, JSON.stringify(data)); } } } }catch{}
 };
 
 // Apple haptic tap animation
 document.querySelectorAll('.state').forEach(el=>{
+  el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pickEst(el.dataset.est); } });
   el.addEventListener('pointerdown', ()=>{
     el.classList.remove('tapped');
     void el.offsetWidth;
@@ -947,7 +940,7 @@ function confirmarGuardado(){
   b.classList.add('btn-guardado');
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Guardado';
   const restaurar=()=>{ clearTimeout(guardadoTimer); b.classList.remove('btn-guardado'); b.textContent='Continuar'; $('matriculaInput').removeEventListener('input',restaurar); };
-  $('matriculaInput').addEventListener('input',restaurar);
+  $('matriculaInput').addEventListener('input',restaurar,{once:true});
   guardadoTimer=setTimeout(restaurar,1200);
 }
 const hour=()=> new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -990,7 +983,7 @@ function showStep(n){
     entrante.style.transform='';
     entrante.style.opacity='';
     cont.style.height=entrante.offsetHeight+'px';
-    setTimeout(()=>{ saliente.style.opacity=''; saliente.style.transform=''; saliente.style.zIndex=''; entrante.style.zIndex=''; cont.style.height=''; },480);
+    clearTimeout(showStep._t); showStep._t=setTimeout(()=>{ saliente.style.opacity=''; saliente.style.transform=''; saliente.style.zIndex=''; entrante.style.zIndex=''; cont.style.height=''; },480);
   } else {
     screens.forEach((x,i)=>x.classList.toggle('active', i===n-1));
   }
@@ -1008,28 +1001,28 @@ function updateOperarioUI(){
 }
 function updateDupHint(){
   const raw=$('matriculaInput').value; const hint=$('dupHint'); const inp=$('matriculaInput'); const status=$('matStatus');
-  if(!raw.trim()){ hint.style.display='none'; inp.classList.remove('is-duplicate','is-valid'); status.classList.remove('show','dup'); return; }
+  if(!raw.trim()){ hint.style.visibility='hidden'; inp.classList.remove('is-duplicate','is-valid'); status.classList.remove('show','dup'); return; }
   const dup=findDuplicate(raw);
   const r=validMat(raw);
   if(dup){
     inp.classList.add('is-duplicate'); inp.classList.remove('is-valid');
-    status.textContent='!'; status.classList.add('show','dup'); status.classList.remove('show'); void status.offsetWidth; status.classList.add('show','dup');
-    hint.style.display='flex'; hint.innerHTML=`<span class="dot-h"></span> Duplicada — <b>${dup.matricula}</b> · ${dup.estado} · ${dup.timestamp}`;
+    status.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9"/><path d="M12 18.5h.01"/></svg>'; status.classList.add('show','dup'); status.classList.remove('show'); void status.offsetWidth; status.classList.add('show','dup');
+    hint.style.visibility='visible'; hint.innerHTML=`Duplicada — <b>${escHtml(dup.matricula)}</b> · ${escHtml(dup.estado)} · ${escHtml(dup.timestamp)}`;
   } else if(r.ok){
     inp.classList.remove('is-duplicate'); inp.classList.add('is-valid');
-    status.textContent='✓'; status.classList.remove('dup'); status.classList.add('show'); 
-    hint.style.display='none';
+    status.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>'; status.classList.remove('dup'); status.classList.add('show'); 
+    hint.style.visibility='hidden';
   } else {
     inp.classList.remove('is-duplicate','is-valid'); status.classList.remove('show','dup'); hint.style.display='none';
   }
 }
-function goS2(){ if(($('operarioInput').value||'').trim()===''){ requireOperario(()=>goS2()); return; } const r=validMat($('matriculaInput').value); if(!r.ok){ const el=$('matriculaInput'); el.classList.add('shake'); toast(r.m,'error'); setTimeout(()=>el.classList.remove('shake'),420); el.focus(); return; } curMat=r.v; $('matriculaDisplay').textContent=curMat; $('matriculaDisplay2').textContent=curMat; showStep(2); }
+function goS2(){ if(($('operarioInput').value||'').trim()===''){ requireOperario(()=>goS2()); return; } const r=validMat($('matriculaInput').value); if(!r.ok){ const el=$('matriculaInput'); toast(r.m,'error'); el.focus(); return; } curMat=r.v; $('matriculaDisplay').textContent=curMat; $('matriculaDisplay2').textContent=curMat; showStep(2); }
 function handleNewRecord(rec){
   const existing=findDuplicate(rec.matricula);
   if(existing){
     pendingDup={rec, existing};
     $('dupMatText').textContent=rec.matricula;
-    $('dupExistingInfo').innerHTML=`<div style="display:flex; justify-content:space-between; align-items:center"><span style="font-weight:650; color:var(--t1)">${existing.matricula}</span><span class="pill ${existing.estado}" style="height:18px">${existing.estado}</span></div><div style="margin-top:6px">${existing.contenido?existing.contenido:'— sin descripción —'}</div><div style="margin-top:6px; font-size:11px; color:var(--t3)">${existing.timestamp} · ${timeAgo(existing.iso)}</div>`;
+    $('dupExistingInfo').innerHTML=`<div style="display:flex; justify-content:space-between; align-items:center"><span style="font-weight:650; color:var(--t1)">${escHtml(existing.matricula)}</span><span class="pill ${escHtml(existing.estado)}" style="height:18px">${escHtml(existing.estado)}</span></div><div style="margin-top:6px">${escHtml(existing.contenido?existing.contenido:'— sin descripción —')}</div><div style="margin-top:6px; font-size:11px; color:var(--t3)">${escHtml(existing.timestamp)} · ${timeAgo(existing.iso)}</div>`;
     $('dupModal').classList.add('open'); if(navigator.vibrate) navigator.vibrate([20,30,20]); return;
   }
   commitRecord(rec);
@@ -1040,7 +1033,8 @@ function commitRecord(rec){
   document.querySelectorAll('.state').forEach(c=>c.classList.remove('selected'));
   try{ localStorage.removeItem(DRAFT); }catch{} render(); showStep(1); confirmarGuardado(); updateDupHint();
 }
-function pickEst(est){ curEst=est; $('statesRow').dataset.sel=['CARGADA','VACÍA','AVERIADA'].indexOf(est); document.querySelectorAll('.state').forEach(c=>c.classList.toggle('selected', c.dataset.est===est)); $('estadoDisplay').textContent=est; if(navigator.vibrate) navigator.vibrate(12); if(est==='VACÍA'){ const rec={id:Date.now()+Math.random(), matricula:curMat, estado:'VACÍA', contenido:'', timestamp:hour(), iso:new Date().toISOString()}; handleNewRecord(rec); return; } setTimeout(()=>showStep(3), 180); }
+let pickTimer=null;
+function pickEst(est){ clearTimeout(pickTimer); curEst=est; $('statesRow').dataset.sel=['CARGADA','VACÍA','AVERIADA'].indexOf(est); document.querySelectorAll('.state').forEach(c=>{ c.classList.toggle('selected', c.dataset.est===est); c.setAttribute('aria-pressed', c.dataset.est===est?'true':'false'); }); $('estadoDisplay').textContent=est; if(navigator.vibrate) navigator.vibrate(12); if(est==='VACÍA'){ const rec={id:Date.now()+Math.random(), matricula:curMat, estado:'VACÍA', contenido:'', timestamp:hour(), iso:new Date().toISOString()}; handleNewRecord(rec); return; } pickTimer=setTimeout(()=>{ if(curMat&&curEst===est) showStep(3); }, 180); }
 function register(){ if(!curMat){ toast('Falta matrícula','error'); showStep(1); return; } if(!curEst){ toast('Elige estado','error'); showStep(2); return; } const cont=($('contenidoInput').value||'').trim(); const rec={id:Date.now()+Math.random(), matricula:curMat, estado:curEst, contenido:cont, timestamp:hour(), iso:new Date().toISOString()}; handleNewRecord(rec); }
 const countRaf=new WeakMap();
 function animateCount(el,to){ if(!el) return; const from=parseInt(el.textContent)||0; if(countRaf.has(el)) cancelAnimationFrame(countRaf.get(el)); if(from===to||REDUCED){ el.textContent=to; return; } const t0=performance.now(), dur=620; const step=t=>{ const p=Math.min(1,(t-t0)/dur); const e=1-Math.pow(2,-10*p); el.textContent=Math.round(from+(to-from)*(p===1?1:e)); if(p<1) countRaf.set(el,requestAnimationFrame(step)); else countRaf.delete(el); }; countRaf.set(el,requestAnimationFrame(step)); }
@@ -1070,9 +1064,10 @@ function borrarRegistro(id,cell){
   else commit();
 }
 function render(){
+  if(recObserver) recObserver.disconnect();
   const box=$('recordsContainer');
   const base = curTab==='TODAS'? [...data].reverse() : [...data].filter(d=>d.estado===curTab).reverse();
-  const filtered = q ? base.filter(d=> d.matricula.toLowerCase().includes(q) || (d.contenido||'').toLowerCase().includes(q)) : base;
+  const qn=normalize(q), ql=q.normalize('NFD').replace(/[\u0300-\u036f]/g,''); const filtered = q ? base.filter(d=> (qn&&normalize(d.matricula).includes(qn)) || (d.contenido||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(ql)) : base;
   const cC=data.filter(d=>d.estado==='CARGADA').length, cV=data.filter(d=>d.estado==='VACÍA').length, cA=data.filter(d=>d.estado==='AVERIADA').length, tot=data.length;
   animateCount($('cargadasCount'), cC); animateCount($('vaciasCount'), cV); animateCount($('averiadasCount'), cA); animateCount($('totalCount'), tot);
   animateCount($('bAll'),tot); animateCount($('bCargadas'),cC); animateCount($('bVacias'),cV); animateCount($('bAveriadas'),cA);
@@ -1083,7 +1078,7 @@ function render(){
   $('totalSub').textContent= tot+' plataformas';
   $('sumDate').textContent=new Date().toLocaleDateString('es-ES',{weekday:'short', day:'numeric', month:'short'});
   const totC=tot||1; $('segC').style.width=(cC/totC*100)+'%'; $('segV').style.width=(cV/totC*100)+'%'; $('segA').style.width=(cA/totC*100)+'%';
-  $('chartLegend').innerHTML=`<span class="legend"><i style="background:var(--green)"></i> Cargadas ${cC}</span><span class="legend"><i style="background:var(--blue)"></i> Vacías ${cV}</span><span class="legend"><i style="background:var(--orange)"></i> Averiadas ${cA}</span>`;
+  $('chartLegend').innerHTML=`<span class="legend">Cargadas ${cC}</span><span class="legend">Vacías ${cV}</span><span class="legend">Averiadas ${cA}</span>`;
   box.innerHTML='';
   if(!filtered.length){
     const em=document.createElement('div'); em.className='empty';
@@ -1131,7 +1126,7 @@ function startHold(){ if(!data.length){ toast('No hay registros','error'); retur
 function cancelHold(){ if(!holdActive||holdProgress>=100) return; resetHold(); }
 const INACT_MS=5*60*60*1000; let inactTimeout=null;
 function showInactivityModal(){ if(!data.length) return; const lastStr=localStorage.getItem(LAST_REG_KEY); const last=lastStr?parseInt(lastStr):0; if(!last) return; if(Date.now()-last < INACT_MS) return; $('inactivityModal').classList.add('open'); if(navigator.vibrate) navigator.vibrate([20,30,20]); }
-function scheduleInactivityCheck(){ if(inactTimeout) clearTimeout(inactTimeout); const lastStr=localStorage.getItem(LAST_REG_KEY); if(!lastStr) return; const last=parseInt(lastStr); const elapsed=Date.now()-last; const remaining=INACT_MS-elapsed; if(remaining<=0) showInactivityModal(); else inactTimeout=setTimeout(showInactivityModal, remaining); }
+function scheduleInactivityCheck(){ if(inactTimeout) clearTimeout(inactTimeout); let lastStr=null; try{ lastStr=localStorage.getItem(LAST_REG_KEY); }catch{} if(!lastStr) return; const last=parseInt(lastStr); const elapsed=Date.now()-last; const remaining=INACT_MS-elapsed; if(remaining<=0) showInactivityModal(); else inactTimeout=setTimeout(showInactivityModal, remaining); }
 setInterval(()=>{ const lastStr=localStorage.getItem(LAST_REG_KEY); if(!lastStr) return; if(Date.now()-parseInt(lastStr) > INACT_MS){ if(!$('inactivityModal').classList.contains('open') && data.length) showInactivityModal(); } }, 60*1000);
 function generatePDF_ORIGINAL(){
   if(!data.length){ toast('No hay datos','error'); return; }
@@ -1475,12 +1470,12 @@ function generatePDF_ORIGINAL(){
 
 document.addEventListener('DOMContentLoaded', ()=>{
   const saveOperario=()=>{
-    const v=$('operarioModalInput').value.trim(); if(!v){ $('operarioModalInput').classList.add('shake'); setTimeout(()=>$('operarioModalInput').classList.remove('shake'),420); toast('Escribe tu nombre','error'); return; }
+    const v=$('operarioModalInput').value.trim(); if(!v){ toast('Escribe tu nombre','error'); return; }
     $('operarioInput').value=v; try{ localStorage.setItem(OP_KEY, v); }catch{} $('operarioModal').classList.remove('open'); updateOperarioUI();
     if(pendingAfterOperario){ const cb=pendingAfterOperario; pendingAfterOperario=null; cb(); } toast('Operario guardado ✓','success');
   };
   $('operarioSave')?.addEventListener('click', saveOperario);
-  $('operarioSkip')?.addEventListener('click', ()=>{ $('operarioModal').classList.remove('open'); if(pendingAfterOperario){ const cb=pendingAfterOperario; pendingAfterOperario=null; cb(); } });
+  $('operarioSkip')?.addEventListener('click', ()=>{ $('operarioModal').classList.remove('open'); pendingAfterOperario=null; });
   $('operarioModalInput')?.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); saveOperario(); } });
   $('operarioModal')?.addEventListener('click', e=>{ if(e.target.classList.contains('bg')){ $('operarioModal').classList.remove('open'); pendingAfterOperario=null; } });
   load(); render();
@@ -1489,7 +1484,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     const d=JSON.parse(localStorage.getItem(DRAFT)||'{}');
     if(d.m) $('matriculaInput').value=d.m; if(d.c) $('contenidoInput').value=d.c;
     if(d.m){ curMat=displayNormalize(d.m); $('matriculaDisplay').textContent=curMat; $('matriculaDisplay2').textContent=curMat; }
-    if(d.e){ curEst=d.e; $('statesRow').dataset.sel=['CARGADA','VACÍA','AVERIADA'].indexOf(d.e); document.querySelectorAll('.state').forEach(c=>c.classList.toggle('selected', c.dataset.est===d.e)); $('estadoDisplay').textContent=d.e; }
+    if(d.e&&['CARGADA','VACÍA','AVERIADA'].includes(d.e)){ curEst=d.e; $('statesRow').dataset.sel=['CARGADA','VACÍA','AVERIADA'].indexOf(d.e); document.querySelectorAll('.state').forEach(c=>c.classList.toggle('selected', c.dataset.est===d.e)); $('estadoDisplay').textContent=d.e; }
     if(d.c) $('charCount').textContent=`${d.c.length} / 120`;
   }catch{}
   const saveDraft=()=>{ try{ localStorage.setItem(DRAFT, JSON.stringify({m:$('matriculaInput').value, c:$('contenidoInput').value, e:curEst})); }catch{} };
@@ -1564,15 +1559,15 @@ document.addEventListener('DOMContentLoaded', ()=>{
   $('editCancel').addEventListener('click', ()=> $('editModal').classList.remove('open'));
   $('editSave').addEventListener('click', ()=>{
     const raw=$('editMatricula').value; const r=validMat(raw); if(!r.ok){ toast(r.m,'error'); return; }
-    const dup=findDuplicate(r.v, editId); if(dup){ $('editDupHint').style.display='block'; $('editDupHint').innerHTML=`<span class="dot-h"></span> Ya existe <b>${dup.matricula}</b> · ${dup.estado}`; $('editMatricula').classList.add('is-duplicate'); toast('Matrícula duplicada','warn'); return; }
+    const dup=findDuplicate(r.v, editId); if(dup){ $('editDupHint').style.visibility='visible'; $('editDupHint').innerHTML=`Ya existe <b>${escHtml(dup.matricula)}</b> · ${escHtml(dup.estado)}`; $('editMatricula').classList.add('is-duplicate'); toast('Matrícula duplicada','warn'); return; }
     const idx=data.findIndex(d=>String(d.id)===String(editId)); if(idx<0) return;
     data[idx].matricula=r.v; data[idx].estado=$('editEstado').value; data[idx].contenido=$('editContenido').value.trim(); save(); render(); $('editModal').classList.remove('open'); toast('Actualizado','success'); saveLastReg();
   });
   $('editMatricula').addEventListener('input', ()=>{
     const dup=findDuplicate($('editMatricula').value, editId);
     const hint=$('editDupHint');
-    if(dup){ hint.style.display='block'; hint.innerHTML=`<span class="dot-h"></span> Duplicada — <b>${dup.matricula}</b> · ${dup.estado}`; $('editMatricula').classList.add('is-duplicate'); }
-    else { hint.style.display='none'; $('editMatricula').classList.remove('is-duplicate'); }
+    if(dup){ hint.style.visibility='visible'; hint.innerHTML=`Duplicada — <b>${escHtml(dup.matricula)}</b> · ${escHtml(dup.estado)}`; $('editMatricula').classList.add('is-duplicate'); }
+    else { hint.style.visibility='hidden'; $('editMatricula').classList.remove('is-duplicate'); }
   });
   $('editModal').addEventListener('click', e=>{ if(e.target.classList.contains('bg')) e.currentTarget.classList.remove('open'); });
   $('dupCancel').addEventListener('click', ()=>{ $('dupModal').classList.remove('open'); pendingDup={rec:null, existing:null}; toast('Cancelado','default'); });
@@ -1592,7 +1587,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   $('inactClear').addEventListener('click', ()=>{ data=[]; save(); render(); $('inactivityModal').classList.remove('open'); try{ localStorage.removeItem(DRAFT); localStorage.removeItem(LAST_REG_KEY); }catch{} toast('Limpieza hecha ✓','success'); saveLastReg(); scheduleInactivityCheck(); });
   $('inactivityModal').addEventListener('click', e=>{ if(e.target.classList.contains('bg')){ $('inactivityModal').classList.remove('open'); saveLastReg(); scheduleInactivityCheck(); } });
   document.addEventListener('keydown', e=>{
-    if(e.key==='Escape'){ $('editModal').classList.remove('open'); $('dupModal').classList.remove('open'); $('inactivityModal').classList.remove('open'); $('operarioModal').classList.remove('open'); }
+    if(e.key==='Escape'){ $('editModal').classList.remove('open'); $('dupModal').classList.remove('open'); pendingDup={rec:null,existing:null}; $('inactivityModal').classList.remove('open'); $('operarioModal').classList.remove('open'); pendingAfterOperario=null; }
     if(e.key==='/' && !e.target.matches('input, textarea')){ e.preventDefault(); $('searchInput').focus(); }
   });
   let lastScrollY=window.scrollY, bolaTilt=0, bolaRaf=null;
@@ -1618,16 +1613,15 @@ document.addEventListener('DOMContentLoaded', ()=>{
     });
   });
   // time ago updater
-  setInterval(()=>{ if(data.length) render(); }, 60000);
-  scheduleInactivityCheck(); if(!localStorage.getItem(LAST_REG_KEY) && data.length===0){ saveLastReg(); }
+  setInterval(()=>{ if(data.length && !document.querySelector('.rec.expanded,.rec.swiping,.rec.open') && !$('recordsContainer').contains(document.activeElement)) render(); }, 60000);
+  scheduleInactivityCheck(); try{ if(!localStorage.getItem(LAST_REG_KEY) && data.length===0) saveLastReg(); }catch{}
   updateDupHint(); updateOperarioUI(); updateSegIndicator();
   window.addEventListener('resize', updateSegIndicator);
 });
 </script>
 <!-- Informe web interactivo compartido (recuento, tiempo real) -->
 <style>
-.btn-share{background:#007AFF;color:#fff;width:100%;grid-column:1/-1}
-.btn-share:hover{background:#007AFF}
+.btn-share{background:#007AFF;color:#fff;width:100%}
 .btn-last{background:none;border:0;color:#007AFF;font-size:13px;font-weight:600;cursor:pointer;padding:2px}
 body.inf-mode{background:#ffffff}
 #informeView{background:#ffffff;color:#1d1d1f;
@@ -1652,7 +1646,7 @@ body.navidad-viva .inf-o{animation:inf-o-fusion 1.15s ease both}
 @keyframes inf-o-fusion{0%,55%{color:#1d1d1f}100%{color:rgba(29,29,31,0)}}
 body.bola-aterrizada .inf-o{color:rgba(29,29,31,0);animation:none}
 body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-out infinite}
-.inf-fecha{text-align:center;color:#86868b;font-size:10.5px;margin:1px 0 6px}
+.inf-fecha{text-align:center;color:#86868b;font-size:11px;margin:1px 0 6px}
 
 .inf-cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px;margin-top:8px;align-items:start}
 .inf-h2{font-size:10px;margin:6px 1px 5px;display:flex;align-items:center;text-transform:uppercase;
@@ -1702,7 +1696,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   font-family:inherit;white-space:nowrap;transition:transform .12s ease}
 .inf-btn:active{transform:scale(.96)}
 .inf-btn-blue{background:#007AFF;color:#fff}
-.inf-btn-soft{background:rgba(118,118,128,.14);color:#1d1d1f}
+.inf-btn-soft{background:rgba(118,118,128,.14);color:#007AFF}
 .inf-btn-green{background:#34c759;color:#fff}
 .inf-chip{display:flex;align-items:center;gap:8px;flex:1;background:rgba(118,118,128,.12);
   border-radius:999px;padding:6px 6px 6px 13px;font-size:13px;color:#1d1d1f}
@@ -1732,7 +1726,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
 .inf-skel .s3{height:44px;margin-bottom:10px}
 .inf-panel .inf-h1,.inf-panel .inf-top,.inf-panel .inf-fecha{transition:all .45s cubic-bezier(.32,.72,0,1)}
 .inf-panel.encogido .inf-h1{font-size:19px;margin-top:2px}
-.inf-panel.encogido .inf-fecha{opacity:.55;font-size:11px}
+.inf-panel.encogido .inf-fecha{opacity:.55}
 .inf-panel.encogido .inf-top{opacity:.75}
 
 .inf-ico{width:20px;height:20px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
@@ -1869,9 +1863,10 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   var lastBtn=document.getElementById("lastInforme");
   function refreshLast(){
     if(!lastBtn) return;
-    var link=""; try{link=localStorage.getItem("xpo-ultimo-informe")||"";}catch(e){}
+    var link="",ts=0; try{link=localStorage.getItem("xpo-ultimo-informe")||"";ts=parseInt(localStorage.getItem("xpo-ultimo-informe-ts")||"0",10);}catch(e){}
+    if(link&&ts&&Date.now()-ts>2*24*60*60*1000){link="";try{localStorage.removeItem("xpo-ultimo-informe");localStorage.removeItem("xpo-ultimo-informe-ts");}catch(e){}}
     lastBtn.style.display=link?"":"none";
-    lastBtn.onclick=function(){window.open(link,"_blank");};
+    lastBtn.onclick=function(){window.open(link,"_blank","noopener");};
   }
   refreshLast();
   if(shareBtn){
@@ -1880,7 +1875,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       try{rows=JSON.parse(localStorage.getItem("xpo-mobile-final-v4")||"[]");}catch(e){}
       if(!Array.isArray(rows)||!rows.length){toast("No hay datos","error");return;}
       var opEl=document.getElementById("operarioInput");
-      var operario=((opEl&&opEl.value)||localStorage.getItem("xpo-operario")||"").trim();
+      var operario=((opEl&&opEl.value)||"").trim(); if(!operario){try{operario=(localStorage.getItem("xpo-operario")||"").trim();}catch(e){}}
       if(!operario){
         toast("Escribe tu nombre de operario","error");
         if(opEl) opEl.focus();
@@ -1898,7 +1893,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
         var fechaLink=pad(hoy.getDate())+"-"+pad(hoy.getMonth()+1)+"-"+hoy.getFullYear();
         var titulo="XPO RECUENTO · "+fecha;
         var link=location.origin+location.pathname+"?recuento="+fechaLink+"-"+token;
-        try{localStorage.setItem("xpo-ultimo-informe",link);}catch(e){}
+        try{localStorage.setItem("xpo-ultimo-informe",link);localStorage.setItem("xpo-ultimo-informe-ts",String(Date.now()));}catch(e){}
         refreshLast();
         shareBtn.disabled=false; shareBtn.textContent="Compartir informe web";
         var copiar=function(){
@@ -2112,7 +2107,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       '<span>'+iconoEstado({fase:"pendiente",camion:"X"})+'Asignada</span>'+
       '<span>'+iconoEstado({fase:"descarga",camion:"X"})+'En descarga</span>'+
       '<span>'+iconoEstado({fase:"descargada",camion:"X"})+'Descargada</span></div>'+
-      '<p class="inf-live"><span class="live-dot"></span>En directo · se actualiza solo · enlace activo hasta el '+caducaTxt+'</p>'+
+      '<p class="inf-live">En directo · se actualiza solo · enlace activo hasta el '+caducaTxt+'</p>'+
       barra(seleccionables);
     prevQuedan=_pq; prevHecha=_ph; prevFases=_pf; primeraVez=false;
     view.querySelectorAll("[data-sel]").forEach(function(r){
@@ -2129,7 +2124,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     var limp=document.getElementById("inf-limpiar");
     if(limp) limp.addEventListener("click",function(){filtro="";filtroFocus=true;render();});
     view.querySelectorAll("button[data-act]").forEach(function(b){
-      b.addEventListener("click",function(){
+      b.addEventListener("click",function(){ if(window._infBusy) return; window._infBusy=true; b.disabled=true;
         var id=b.getAttribute("data-id"), act=b.getAttribute("data-act");
         var p=null;
         (informe.plataformas||[]).forEach(function(x){if(x.id===id)p=x;});
@@ -2148,8 +2143,8 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
         lastJson=JSON.stringify(informe);
         render();
         rpc("xpo_actualizar_plataforma",{p_token:token,p_id:id,p_camion:camion,p_fase:fase})
-          .then(function(){return cargar(true);})
-          .catch(function(err){console.error(err);cargar(true);});
+          .then(function(){window._infBusy=false;return cargar(true);})
+          .catch(function(err){window._infBusy=false;console.error(err);if(typeof toast==="function")toast("Sin conexión: el cambio no se guardó","error");cargar(true);});
       });
     });
   }
@@ -2250,7 +2245,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     var ver=!!m.trim()||!!$("imDelivered").textContent;
     $("imBubble").style.display=ver?"block":"none";
     $("imEmpty").style.display=ver?"none":"block";
-    $("pushEnviar").disabled=!m.trim();
+    $("pushEnviar").disabled=!m.trim()||!!window._pushSending;
   }
   $("adminPanelBg").addEventListener("click",function(){$("adminPanel").classList.remove("abierto")});
   $("adminCerrar").addEventListener("click",function(){$("adminPanel").classList.remove("abierto")});
@@ -2297,7 +2292,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     }catch(e){ msg.className="admin-msg err"; msg.textContent="No se pudo comprobar. "+e.message; }
   });
   $("adminSalir").addEventListener("click",function(){
-    localStorage.removeItem(SESION); sessionStorage.removeItem(SESION); $("adminPanel").classList.remove("abierto"); mostrar();
+    try{localStorage.removeItem(SESION);sessionStorage.removeItem(SESION);}catch(e){} $("adminPass").value=""; $("pushMensaje").value=""; $("pushTitulo").value=""; $("pushCount").textContent="0 / 300"; $("imDelivered").textContent=""; $("adminPanel").classList.remove("abierto"); burbuja(); mostrar();
   });
   $("pushEnviar").addEventListener("click",async function(){
     var msg=$("adminPanelMsg"), btn=$("pushEnviar");
@@ -2305,7 +2300,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     if(!cred){ msg.className="im-msg err"; msg.textContent="Sesión caducada, entra otra vez."; mostrar(); return; }
     var mensaje=$("pushMensaje").value.trim();
     if(!mensaje){ msg.className="im-msg err"; msg.textContent="Escribe un mensaje."; return; }
-    btn.disabled=true; msg.className="im-msg"; msg.textContent=""; $("imDelivered").textContent="Enviando…"; burbuja(); $("imDelivered").textContent="Enviando…";
+    window._pushSending=true; btn.disabled=true; msg.className="im-msg"; msg.textContent=""; $("imDelivered").textContent="Enviando…"; burbuja(); $("imDelivered").textContent="Enviando…";
     try{
       var r=await fetch(SB+"/functions/v1/xpo-send-push",{
         method:"POST",
@@ -2313,7 +2308,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
         body:JSON.stringify({usuario:cred.usuario,contrasena:cred.contrasena,titulo:$("pushTitulo").value.trim()||"XPO LOGISTICS",mensaje:mensaje})
       });
       var d=await r.json().catch(function(){return{}});
-      if(r.status===401){ msg.className="im-msg err"; msg.textContent="Credenciales rechazadas, entra otra vez."; $("imDelivered").textContent=""; localStorage.removeItem(SESION); mostrar(); return; }
+      if(r.status===401){ msg.className="im-msg err"; msg.textContent="Credenciales rechazadas, entra otra vez."; $("imDelivered").textContent=""; try{localStorage.removeItem(SESION);sessionStorage.removeItem(SESION);}catch(e){} $("adminPanel").classList.remove("abierto"); if(typeof toast==="function")toast("Credenciales rechazadas, entra otra vez","error"); mostrar(); return; }
       if(!r.ok) throw new Error(d.error||("Error "+r.status));
       msg.className="im-msg"; msg.textContent="";
       $("imDelivered").textContent=d.total===0?"Entregado a 0 dispositivos · aún no hay nadie suscrito":("Entregado a "+d.enviadas+" de "+d.total+" dispositivos");
@@ -2322,7 +2317,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       $("imBubble").style.display="block"; $("imEmpty").style.display="none";
       $("imChat").scrollTop=$("imChat").scrollHeight;
     }catch(e){ msg.className="im-msg err"; msg.textContent="No se pudo enviar. "+e.message; $("imDelivered").textContent="No entregado"; }
-    finally{ burbuja(); }
+    finally{ window._pushSending=false; burbuja(); }
   });
   mostrar();
 })();
