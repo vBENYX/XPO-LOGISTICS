@@ -316,6 +316,13 @@ body.sum-stuck .sum-capsule{opacity:1; transform:translate(-50%,0) scale(1)}
 .list-head-bottom{display:flex; align-items:center; justify-content:space-between; gap:10px}
 /* Filtro de abajo: una sola cápsula de cristal con la elegida; al presionarla se expande y salen las cuatro */
 .list-head-top{justify-content:center}
+/* Lista oculta al entrar: solo la cápsula, sin ocupar sitio; se despliega al elegir filtro */
+.list-head{transition:background .35s ease,box-shadow .35s ease,border-color .35s ease,padding .5s cubic-bezier(.32,.72,0,1),gap .5s cubic-bezier(.32,.72,0,1)}
+.list.oculta .list-head{position:static;padding:0;gap:0;background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lista-despliega{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .55s cubic-bezier(.32,.72,0,1),opacity .35s ease}
+.lista-despliega-in{min-height:0;overflow:hidden}
+.list.oculta .lista-despliega{grid-template-rows:0fr;opacity:0;pointer-events:none}
+.list:not(.oculta) .filtro-chev{transform:rotate(180deg)}
 .filtro-cap{position:relative;display:flex;align-items:center;height:44px;padding:3px;margin:0 auto;border-radius:999px;overflow:hidden;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid rgba(255,255,255,.65);box-shadow:0 8px 24px rgba(0,0,0,.08),var(--glass-edge);transition:width .65s cubic-bezier(.34,1.10,.64,1),background .45s ease,box-shadow .45s ease}
 .filtro-cap[data-sel="0"]{width:114px}.filtro-cap[data-sel="1"]{width:134px}.filtro-cap[data-sel="2"]{width:118px}.filtro-cap[data-sel="3"]{width:140px}
 .filtro-cap.abierta{width:100%;background:var(--glass-soft);box-shadow:0 14px 36px rgba(0,0,0,.10),var(--glass-edge)}
@@ -894,7 +901,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
     </div>
   </section>
 
-  <section class="list">
+  <section class="list oculta" id="listSection">
     <div class="list-head" id="listHead">
       <div class="list-head-top">
         <div class="filtro-cap" id="segTabs" data-sel="0" role="group" aria-label="Filtro de plataformas">
@@ -905,12 +912,12 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
           <span class="filtro-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
         </div>
       </div>
-      <div class="list-head-bottom">
-        <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="searchInput" placeholder="Buscar matrícula…" autocomplete="off" spellcheck="false" enterkeyhint="search"/><span class="kbd-hint">/</span></label>
-        <button class="search-cancel" id="searchCancel" type="button">Cancelar</button>
-      </div>
+      <div class="lista-despliega" aria-hidden="true"><div class="lista-despliega-in"><div class="list-head-bottom">
+        <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="searchInput" placeholder="Buscar matrícula…" autocomplete="off" spellcheck="false" enterkeyhint="search" tabindex="-1"/><span class="kbd-hint">/</span></label>
+        <button class="search-cancel" id="searchCancel" type="button" tabindex="-1">Cancelar</button>
+      </div></div></div>
     </div>
-    <div id="recordsContainer" class="records"></div>
+    <div class="lista-despliega" aria-hidden="true"><div class="lista-despliega-in"><div id="recordsContainer" class="records"></div></div></div>
   </section>
 </div>
 
@@ -1634,8 +1641,17 @@ document.addEventListener('DOMContentLoaded', ()=>{
   $('searchInput').addEventListener('blur', ()=>{ if(!$('searchInput').value) searchRow.classList.remove('searching'); });
   $('searchInput').addEventListener('keydown', e=>{ if(e.key==='Escape'){ $('searchCancel').click(); } });
   $('searchCancel').addEventListener('click', ()=>{ $('searchInput').value=''; q=''; searchRow.classList.remove('searching'); $('searchInput').blur(); render(); });
-  /* Filtro de abajo: una cápsula con la elegida; al presionarla se expande, al elegir/fuera/scroll se recoge */
-  const filtroCap=$('segTabs'); let filtroScrollY=0;
+  /* Filtro de abajo: lista oculta al entrar, solo la cápsula con el total. Tocar la expande;
+     al elegir aparece ese filtro con buscador; tocar otra vez la elegida esconde la lista */
+  const filtroCap=$('segTabs'), listSection=$('listSection'); let filtroScrollY=0, listaVisible=false;
+  const syncLista=()=>{ listSection.classList.toggle('oculta',!listaVisible);
+    listSection.querySelectorAll('.lista-despliega').forEach(w=>{ w.setAttribute('aria-hidden',listaVisible?'false':'true'); w.inert=!listaVisible; });
+    $('searchInput').tabIndex=listaVisible?0:-1; $('searchCancel').tabIndex=listaVisible?0:-1; };
+  const mostrarLista=()=>{ listaVisible=true; syncLista(); };
+  const ocultarLista=()=>{ listaVisible=false;
+    if(q){ q=''; $('searchInput').value=''; searchRow.classList.remove('searching'); }
+    filtroCap.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.tab==='TODAS'));
+    curTab='TODAS'; filtroCap.dataset.sel='0'; syncLista(); render(); };
   const syncFiltro=()=>{ const abierta=filtroCap.classList.contains('abierta');
     filtroCap.querySelectorAll('button').forEach(x=>{ const activa=x.classList.contains('active');
       if(activa) x.setAttribute('aria-expanded',abierta?'true':'false'); else x.removeAttribute('aria-expanded');
@@ -1646,10 +1662,12 @@ document.addEventListener('DOMContentLoaded', ()=>{
   const abrirFiltro=()=>{ filtroCap.classList.add('abierta'); filtroScrollY=window.scrollY; syncFiltro(); };
   filtroCap.querySelectorAll('button').forEach(b=> b.addEventListener('click', ()=>{
     if(!filtroCap.classList.contains('abierta')){ abrirFiltro(); if(navigator.vibrate) navigator.vibrate(10); return; }
+    if(listaVisible && b.dataset.tab===curTab){ cerrarFiltro(); ocultarLista(); if(navigator.vibrate) navigator.vibrate(10); return; }
     filtroCap.querySelectorAll('button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); curTab=b.dataset.tab;
     filtroCap.dataset.sel=[...filtroCap.querySelectorAll('button')].indexOf(b);
-    cerrarFiltro(); render(); if(navigator.vibrate) navigator.vibrate(10);
+    cerrarFiltro(); render(); mostrarLista(); if(navigator.vibrate) navigator.vibrate(10);
   }));
+  syncLista();
   document.addEventListener('pointerdown', e=>{ if(filtroCap.classList.contains('abierta') && !filtroCap.contains(e.target)) cerrarFiltro(); }, {passive:true});
   window.addEventListener('scroll', ()=>{ if(filtroCap.classList.contains('abierta') && Math.abs(window.scrollY-filtroScrollY)>6) cerrarFiltro(); }, {passive:true});
   document.addEventListener('keydown', e=>{ if(e.key==='Escape') cerrarFiltro(); });
@@ -1726,7 +1744,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   $('inactivityModal').addEventListener('click', e=>{ if(e.target.classList.contains('bg')){ $('inactivityModal').classList.remove('open'); saveLastReg(); scheduleInactivityCheck(); } });
   document.addEventListener('keydown', e=>{
     if(e.key==='Escape'){ $('editModal').classList.remove('open'); $('dupModal').classList.remove('open'); pendingDup={rec:null,existing:null}; $('inactivityModal').classList.remove('open'); $('operarioModal').classList.remove('open'); pendingAfterOperario=null; }
-    if(e.key==='/' && !e.target.matches('input, textarea')){ e.preventDefault(); $('searchInput').focus(); }
+    if(e.key==='/' && !e.target.matches('input, textarea')){ e.preventDefault(); if(!listaVisible){ render(); mostrarLista(); } setTimeout(()=>$('searchInput').focus(),60); }
   });
   let lastScrollY=window.scrollY, bolaTilt=0, bolaRaf=null;
   const calmaBola=()=>{ bolaTilt*=.88; if(Math.abs(bolaTilt)<.05){ bolaTilt=0; document.documentElement.style.setProperty('--bola-tilt','0deg'); bolaRaf=null; return; } document.documentElement.style.setProperty('--bola-tilt',bolaTilt.toFixed(2)+'deg'); bolaRaf=requestAnimationFrame(calmaBola); };
