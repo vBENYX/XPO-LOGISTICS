@@ -325,18 +325,23 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:inf-balanceo 3.4s ease-in-out
 .list-head{display:flex; flex-direction:column; gap:10px; padding:12px; border-bottom:.5px solid var(--hair); background:rgba(251,251,253,.92); backdrop-filter:blur(12px); position:sticky; top:0; z-index:2}
 .list-head-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
 .list-head-bottom{display:flex; align-items:center; justify-content:space-between; gap:10px}
-.seg-tabs{display:flex; padding:3px; border-radius:14px; background:rgba(118,118,128,.12); gap:2px; flex:1; position:relative}
-.seg-indicator{
-  position:absolute; top:3px; bottom:3px; background:#fff; border-radius:11px;
-  box-shadow:0 1px 3px rgba(0,0,0,.10), 0 0 0 .5px rgba(0,0,0,.04); transition:all .42s var(--spring);
-  pointer-events:none; z-index:0;
-}
-.seg-tabs button{
-  flex:1; border:none; background:transparent; padding:0 8px; height:28px; border-radius:11px;
-  font-size:13px; font-weight:500; color:var(--t2); white-space:nowrap; transition:all .22s var(--spring);
-  display:flex; align-items:center; justify-content:center; gap:5px; position:relative; z-index:1;
-}
-.seg-tabs button.active{color:var(--t1)} .seg-tabs button:active{transform:scale(.96)}
+/* Filtros: segmentado iOS, cuatro partes iguales, pastilla deslizante */
+.seg-tabs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); height:38px; padding:3px; border-radius:14px; background:rgba(118,118,128,.12); flex:1; position:relative}
+.seg-indicator{position:absolute; top:3px; bottom:3px; left:3px; width:calc((100% - 6px)/4); background:#fff; border-radius:11px; box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.08); transition:transform .5s cubic-bezier(.34,1.3,.64,1); pointer-events:none; z-index:0}
+.seg-tabs[data-sel="1"] .seg-indicator{transform:translateX(100%)}
+.seg-tabs[data-sel="2"] .seg-indicator{transform:translateX(200%)}
+.seg-tabs[data-sel="3"] .seg-indicator{transform:translateX(300%)}
+.seg-tabs button{min-width:0; border:0; background:transparent; padding:0 3px; border-radius:11px; font:inherit; font-size:13px; font-weight:600; letter-spacing:-.01em; color:#6e6e73; white-space:nowrap; display:flex; align-items:center; justify-content:center; gap:4px; position:relative; z-index:1; cursor:pointer; transition:color .25s ease}
+.seg-tabs .seg-lb{min-width:0; overflow:hidden; text-overflow:ellipsis}
+.seg-tabs button:not(:first-of-type)::before{content:""; position:absolute; left:0; top:26%; height:48%; width:1px; background:rgba(0,0,0,.14); transition:opacity .25s ease}
+.seg-tabs[data-sel="0"] button:nth-of-type(2)::before{opacity:0}
+.seg-tabs[data-sel="1"] button:nth-of-type(2)::before,.seg-tabs[data-sel="1"] button:nth-of-type(3)::before{opacity:0}
+.seg-tabs[data-sel="2"] button:nth-of-type(3)::before,.seg-tabs[data-sel="2"] button:nth-of-type(4)::before{opacity:0}
+.seg-tabs[data-sel="3"] button:nth-of-type(4)::before{opacity:0}
+.seg-tabs button.active[data-tab="TODAS"]{color:#000}
+.seg-tabs button.active[data-tab="CARGADA"]{color:#248a3d}
+.seg-tabs button.active[data-tab="VACÍA"]{color:#007aff}
+.seg-tabs button.active[data-tab="AVERIADA"]{color:#b25e00}
 .search{display:flex; align-items:center; gap:8px; height:34px; padding:0 12px; border-radius:14px; background:rgba(118,118,128,.12); flex:1; transition:all .32s var(--spring); position:relative; border:none; box-shadow:0 0 0 .5px rgba(0,0,0,.04) inset}
 .search:hover{background:rgba(118,118,128,.16)} .search:focus-within{background:#fff; box-shadow:0 0 0 4px var(--blue-soft), 0 0 0 1px var(--blue) inset}
 .search input{border:none; background:transparent; font-size:16px; width:100%; outline:none; transition:all .2s; box-shadow:none !important; -webkit-appearance:none; appearance:none}
@@ -390,13 +395,9 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:inf-balanceo 3.4s ease-in-out
 .empty{padding:52px 20px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:8px; animation:emptyIn .6s var(--spring) both}
 @keyframes emptyIn{from{opacity:0; transform:translateY(8px) scale(.98)}to{opacity:1; transform:none}}
 .empty-t{font-weight:600; font-size:15px} .empty-s{font-size:13px; color:var(--t3)}
-.count-badge{
-  font-size:9.5px; font-weight:700; min-width:16px; height:16px; padding:0 4px; border-radius:999px;
-  display:inline-grid; place-items:center; background:rgba(0,0,0,.07); color:var(--t2); transition:all .32s var(--spring);
-}
-.seg-tabs button.active .count-badge{background:rgba(0,0,0,.08); color:var(--t1)}
-.count-badge.bump{animation:badgePop .48s var(--bounce) both; background:var(--blue) !important; color:#fff !important}
-@keyframes badgePop{0%{transform:scale(.5)}50%{transform:scale(1.3) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
+.count-badge{display:inline-block; font-weight:600; color:var(--t3); font-variant-numeric:tabular-nums}
+.count-badge.bump{animation:badgePop .45s var(--spring) both}
+@keyframes badgePop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
 
 /* MODAL - micro */
 .modal{position:fixed; inset:0; display:none; place-items:center; padding:calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left)); z-index:60}
@@ -732,12 +733,12 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
   <section class="list">
     <div class="list-head">
       <div class="list-head-top">
-        <div class="seg-tabs" id="segTabs">
-          <div class="seg-indicator" id="segIndicator" style="width:0; left:0"></div>
-          <button data-tab="TODAS" class="active">Todas <span class="count-badge" id="bAll">0</span></button>
-          <button data-tab="CARGADA">Cargadas <span class="count-badge" id="bCargadas">0</span></button>
-          <button data-tab="VACÍA">Vacías <span class="count-badge" id="bVacias">0</span></button>
-          <button data-tab="AVERIADA">Averiadas <span class="count-badge" id="bAveriadas">0</span></button>
+        <div class="seg-tabs" id="segTabs" data-sel="0">
+          <div class="seg-indicator" id="segIndicator"></div>
+          <button data-tab="TODAS" class="active"><span class="seg-lb">Todas</span><span class="count-badge" id="bAll">0</span></button>
+          <button data-tab="CARGADA"><span class="seg-lb">Cargadas</span><span class="count-badge" id="bCargadas">0</span></button>
+          <button data-tab="VACÍA"><span class="seg-lb">Vacías</span><span class="count-badge" id="bVacias">0</span></button>
+          <button data-tab="AVERIADA"><span class="seg-lb">Averiadas</span><span class="count-badge" id="bAveriadas">0</span></button>
         </div>
       </div>
       <div class="list-head-bottom">
@@ -987,13 +988,9 @@ function triggerBadgeEffect(tipo){
   if(totalBtn){ totalBtn.classList.remove('bump'); void totalBtn.offsetWidth; totalBtn.classList.add('bump'); setTimeout(()=>totalBtn.classList.remove('bump'), 420); }
 }
 function updateSegIndicator(){
-  const active=document.querySelector('.seg-tabs button.active');
-  const ind=$('segIndicator');
-  if(!active || !ind) return;
-  const parent=active.parentElement.getBoundingClientRect();
-  const rect=active.getBoundingClientRect();
-  ind.style.width=rect.width+'px';
-  ind.style.left=(rect.left - parent.left)+'px';
+  const tabs=[...document.querySelectorAll('.seg-tabs button')];
+  const i=tabs.findIndex(b=>b.classList.contains('active'));
+  if(i>=0) $('segTabs').dataset.sel=i;
 }
 function render(){
   const box=$('recordsContainer');
