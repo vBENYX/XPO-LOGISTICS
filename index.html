@@ -1404,6 +1404,17 @@ body.inf-mode{background:#ffffff}
 .inf-live .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34c759;margin-right:5px}
 .inf-msg{text-align:center;color:#6e6e73;font-size:14px;padding:40px 16px;line-height:1.5}
 
+.inf-act-wrap{display:flex;gap:8px;align-items:stretch}
+.inf-act-wrap .inf-actividad{flex:1;min-width:0}
+.inf-act-extra{display:none}
+@media (min-width:900px){
+  .inf-act-wrap{max-width:980px;margin:0 auto}
+  .inf-act-wrap .inf-actividad{max-width:none;margin:0}
+  .inf-act-extra{display:flex;align-items:center;gap:7px;border:1px solid #e8e8ed;background:#fbfbfd;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:#6e6e73;white-space:nowrap}
+  .inf-act-extra b{font-weight:800;color:#1d1d1f}
+  .inf-act-extra .verde{color:#12803a}
+}
+
 .inf-actividad{width:100%;border:1px solid #ffe3c2;background:#fff8f1;border-radius:999px;padding:7px 13px;display:flex;align-items:center;gap:8px;font-family:inherit;font-size:11.5px;font-weight:600;color:#1d1d1f;cursor:pointer;text-align:left;transition:transform .12s ease}
 .inf-actividad:active{transform:scale(.985)}
 .inf-actividad .pulso{width:8px;height:8px;border-radius:50%;background:#ff9500;flex:none;box-shadow:0 0 0 0 rgba(255,149,0,.5);animation:inf-pulso 1.8s ease-out infinite}
@@ -1713,23 +1724,28 @@ body.inf-mode{background:#ffffff}
     var caduca=new Date(fecha.getTime()+2*86400000);
     var caducaTxt=caduca.toLocaleDateString("es-ES",{day:"numeric",month:"short"})+" "+
       pad(caduca.getHours())+":"+pad(caduca.getMinutes());
+    var quedan=cargadas.length-nHecha;
+    var extrasActividad=
+      '<div class="inf-act-extra">Quedan <b>'+quedan+'</b> por descargar</div>'+
+      '<div class="inf-act-extra"><span class="verde">●</span><b>'+nHecha+' de '+cargadas.length+'</b> descargadas</div>';
     view.innerHTML=
       '<div class="inf-panel"><div class="inf-top">'+
       '<div class="inf-reg">REGISTRADO POR<b>'+esc((informe.operario||"OPERARIO").toUpperCase())+'</b></div>'+
       '<div class="inf-code">CODE'+holly+'</div></div>'+
       '<div class="inf-h1"><span class="inf-xpo">XP<span class="inf-o">O'+bauble+'</span></span> LOGISTICS</div>'+
       '<div class="inf-fecha">'+esc(fechaTxt)+'</div>'+
+      '<div class="inf-act-wrap">'+
       (enDescarga.length?
         '<button class="inf-actividad'+(verDescargas?" abierta":"")+'" id="inf-actividad"><span class="pulso"></span>'+
         '<b>'+enDescarga.length+' en descarga</b>'+
         '<span class="ultima">última '+esc(limpiaMat(ultima.matricula))+' · '+haceTxt(ultima.updated_at)+'</span>'+
-        '<span class="flecha">›</span></button>'+
+        '<span class="flecha">›</span></button>'+extrasActividad+'</div>'+
         (verDescargas?'<div class="inf-descargas">'+enDescarga.map(function(p){
           return '<div>'+iconoEstado(p)+'<b>'+esc(limpiaMat(p.matricula))+'</b>'+
             (p.camion?'<span class="cam">'+esc(limpiaMat(p.camion))+'</span>':"")+
             '<span class="hace">'+haceTxt(p.updated_at)+'</span></div>';
         }).join("")+'</div>':"")
-      :'<div class="inf-actividad sin"><span class="pulso"></span><span class="ultima">Sin descargas en curso</span></div>')+
+      :'<div class="inf-actividad sin"><span class="pulso"></span><span class="ultima">Sin descargas en curso</span></div>'+extrasActividad+'</div>')+
       '</div>'+
       '<div class="inf-buscar"><span class="lupa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>'+
       '<input id="inf-buscar" placeholder="Buscar matrícula, camión o contenido" value="'+esc(filtro)+'" autocapitalize="characters" autocomplete="off" enterkeyhint="search">'+
