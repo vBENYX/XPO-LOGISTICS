@@ -330,8 +330,8 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 .search input:focus{outline:none !important; box-shadow:none !important; border:none !important}
 .search input:focus-visible{outline:none !important; box-shadow:none !important}
 .search input::placeholder{color:var(--t3); transition:all .2s} .search:focus-within input::placeholder{transform:translateX(2px); opacity:.6}
-.admin-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 16px;border:0;border-radius:var(--r-pill);background:#007aff;color:#fff;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;transition:all .32s var(--spring);-webkit-tap-highlight-color:transparent}
-.admin-btn:hover{opacity:.92}
+.admin-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;border:0;border-radius:14px;background:rgba(118,118,128,.12);color:#007aff;font:inherit;font-size:13px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:all .32s var(--spring);-webkit-tap-highlight-color:transparent}
+.admin-btn:hover{background:rgba(118,118,128,.18)}
 .admin-btn:active{transform:scale(.96)}
 .admin-btn svg{flex:none}
 .search{min-width:0;height:38px}
@@ -729,7 +729,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
       </div>
       <div class="list-head-bottom">
         <label class="search"><input id="searchInput" placeholder="Buscar matrícula…" autocomplete="off" spellcheck="false"/><span class="kbd-hint">/</span></label>
-        <button class="admin-btn" id="adminToggle" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.7 6.6-.2 1.2-.8 2.6-1.7 3.7 2.2-.2 4.1-1 5.4-1.9.8.2 1.7.3 2.6.3 5.5 0 10-3.9 10-8.7S17.5 3 12 3Z"/></svg>Administrador</button>
+        <button class="admin-btn" id="adminToggle" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>Administrador</button>
       </div>
     </div>
     <div id="recordsContainer" class="records"></div>
@@ -1502,7 +1502,7 @@ body.bola-aterrizada .inf-o{color:rgba(29,29,31,0);animation:none}
 body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-out infinite}
 .inf-fecha{text-align:center;color:#86868b;font-size:10.5px;margin:1px 0 6px}
 
-.inf-cols{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:8px;align-items:start}
+.inf-cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px;margin-top:8px;align-items:start}
 .inf-h2{font-size:10px;margin:6px 1px 5px;display:flex;align-items:center;text-transform:uppercase;
   letter-spacing:.02em;color:#1d1d1f}
 
@@ -1522,15 +1522,15 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
 .inf-trow.sel .inf-mat{color:#0066D6}
 .inf-trow.done{opacity:.5}
 .inf-mat{font-size:11px;font-weight:800;line-height:1.15;color:#1d1d1f;white-space:nowrap;letter-spacing:-.01em}
-.inf-cont{font-size:9.5px;color:#515154;text-transform:uppercase;line-height:1.15;overflow-wrap:anywhere}
+.inf-cont{min-width:0;font-size:9.5px;color:#515154;text-transform:uppercase;line-height:1.15;overflow-wrap:anywhere}
 .inf-sub{font-size:8px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .inf-sub.asignada{color:#248A3D}.inf-sub.descarga{color:#b25e00}
 .inf-sub.descargada{color:#0066D6}.inf-sub.pendiente{color:#c7c7cc;font-weight:500}
 .inf-check{width:17px;height:17px;border-radius:50%;background:#007AFF;color:#fff;flex:none;
   display:flex;align-items:center;justify-content:center}
-.inf-g-carg{grid-template-columns:58px 1fr auto}
-.inf-g-vac{grid-template-columns:1fr auto}
-.inf-g-aver{grid-template-columns:64px 1fr}
+.inf-g-carg{grid-template-columns:54px minmax(0,1fr) auto}
+.inf-g-vac{grid-template-columns:minmax(0,1fr) auto}
+.inf-g-aver{grid-template-columns:60px minmax(0,1fr)}
 .inf-bar{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 8px);margin:12px 2px 8px;
   background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(20px) saturate(180%);
   backdrop-filter:blur(20px) saturate(180%);
@@ -1604,8 +1604,9 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
 
 .inf-actividad{width:100%;border:1px solid #ffe3c2;background:#fff8f1;border-radius:999px;padding:7px 13px;display:flex;align-items:center;gap:8px;font-family:inherit;font-size:11px;font-weight:600;color:#1d1d1f;cursor:pointer;text-align:left;transition:transform .12s ease}
 .inf-actividad:active{transform:scale(.985)}
-.inf-actividad b{font-weight:800}
-.inf-actividad .ultima{color:#6e6e73;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inf-actividad b{font-weight:800;white-space:nowrap;flex:none}
+.inf-actividad .ultima{color:#6e6e73;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:640px){.inf-actividad .ultima{display:none}.inf-actividad{padding:7px 11px;gap:6px}.inf-act-extra{padding:7px 9px;gap:4px}.inf-act-wrap{gap:5px}}
 .inf-actividad .flecha{margin-left:auto;color:#c7c7cc;font-weight:800;flex:none;transition:transform .25s ease}
 .inf-actividad.abierta .flecha{transform:rotate(90deg)}
 .inf-descargas{margin-top:6px;border:1px solid #ffe3c2;background:#fff;border-radius:14px;padding:4px 12px}
@@ -1646,8 +1647,8 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
 .inf-leyenda span{display:inline-flex;align-items:center;gap:4px}
 .inf-leyenda .inf-est{width:12px;height:12px}
 @media (max-width:380px){
-  .inf-cols{gap:6px}.inf-panel{padding:8px 8px 7px;border-radius:24px}
-  .inf-h1{font-size:17px}.inf-g-carg{grid-template-columns:50px 1fr auto}.inf-g-aver{grid-template-columns:56px 1fr}
+  .inf-cols{gap:6px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.inf-panel{padding:8px 8px 7px;border-radius:24px}
+  .inf-h1{font-size:17px}.inf-g-carg{grid-template-columns:50px minmax(0,1fr) auto}.inf-g-aver{grid-template-columns:54px minmax(0,1fr)}
   .inf-trow{padding:5px 6px;column-gap:5px}.inf-bar{padding:9px 10px 10px;border-radius:24px}
   .inf-btn{padding:9px 11px}
 }
@@ -1888,7 +1889,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     function rowV(p,i){
       var sel=selId===p.id;
       return '<div class="inf-trow inf-g-vac'+(primeraVez?" entra":"")+(i%2?" alt":"")+(sel?" sel":"")+
-        '" data-sel="'+p.id+'"'+(primeraVez?' style="animation-delay:'+Math.min(i*45,540)+'ms"':"")+'><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline">'+
+        '" data-sel="'+p.id+'"'+(primeraVez?' style="animation-delay:'+Math.min(i*45,540)+'ms"':"")+'><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline;min-width:0">'+
         '<span class="inf-mat">'+resalta(limpiaMat(p.matricula),true)+'</span>'+subVacia(p)+'</div>'+
         iconoEstado(p)+'</div>';
     }
