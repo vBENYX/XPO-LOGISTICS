@@ -711,6 +711,10 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .cap-nombre{flex:none;width:0;margin-right:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;opacity:0;pointer-events:none;font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--t1);transition:width .65s cubic-bezier(.34,1.10,.64,1),margin .65s cubic-bezier(.34,1.10,.64,1),opacity .45s ease}
 .capsula.con-nombre:not(.expandida){padding:0 8px}
 .capsula.con-nombre:not(.expandida) .cap-nombre{width:var(--cap-nombre-w,56px);margin-right:2px;opacity:1;transition-delay:0s,0s,.18s}
+.capsula.aviso-success .cap-nombre{color:#248A3D}
+.capsula.aviso-error .cap-nombre{color:#D70015}
+.capsula.aviso-warn .cap-nombre{color:#B25E00}
+.capsula.aviso-default .cap-nombre{color:#0066CC}
 .capsula.con-nombre:not(.expandida) .cap-persona-svg{width:30px;height:30px}
 @media (max-height:500px) and (orientation:landscape){.capsula.con-nombre:not(.expandida){padding:0 7px}.capsula.con-nombre:not(.expandida) .cap-persona-svg{width:28px;height:28px}}
 @media (min-width:700px) and (min-height:501px){.capsula.con-nombre:not(.expandida){padding:0 9px}.capsula.con-nombre:not(.expandida) .cap-persona-svg{width:32px;height:32px}}
@@ -1109,6 +1113,7 @@ function avisoCerrar(){
   setTimeout(avisoMostrar, 320);
 }
 const toast=(m,type='default',action=null)=>{
+  if(!action && window.personaAviso){ personaAviso(String(m).replace(/\s*✓\s*$/,''),type); return; }
   const ahora=Date.now(), clave=type+'|'+m;
   if(!action && clave===avisoUltimo && ahora-avisoUltimoT<3000) return;
   avisoUltimo=clave; avisoUltimoT=ahora;
@@ -2627,6 +2632,28 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   /* Saludo inicial al registrar la primera matrícula del recuento */
   window.personaSaludo=function(){ setTimeout(function(){ mostrarNombre(true); },350); };
   window.personaEnLinea=function(nombre){ mostrarNombre(true,String(nombre||"").split(/\s+/)[0]+" en línea"); };
+  var avisoColaCap=[], avisoCapActivo=false, avisoCapUltimo="", avisoCapUltimoT=0;
+  window.personaAviso=function(texto,tipo){
+    var clave=tipo+"|"+texto, ahora=Date.now();
+    if(clave===avisoCapUltimo&&ahora-avisoCapUltimoT<3000) return;
+    avisoCapUltimo=clave; avisoCapUltimoT=ahora;
+    var item={texto:texto,tipo:tipo||"default"};
+    if(item.tipo==="error"){ var i=avisoColaCap.findIndex(function(x){return x.tipo!=="error";}); if(i<0) avisoColaCap.push(item); else avisoColaCap.splice(i,0,item); }
+    else avisoColaCap.push(item);
+    siguienteAvisoCap();
+  };
+  function siguienteAvisoCap(){
+    if(avisoCapActivo||!avisoColaCap.length) return;
+    if(document.hidden||secuenciaAbierta||document.querySelector(".modal.open,.admin-modal.abierto,.push-gate.abierto")){ setTimeout(siguienteAvisoCap,1200); return; }
+    avisoCapActivo=true;
+    var item=avisoColaCap.shift();
+    capsula.classList.remove("aviso-success","aviso-error","aviso-warn","aviso-default");
+    capsula.classList.add("aviso-"+item.tipo);
+    mostrarNombre(true,item.texto);
+    if(navigator.vibrate) navigator.vibrate(item.tipo==="error"?[30,30,30]:20);
+    var dur=item.tipo==="error"?4000:(item.tipo==="warn"?3000:(item.tipo==="success"?2200:2600));
+    setTimeout(function(){ capsula.classList.remove("aviso-success","aviso-error","aviso-warn","aviso-default"); avisoCapActivo=false; siguienteAvisoCap(); },dur);
+  }
 
   /* Momentos sin texto dentro de la cápsula en reposo: nunca se abre */
   var ultimaActividad=Date.now(), proximaEstacion=Date.now()+45000, proximaHora=Date.now()+75000, proximoCorazon=Date.now()+150000, cafeEnEsteReposo=false, dupAvisada="", momentoPendiente="";
