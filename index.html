@@ -182,11 +182,11 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:bola-balanceo 3.4s ease-in-ou
 .btn-dark{background:#E8E8ED; color:var(--t1); width:100%} 
 .btn-dark:hover{background:#DFDFE4}
 
-.btn-hold{position:relative; overflow:hidden; background:rgba(118,118,128,.12); color:var(--red); border:none; width:100%; isolation:isolate; transition:background .3s ease; touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
+.btn-hold{position:relative; overflow:hidden; padding:0 10px; background:rgba(118,118,128,.12); color:var(--red); border:none; width:100%; isolation:isolate; transition:background .3s ease; touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
 .btn-hold::before{display:none}
 .btn-hold:active{transform:none; background:rgba(118,118,128,.18)}
 .btn-hold.holding,.btn-hold.hecho{background:rgba(255,59,48,.13)}
-.hold-content{position:relative; z-index:1; display:grid; grid-template-columns:27px 172px; column-gap:7px; align-items:center; justify-content:center; width:206px; margin:0 auto}
+.hold-content{position:relative; z-index:1; display:grid; grid-template-columns:27px minmax(0,1fr); column-gap:7px; align-items:center; justify-content:center; width:100%; max-width:206px; margin:0 auto}
 .hold-icon{position:relative; width:27px; height:27px; flex:none}
 .hold-ring{position:absolute; inset:0; transform:rotate(-90deg)}
 .hold-ring .ring-fondo{stroke:rgba(255,59,48,.18)}
@@ -197,7 +197,7 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:bola-balanceo 3.4s ease-in-ou
 .btn-hold.hecho .hold-check{opacity:1}
 .btn-hold.hecho .hold-check path{stroke-dasharray:20; stroke-dashoffset:20; animation:holdTick .45s cubic-bezier(.32,.72,0,1) .05s forwards}
 @keyframes holdTick{to{stroke-dashoffset:0}}
-#holdText{width:172px; text-align:center; white-space:nowrap; transition:opacity .16s ease}
+#holdText{font-size:clamp(13px,4vw,15px); min-width:0; text-align:center; white-space:nowrap; transition:opacity .16s ease}
 #holdText.cambia{opacity:0}
 
 /* STATES - Apple estilo iOS 26 - Texto ultra visible + animación Apple */
@@ -253,7 +253,7 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:bola-balanceo 3.4s ease-in-ou
 @keyframes shimmer{0%{background-position:-100% 0}100%{background-position:200% 0}}
 
 /* ACTIONS */
-.actions{display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%} .btn-share{grid-column:1/-1}
+.actions{display:grid; grid-template-columns:.82fr 1.18fr; gap:12px; width:100%} .btn-share{grid-column:1/-1}
 
 /* SUMMARY - micro */
 .summary{width:100%; display:flex; flex-direction:column; gap:10px}
@@ -574,7 +574,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
   .app{padding-left:calc(8px + env(safe-area-inset-left));padding-right:calc(8px + env(safe-area-inset-right));gap:10px}
   .hdr{padding:0 6px 0 10px}.logo{font-size:15px}
   .screen{padding:18px 12px 14px}.widgets{gap:5px}.w{padding:10px 7px 8px}.w-v{font-size:20px}.w-k{font-size:11px}
-  .actions{gap:8px}
+  .actions{gap:8px} .btn-hold{padding:0 6px} .hold-content{column-gap:5px} #holdText{font-size:13px}
   .state{gap:5px}.state .state-ico{width:22px;height:22px}.state .state-ico svg{width:20px;height:20px}.state .lb{font-size:14px}
 }
 @media (min-width:600px) and (max-width:699px){
