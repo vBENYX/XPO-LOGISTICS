@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="CODE"/>
+<meta name="apple-mobile-web-app-title" content="XPO"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="application-name" content="CODE"/>
 <meta name="msapplication-TileColor" content="#000000"/>
@@ -870,12 +870,12 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
       </div>
       <div class="im-chat" id="imChat">
         <div class="im-empty" id="imEmpty">Escribe un aviso abajo y llegará como notificación a todos.</div>
-        <div class="im-bubble" id="imBubble" style="display:none"><div class="im-titulo" id="imBubbleTitulo">XPO LOGISTICS</div><div class="im-texto" id="imBubbleTexto"></div></div>
+        <div class="im-bubble" id="imBubble" style="display:none"><div class="im-titulo" id="imBubbleTitulo" style="display:none"></div><div class="im-texto" id="imBubbleTexto"></div></div>
         <div class="im-delivered" id="imDelivered"></div>
       </div>
       <div class="im-foot">
         <div class="im-title-row">
-          <div class="im-title-chip"><label for="pushTitulo">Título</label><input id="pushTitulo" type="text" maxlength="80" value="XPO LOGISTICS" autocomplete="off"></div>
+          <div class="im-title-chip"><label for="pushTitulo">Título</label><input id="pushTitulo" type="text" maxlength="80" placeholder="Opcional" autocomplete="off"></div>
           <span class="admin-count" id="pushCount">0 / 300</span>
         </div>
         <div class="im-composer">
@@ -2726,8 +2726,8 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     if(dentro) $("adminLoginModal").classList.remove("abierto");
   }
   function burbuja(){
-    var t=$("pushTitulo").value.trim()||"XPO LOGISTICS", m=$("pushMensaje").value;
-    if(m.trim()){ $("imBubbleTitulo").textContent=t; $("imBubbleTexto").textContent=m; }
+    var t=$("pushTitulo").value.trim(), m=$("pushMensaje").value;
+    if(m.trim()){ $("imBubbleTitulo").textContent=t; $("imBubbleTitulo").style.display=t?"block":"none"; $("imBubbleTexto").textContent=m; }
     var ver=!!m.trim()||!!$("imDelivered").textContent;
     $("imBubble").style.display=ver?"block":"none";
     $("imEmpty").style.display=ver?"none":"block";
@@ -2791,7 +2791,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       var r=await fetch(SB+"/functions/v1/xpo-send-push",{
         method:"POST",
         headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},
-        body:JSON.stringify({usuario:cred.usuario,contrasena:cred.contrasena,titulo:$("pushTitulo").value.trim()||"XPO LOGISTICS",mensaje:mensaje})
+        body:JSON.stringify({usuario:cred.usuario,contrasena:cred.contrasena,titulo:$("pushTitulo").value.trim(),mensaje:mensaje})
       });
       var d=await r.json().catch(function(){return{}});
       if(r.status===401){ msg.className="im-msg err"; msg.textContent="Credenciales rechazadas, entra otra vez."; $("imDelivered").textContent=""; try{localStorage.removeItem(SESION);sessionStorage.removeItem(SESION);}catch(e){} $("adminPanel").classList.remove("abierto"); if(typeof toast==="function")toast("Credenciales rechazadas, entra otra vez","error"); mostrar(); return; }

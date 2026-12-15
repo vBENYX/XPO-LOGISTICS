@@ -7,10 +7,10 @@ self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
 self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : '' }; }
-  const title = d.title || 'XPO LOGISTICS';
+  const title = d.title || d.body || 'XPO';
   const url = (!d.url || d.url === '/' || d.url === 'https://vbenyx.github.io/') ? APP_URL : d.url;
   e.waitUntil(self.registration.showNotification(title, {
-    body: d.body || '',
+    body: d.title ? (d.body || '') : '',
     icon: APP_ICON,
     badge: APP_ICON,
     tag: 'xpo-aviso',
