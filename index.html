@@ -2588,7 +2588,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     clearTimeout(nombreTimer);
     nombreTimer=setTimeout(mostrarNombre, primera?6000:300000+Math.random()*120000);
   }
-  function mostrarNombre(saludo){
+  function mostrarNombre(saludo,textoForzado){
     if(sinMovimiento) return;
     if(saludo){ if(document.hidden||secuenciaAbierta||document.querySelector(".modal.open,.admin-modal.abierto,.push-gate.abierto")) return; cerrarMomento(); capsula.classList.remove("tecleando","buscando","reloj"); }
     else if(document.hidden||secuenciaAbierta||capsula.classList.contains("tecleando")||capsula.classList.contains("buscando")||capsula.classList.contains("pensando")||capsula.classList.contains("celebrando")||capsula.classList.contains("reloj")||momentoClase||campoActivo||campoBusqueda||Date.now()-ultimoTecleo<20000||document.querySelector(".modal.open,.admin-modal.abierto,.push-gate.abierto")){
@@ -2597,8 +2597,8 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       return;
     }
     var nombre=nombreOperario();
-    if(!nombre){ if(!saludo){ clearTimeout(nombreTimer); nombreTimer=setTimeout(mostrarNombre,60000); } return; }
-    var texto=saludo?("Hola, "+nombre.split(/\s+/)[0]):nombre;
+    if(!textoForzado&&!nombre){ if(!saludo){ clearTimeout(nombreTimer); nombreTimer=setTimeout(mostrarNombre,60000); } return; }
+    var texto=textoForzado||(saludo?("Hola, "+nombre.split(/\s+/)[0]):nombre);
     var el=$("capNombre"); if(!el) return;
     var paisaje=window.matchMedia("(max-height:500px) and (orientation:landscape)").matches;
     var tablet=window.matchMedia("(min-width:700px) and (min-height:501px)").matches;
@@ -2607,7 +2607,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     var fs=texto.length<=8?base:(texto.length<=11?base-.5:(texto.length<=14?base-1:base-2));
     el.textContent=texto;
     var lienzo=mostrarNombre.lienzo||(mostrarNombre.lienzo=document.createElement("canvas").getContext("2d"));
-    var tope=saludo?(paisaje?88:(escritorio?108:(tablet?104:96))):(paisaje?72:(escritorio?92:(tablet?88:80)));
+    var tope=(saludo||textoForzado)?(paisaje?96:(escritorio?118:(tablet?112:104))):(paisaje?72:(escritorio?92:(tablet?88:80)));
     var medir=function(){ lienzo.font="600 "+fs+"px -apple-system,BlinkMacSystemFont,\"SF Pro Text\",Inter,system-ui,sans-serif"; return Math.ceil(lienzo.measureText(texto).width)+2; };
     var anchoNombre=medir();
     while(anchoNombre>tope&&fs>9.5){ fs-=.5; anchoNombre=medir(); }
@@ -2626,6 +2626,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   if(!sinMovimiento) programarNombre(true);
   /* Saludo inicial al registrar la primera matrícula del recuento */
   window.personaSaludo=function(){ setTimeout(function(){ mostrarNombre(true); },350); };
+  window.personaEnLinea=function(nombre){ mostrarNombre(true,String(nombre||"").split(/\s+/)[0]+" en línea"); };
 
   /* Momentos sin texto dentro de la cápsula en reposo: nunca se abre */
   var ultimaActividad=Date.now(), proximaEstacion=Date.now()+45000, proximaHora=Date.now()+75000, proximoCorazon=Date.now()+150000, cafeEnEsteReposo=false, dupAvisada="", momentoPendiente="";
@@ -2883,7 +2884,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
           var clave=n.toLowerCase();
           if(!presenciaAntes[clave] && Date.now()-(presenciaAvisados[clave]||0)>5*60*1000){
             presenciaAvisados[clave]=Date.now();
-            if(typeof toast==="function") toast(n+" está en línea","ok");
+            if(window.personaEnLinea) window.personaEnLinea(n);
           }
         });
       }
