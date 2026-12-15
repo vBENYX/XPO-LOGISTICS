@@ -5,6 +5,14 @@ const APP_BADGE = 'https://vbenyx.github.io/XPO-LOGISTICS/badge-96.png';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
 
+// La página principal siempre fresca: sin esto, GitHub Pages la cachea 10 minutos
+// y la app instalada sigue mostrando la versión anterior tras cada cambio.
+self.addEventListener('fetch', (e) => {
+  if (e.request.mode === 'navigate') {
+    e.respondWith(fetch(e.request, { cache: 'no-store' }).catch(() => fetch(e.request)));
+  }
+});
+
 self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : '' }; }

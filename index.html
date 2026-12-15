@@ -57,7 +57,7 @@ body{
 }
 input,textarea,select{user-select:text !important; -webkit-user-select:text !important}
 button,input,textarea,select{font:inherit}
-:focus-visible{outline:none; box-shadow:0 0 0 4px var(--blue-soft) !important}
+:focus-visible:not(input):not(textarea){outline:none; box-shadow:0 0 0 4px var(--blue-soft) !important}
 .operario input:focus-visible, .search input:focus-visible, .input-apple:focus-visible, .textarea-apple:focus-visible, #pushTitulo:focus-visible, #pushMensaje:focus-visible{box-shadow:none !important}
 input, textarea{ -webkit-appearance:none; appearance:none }
 
@@ -759,12 +759,11 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .im-compose{background:#fff;border:1.5px solid rgba(60,60,67,.18);border-radius:24px;padding:6px 8px 8px 18px}
 .im-compose input{display:block;width:100%;box-sizing:border-box;border:0;border-radius:0;background:transparent;padding:10px 10px 9px 0;font:inherit;font-size:16px;font-weight:600;line-height:1.3;color:var(--t1);outline:none;-webkit-appearance:none;appearance:none}
 .im-compose input::placeholder{color:rgba(60,60,67,.38);font-weight:500}
-.admin-sheet .im-compose input:focus{background:transparent;box-shadow:none;outline:none}
+#pushTitulo,#pushTitulo:focus,#pushTitulo:focus-visible,#pushMensaje,#pushMensaje:focus,#pushMensaje:focus-visible{background:transparent;box-shadow:none !important;outline:none !important;border:0}
 .im-compose-line{height:.5px;background:rgba(60,60,67,.16);margin-right:10px}
 .im-composer{display:flex;align-items:flex-end;gap:9px}
 .im-composer textarea{flex:1;min-width:0;min-height:24px;border:0;border-radius:0;background:transparent;padding:11px 0 8px;font:inherit;font-size:16px;line-height:1.35;color:var(--t1);outline:none;resize:none;max-height:124px;-webkit-appearance:none;appearance:none}
 .im-composer textarea::placeholder{color:rgba(60,60,67,.4)}
-.admin-sheet .im-composer textarea:focus{background:transparent;box-shadow:none;outline:none}
 .im-count-row{display:flex;justify-content:flex-end;padding:6px 6px 0}
 .im-send{width:36px;height:36px;flex:none;border:0;border-radius:50%;background:#007aff;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:3px;transition:all .25s cubic-bezier(.32,.72,0,1);-webkit-tap-highlight-color:transparent}
 .im-send:active{transform:scale(.9)}
@@ -2667,7 +2666,8 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     setTimeout(function(){$("operarioModalInput").focus();},240);
   });
   var gate=$("pushGate"), gateMsg=$("pushGateMsg");
-  var esMovil=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  var esInstalada=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  var esMovil=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||esInstalada;
   var esInforme=/[?&](recuento|informe)=/.test(location.search);
   function abrirGate(msg){ if(esMovil&&!esInforme){ gate.classList.add("abierto"); document.body.style.overflow="hidden"; if(msg) gateMsg.textContent=msg; } }
   function cerrarGate(){ gate.classList.remove("abierto"); document.body.style.overflow=""; }
@@ -2681,12 +2681,21 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       navigator.serviceWorker.getRegistration("sw.js").then(function(r){
         return r?r.pushManager.getSubscription():null;
       }).then(function(sub){
-        if(sub){marcarPush(true);cerrarGate();}
+        if(sub){marcarPush(true);cerrarGate();guardarSub(sub).catch(function(){});}
         else abrirGate();
       }).catch(function(){abrirGate();});
     } else {
       abrirGate(Notification.permission==="denied"?"Las notificaciones están bloqueadas. Actívalas en los ajustes del teléfono para esta app y vuelve a abrirla.":"");
     }
+  }
+  async function guardarSub(sub){
+    var fila={endpoint:sub.endpoint,p256dh:abToB64u(sub.getKey("p256dh")),auth:abToB64u(sub.getKey("auth")),instalada:esInstalada};
+    var r=await fetch(SB+"/rest/v1/xpo_push_subscriptions?on_conflict=endpoint",{
+      method:"POST",
+      headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"},
+      body:JSON.stringify(fila)
+    });
+    if(!r.ok) throw new Error("No se pudo guardar la suscripción. "+(await r.text()));
   }
   estadoPush();
   $("pushGateBtn").addEventListener("click",function(){ pushBtn.click(); });
@@ -2697,7 +2706,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
         throw new Error("Primero añade esta página a la pantalla de inicio y ábrela desde ahí para activar las notificaciones.");
       }
       var reg;
-      try{ reg=await navigator.serviceWorker.register("sw.js"); }
+      try{ reg=await navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}); }
       catch(e){ throw new Error("No se pudo registrar el service worker. "+e.name+": "+e.message); }
       await navigator.serviceWorker.ready;
       var perm=await Notification.requestPermission();
@@ -2705,13 +2714,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       var sub;
       try{ sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToU8(VAPID_PUBLIC)}); }
       catch(e){ throw new Error("No se pudo crear la suscripción. "+e.name+": "+e.message); }
-      var fila={endpoint:sub.endpoint,p256dh:abToB64u(sub.getKey("p256dh")),auth:abToB64u(sub.getKey("auth"))};
-      var r=await fetch(SB+"/rest/v1/xpo_push_subscriptions?on_conflict=endpoint",{
-        method:"POST",
-        headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"},
-        body:JSON.stringify(fila)
-      });
-      if(!r.ok) throw new Error("No se pudo guardar la suscripción. "+(await r.text()));
+      await guardarSub(sub);
       marcarPush(true);
       cerrarGate();
       if(typeof toast==="function") toast("Notificaciones activadas","success");
@@ -2742,7 +2745,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     try{
       var r=await fetch(SB+"/functions/v1/xpo-send-push",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({usuario:cred.usuario,contrasena:cred.contrasena,accion:"contar"})});
       var d=await r.json().catch(function(){return{}});
-      if(r.ok&&typeof d.total==="number") $("adminDevices").textContent=d.total===1?"1 dispositivo con avisos":d.total+" dispositivos con avisos";
+      if(r.ok&&typeof d.total==="number") $("adminDevices").textContent=d.total===1?"1 con app instalada y avisos":d.total+" con app instalada y avisos";
     }catch(e){}
   }
   $("adminPanelBg").addEventListener("click",function(){$("adminPanel").classList.remove("abierto")});
@@ -2812,7 +2815,6 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       $("imDelivered").textContent=d.total===0?"Entregado a 0 dispositivos · aún no hay nadie suscrito":("Entregado a "+d.enviadas+" de "+d.total+" dispositivos");
       $("pushMensaje").value=""; $("pushMensaje").style.height="auto"; $("pushCount").textContent="0 / 300"; burbuja();
       $("imDelivered").textContent=d.total===0?"Entregado a 0 dispositivos · aún no hay nadie suscrito":("Entregado a "+d.enviadas+" de "+d.total+" dispositivos");
-      if(typeof d.total==="number") $("adminDevices").textContent=d.total===1?"1 dispositivo con avisos":d.total+" dispositivos con avisos";
       $("imBubble").style.display="block"; $("imEmpty").style.display="none";
       $("imChat").scrollTop=$("imChat").scrollHeight; if(window.personaAdmin) personaAdmin("aviso-enviado");
     }catch(e){ msg.className="im-msg err"; msg.textContent="No se pudo enviar. "+e.message; $("imDelivered").textContent="No entregado"; }
