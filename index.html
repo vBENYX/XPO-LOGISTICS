@@ -233,14 +233,14 @@ body.bola-cabecera .logo-o>svg{opacity:1;animation:bola-balanceo 3.4s ease-in-ou
 .state.selected[data-est="VACÍA"] .lb{color:var(--blue)}
 .state.selected[data-est="AVERIADA"] .lb{color:#B25E00}
 
-/* Segmentado iOS compacto: una linea, SF Pro, simbolos rellenos al elegir */
-.states{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; width:100%; max-width:480px; position:relative; background:linear-gradient(135deg,rgba(118,118,128,.14),rgba(118,118,128,.08)); box-shadow:inset 0 1px 2px rgba(0,0,0,.05),inset 0 -1px 0 rgba(255,255,255,.65); border-radius:14px; padding:3px}
-.states::before{content:""; position:absolute; top:3px; bottom:3px; left:3px; width:calc((100% - 6px)/3); background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.72) 55%,rgba(255,255,255,.88)); -webkit-backdrop-filter:blur(14px) saturate(170%); backdrop-filter:blur(14px) saturate(170%); border-radius:11px; box-shadow:0 3px 10px rgba(0,0,0,.10),0 1px 2px rgba(0,0,0,.06),var(--glass-edge); opacity:0; transition:transform .5s cubic-bezier(.34,1.12,.64,1),opacity .25s ease}
-.state{min-width:0; position:relative; display:flex; flex-direction:row; align-items:center; justify-content:center; gap:6px; padding:6px 2px; border-radius:11px; background:transparent; border:0; backdrop-filter:none; -webkit-backdrop-filter:none; cursor:pointer; min-height:44px; text-align:center; overflow:hidden; transition:transform .45s cubic-bezier(0.16,1,0.3,1), background .3s ease, box-shadow .4s cubic-bezier(0.16,1,0.3,1), border-color .3s ease, filter .2s ease; box-shadow:none; user-select:none; -webkit-tap-highlight-color:transparent; isolation:isolate}
-.state .state-ico{width:19px; height:19px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:all .35s cubic-bezier(.32,.72,0,1); position:relative; z-index:1; background:transparent !important}
-.state .state-ico svg{width:17px; height:17px}
+/* Segmentado iOS: una linea, objetivo tactil amplio, SF Pro, simbolos rellenos al elegir */
+.states{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; width:100%; max-width:480px; position:relative; background:linear-gradient(135deg,rgba(118,118,128,.14),rgba(118,118,128,.08)); box-shadow:inset 0 1px 2px rgba(0,0,0,.05),inset 0 -1px 0 rgba(255,255,255,.65); border-radius:16px; padding:3px}
+.states::before{content:""; position:absolute; top:3px; bottom:3px; left:3px; width:calc((100% - 6px)/3); background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.72) 55%,rgba(255,255,255,.88)); -webkit-backdrop-filter:blur(14px) saturate(170%); backdrop-filter:blur(14px) saturate(170%); border-radius:13px; box-shadow:0 3px 10px rgba(0,0,0,.10),0 1px 2px rgba(0,0,0,.06),var(--glass-edge); opacity:0; transition:transform .5s cubic-bezier(.34,1.12,.64,1),opacity .25s ease}
+.state{min-width:0; position:relative; display:flex; flex-direction:row; align-items:center; justify-content:center; gap:6px; padding:8px 2px; border-radius:13px; background:transparent; border:0; backdrop-filter:none; -webkit-backdrop-filter:none; cursor:pointer; min-height:56px; text-align:center; overflow:hidden; transition:transform .45s cubic-bezier(0.16,1,0.3,1), background .3s ease, box-shadow .4s cubic-bezier(0.16,1,0.3,1), border-color .3s ease, filter .2s ease; box-shadow:none; user-select:none; -webkit-tap-highlight-color:transparent; isolation:isolate}
+.state .state-ico{width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:all .35s cubic-bezier(.32,.72,0,1); position:relative; z-index:1; background:transparent !important}
+.state .state-ico svg{width:22px; height:22px}
 .state.selected .state-ico svg *{fill:currentColor}
-.state .lb{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif; font-size:13px; font-weight:600; letter-spacing:-.01em; color:#6e6e73; line-height:1.1; transition:all .35s cubic-bezier(0.16,1,0.3,1); position:relative; z-index:1; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased}
+.state .lb{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif; font-size:15px; font-weight:600; letter-spacing:-.01em; color:#6e6e73; line-height:1.1; transition:all .35s cubic-bezier(0.16,1,0.3,1); position:relative; z-index:1; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased}
 .state.selected .lb{color:#000; font-weight:600; transform:none; letter-spacing:-.01em}
 .states .state:not(:first-child)::before{display:block; content:""; position:absolute; left:0; top:26%; height:48%; width:1px; background:rgba(0,0,0,.14); opacity:1; transition:opacity .25s ease}
 .states[data-sel="0"] .state:nth-child(2)::before{opacity:0}
@@ -575,6 +575,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
   .hdr{padding:0 6px 0 10px}.logo{font-size:15px}
   .screen{padding:18px 12px 14px}.widgets{gap:5px}.w{padding:10px 7px 8px}.w-v{font-size:20px}.w-k{font-size:11px}
   .actions{gap:8px}
+  .state{gap:5px}.state .state-ico{width:22px;height:22px}.state .state-ico svg{width:20px;height:20px}.state .lb{font-size:14px}
 }
 @media (min-width:600px) and (max-width:699px){
   .app{max-width:640px;padding-left:calc(20px + env(safe-area-inset-left));padding-right:calc(20px + env(safe-area-inset-right))}
