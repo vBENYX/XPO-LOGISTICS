@@ -598,6 +598,19 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .admin-main:disabled{opacity:.55}
 .admin-msg{min-height:20px;margin-top:10px;font-size:15px;color:var(--t2);text-align:center}
 .admin-msg.ok{color:#248a3d}.admin-msg.err{color:#d70015}
+
+/* Instalar en Android: aviso estilo Apple, solo si no está instalada */
+.instalar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:190;display:flex;align-items:center;gap:12px;max-width:480px;margin:0 auto;padding:12px 12px 12px 14px;border-radius:24px;background:rgba(251,251,253,.82);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.13),inset 0 1px 0 rgba(255,255,255,.8),0 12px 36px rgba(0,0,0,.16);transform:translateY(140%);opacity:0;transition:transform .65s cubic-bezier(.34,1.10,.64,1),opacity .45s ease}
+.instalar.visible{transform:none;opacity:1}
+.instalar img{width:48px;height:48px;border-radius:12px;flex:none;box-shadow:0 3px 10px rgba(0,0,0,.14)}
+.instalar-txt{flex:1;min-width:0}
+.instalar-txt b{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--t1)}
+.instalar-txt span{display:block;font-size:13px;line-height:1.35;color:var(--t2)}
+.instalar-btn{flex:none;border:0;border-radius:999px;background:#007AFF;color:#fff;font:inherit;font-size:15px;font-weight:700;padding:10px 18px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.34,1.2,.64,1),opacity .2s}
+.instalar-btn:active{transform:scale(.94);opacity:.85}
+.instalar-x{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:rgba(118,118,128,.16);color:rgba(60,60,67,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.instalar-x:active{transform:scale(.92);opacity:.7}
+@media (prefers-reduced-motion:reduce){.instalar{transition:opacity .2s ease}}
 .push-gate{position:fixed;inset:0;z-index:200;background:rgba(251,251,253,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:none;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left))}
 .push-gate.abierto{display:flex}
 .push-gate-card{max-width:360px;width:100%;max-height:calc(100dvh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;text-align:center;background:var(--glass-soft);-webkit-backdrop-filter:blur(36px) saturate(180%);backdrop-filter:blur(36px) saturate(180%);border:1px solid rgba(255,255,255,.7);border-radius:24px;box-shadow:var(--shadow-float),var(--glass-edge);padding:28px 24px}
@@ -889,6 +902,13 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
     <div class="chat-caja"><input id="chatInput" type="text" placeholder="Mensaje" autocomplete="off"><button class="chat-enviar" id="chatEnviar" type="button" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
   </div>
   <button class="chat-burbuja" id="chatBurbuja" type="button" aria-label="Chat"><img src="avatar.png" alt=""><span class="chat-badge" id="chatBadge"></span></button>
+</div>
+
+<div class="instalar" id="instalar" role="dialog" aria-label="Instalar la app XPO">
+  <img src="icon-192.png" alt="">
+  <div class="instalar-txt"><b>Instala XPO</b><span>En tu pantalla de inicio, con avisos.</span></div>
+  <button class="instalar-btn" id="instalarBtn" type="button">Instalar</button>
+  <button class="instalar-x" id="instalarX" type="button" aria-label="Ahora no"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
 </div>
 
 <div class="push-gate" id="pushGate"><div class="push-gate-card">
@@ -3250,6 +3270,35 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     finally{ window._pushSending=false; burbuja(); }
   });
   mostrar();
+})();
+</script>
+
+<script>
+(function(){
+  var esAndroid=/Android/i.test(navigator.userAgent);
+  var instalada=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  var esRecuento=/[?&](recuento|informe)=/.test(location.search);
+  if(!esAndroid||instalada||esRecuento) return;
+  var caja=document.getElementById("instalar"), btn=document.getElementById("instalarBtn"), x=document.getElementById("instalarX");
+  if(!caja||!btn||!x) return;
+  var evento=null;
+  function ocultadoHacePoco(){ try{ var t=+localStorage.getItem("xpo-instalar-no")||0; return Date.now()-t<7*24*60*60*1000; }catch(e){ return false; } }
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault(); evento=e;
+    if(!ocultadoHacePoco()) setTimeout(function(){ caja.classList.add("visible"); },900);
+  });
+  btn.addEventListener("click",async function(){
+    if(!evento) return;
+    caja.classList.remove("visible");
+    evento.prompt();
+    try{ await evento.userChoice; }catch(e){}
+    evento=null;
+  });
+  x.addEventListener("click",function(){
+    caja.classList.remove("visible");
+    try{ localStorage.setItem("xpo-instalar-no",String(Date.now())); }catch(e){}
+  });
+  window.addEventListener("appinstalled",function(){ caja.classList.remove("visible"); evento=null; });
 })();
 </script>
 </body>
