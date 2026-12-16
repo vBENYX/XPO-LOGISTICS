@@ -27,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie_light.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 :root{
   --blue:#007AFF; --blue-hover:#007AFF; --blue-press:#0066D6; --blue-soft:rgba(0,122,255,.11);
@@ -3064,14 +3065,26 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       $("chatMsgs").innerHTML=""; mostrarChat(true); cargarMensajesChat();
     }catch(e){}
   }
-  setInterval(function(){ if(chatActual) cargarMensajesChat(); else buscarChatInvitado(); },3000);
+  setInterval(function(){ if(chatActual) cargarMensajesChat(); else buscarChatInvitado(); },15000);
   presencia();
   setInterval(presencia,30000);
   document.addEventListener("visibilitychange",function(){ if(!document.hidden) presencia(); });
   window._vigilarActividad=vigilarActividad;
   vigilarActividad();
-  setInterval(vigilarActividad,20000);
+  setInterval(vigilarActividad,60000);
   document.addEventListener("visibilitychange",function(){ if(!document.hidden) vigilarActividad(); });
+  /* Realtime: Supabase avisa al instante; los intervalos quedan de respaldo */
+  try{
+    if(window.supabase&&window.supabase.createClient){
+      var rt=window.supabase.createClient(SB,KEY);
+      rt.channel("xpo-en-directo")
+        .on("postgres_changes",{event:"INSERT",schema:"public",table:"xpo_chat_mensajes"},function(){ if(chatActual) cargarMensajesChat(); })
+        .on("postgres_changes",{event:"*",schema:"public",table:"xpo_chats"},function(){ if(chatActual) cargarMensajesChat(); else buscarChatInvitado(); })
+        .on("postgres_changes",{event:"*",schema:"public",table:"xpo_presencia"},function(){ presencia(); })
+        .on("postgres_changes",{event:"INSERT",schema:"public",table:"xpo_actividad"},function(){ vigilarActividad(); })
+        .subscribe();
+    }
+  }catch(e){}
   $("histToggle").addEventListener("click",function(){ histMarcarVisto(); abrirHistorial(); });
   $("histCerrar").addEventListener("click",function(){$("histPanel").classList.remove("abierto")});
   $("histPanelBg").addEventListener("click",function(){$("histPanel").classList.remove("abierto")});
