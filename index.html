@@ -864,6 +864,11 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 #pushGate .push-gate-card{border-radius:28px;transform-origin:calc(100% - 42px) 0;animation:histDesdeCapsula .62s cubic-bezier(.34,1.18,.64,1) both;padding:20px 18px}
 #pushGate .push-gate-card img{width:56px;height:56px;margin-bottom:10px}
 @media (prefers-reduced-motion:reduce){#operarioModal .card,#pushGate .push-gate-card{animation:fadeIn .2s ease both}}
+
+/* Cierre: el popover se encoge de vuelta dentro de la cápsula */
+.cerrando-cap .hist-sheet,.cerrando-cap .admin-sheet,.cerrando-cap .card,.cerrando-cap .push-gate-card{animation:capSeCierra .34s cubic-bezier(.5,0,.75,.4) both!important}
+.cerrando-cap .bg{animation:fadeIn .34s ease reverse both}
+@keyframes capSeCierra{to{transform:scale(.16,.10);border-radius:999px;opacity:0}}
 @media (prefers-reduced-motion:reduce){#histPanel .hist-sheet,#histPanel .hist-sheet>*{animation:fadeIn .2s ease both}}
 .hist-head{position:relative;text-align:center;padding:0 48px 18px}
 .hist-ico{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(180deg,#3a3a3c,#1c1c1e);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px rgba(0,0,0,.16)}
@@ -1798,13 +1803,13 @@ function generatePDF_ORIGINAL(){
 document.addEventListener('DOMContentLoaded', ()=>{
   const saveOperario=()=>{
     const v=$('operarioModalInput').value.trim(); if(!v){ toast('Escribe tu nombre','error'); return; }
-    $('operarioInput').value=v; try{ localStorage.setItem(OP_KEY, v); }catch{} $('operarioModal').classList.remove('open'); updateOperarioUI();
+    $('operarioInput').value=v; try{ localStorage.setItem(OP_KEY, v); }catch{} cerrarCapsula("operarioModal","open"); updateOperarioUI();
     if(pendingAfterOperario){ const cb=pendingAfterOperario; pendingAfterOperario=null; cb(); } toast('Operario guardado ✓','success');
   };
   $('operarioSave')?.addEventListener('click', saveOperario);
-  $('operarioSkip')?.addEventListener('click', ()=>{ $('operarioModal').classList.remove('open'); pendingAfterOperario=null; });
+  $('operarioSkip')?.addEventListener('click', ()=>{ cerrarCapsula("operarioModal","open"); pendingAfterOperario=null; });
   $('operarioModalInput')?.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); saveOperario(); } });
-  $('operarioModal')?.addEventListener('click', e=>{ if(e.target.classList.contains('bg')){ $('operarioModal').classList.remove('open'); pendingAfterOperario=null; } });
+  $('operarioModal')?.addEventListener('click', e=>{ if(e.target.classList.contains('bg')){ cerrarCapsula("operarioModal","open"); pendingAfterOperario=null; } });
   load(); render();
   try{
     const op=localStorage.getItem(OP_KEY); if(op) $('operarioInput').value=op;
@@ -1940,7 +1945,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   $('inactClear').addEventListener('click', ()=>{ data=[]; save(); render(); if(window.personaPapelera) personaPapelera(); $('inactivityModal').classList.remove('open'); try{ localStorage.removeItem(DRAFT); localStorage.removeItem(LAST_REG_KEY); }catch{} toast('Limpieza hecha ✓','success'); saveLastReg(); scheduleInactivityCheck(); });
   $('inactivityModal').addEventListener('click', e=>{ if(e.target.classList.contains('bg')){ $('inactivityModal').classList.remove('open'); saveLastReg(); scheduleInactivityCheck(); } });
   document.addEventListener('keydown', e=>{
-    if(e.key==='Escape'){ $('editModal').classList.remove('open'); $('dupModal').classList.remove('open'); pendingDup={rec:null,existing:null}; $('inactivityModal').classList.remove('open'); $('operarioModal').classList.remove('open'); pendingAfterOperario=null; }
+    if(e.key==='Escape'){ $('editModal').classList.remove('open'); $('dupModal').classList.remove('open'); pendingDup={rec:null,existing:null}; $('inactivityModal').classList.remove('open'); cerrarCapsula("operarioModal","open"); pendingAfterOperario=null; }
     if(e.key==='/' && !e.target.matches('input, textarea')){ e.preventDefault(); if(!listaVisible){ render(); mostrarLista(); } setTimeout(()=>$('searchInput').focus(),60); }
   });
   let lastScrollY=window.scrollY, bolaTilt=0, bolaRaf=null;
@@ -2946,8 +2951,8 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   var SESION="xpo-admin-sesion";
   function mostrar(){
     var dentro=!!sessionStorage.getItem(SESION)||!!localStorage.getItem(SESION);
-    if(!dentro)$("adminPanel").classList.remove("abierto");
-    if(dentro) $("adminLoginModal").classList.remove("abierto");
+    if(!dentro)cerrarCapsula("adminPanel","abierto");
+    if(dentro) cerrarCapsula("adminLoginModal","abierto");
   }
   function burbuja(){
     var t=$("pushTitulo").value.trim(), m=$("pushMensaje").value;
@@ -3088,7 +3093,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   function chatCab(){ return {apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"}; }
   window.abrirChatCon=async function(nombre,disp){
     if(!soyAdminChat()||!disp) return;
-    $("histPanel").classList.remove("abierto");
+    cerrarCapsula("histPanel","abierto");
     var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"c"+Date.now()+Math.random().toString(16).slice(2);
     try{
       var r=await fetch(SB+"/rest/v1/xpo_chats",{method:"POST",headers:Object.assign(chatCab(),{Prefer:"return=minimal"}),body:JSON.stringify({id:id,admin_nombre:(miNombre()||"Administrador").slice(0,60),invitado_nombre:String(nombre).slice(0,60),invitado_disp:disp,estado:"activo"})});
@@ -3236,8 +3241,8 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     }
   }catch(e){}
   $("histToggle").addEventListener("click",function(){ histMarcarVisto(); abrirHistorial(); });
-  $("histCerrar").addEventListener("click",function(){$("histPanel").classList.remove("abierto")});
-  $("histPanelBg").addEventListener("click",function(){$("histPanel").classList.remove("abierto")});
+  $("histCerrar").addEventListener("click",function(){cerrarCapsula("histPanel","abierto")});
+  $("histPanelBg").addEventListener("click",function(){cerrarCapsula("histPanel","abierto")});
   async function contarDispositivos(){
     var cred; try{ cred=JSON.parse(localStorage.getItem(SESION)||"null"); }catch(e){}
     if(!cred) return;
@@ -3247,8 +3252,8 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       if(r.ok&&typeof d.total==="number") $("adminDevices").textContent=d.total===1?"1 usuario con app instalada y avisos":d.total+" usuarios con app instalada y avisos";
     }catch(e){}
   }
-  $("adminPanelBg").addEventListener("click",function(){$("adminPanel").classList.remove("abierto")});
-  $("adminCerrar").addEventListener("click",function(){$("adminPanel").classList.remove("abierto")});
+  $("adminPanelBg").addEventListener("click",function(){cerrarCapsula("adminPanel","abierto")});
+  $("adminCerrar").addEventListener("click",function(){cerrarCapsula("adminPanel","abierto")});
   $("pushMensaje").addEventListener("input",function(){
     $("pushCount").textContent=this.value.length+" / 300";
     this.style.height="auto"; this.style.height=Math.min(this.scrollHeight,124)+"px";
@@ -3259,11 +3264,11 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   $("pushMensaje").addEventListener("keydown",function(ev){
     if(ev.key==="Enter"&&!ev.shiftKey&&window.matchMedia("(min-width:700px)").matches){ev.preventDefault();if(!$("pushEnviar").disabled)$("pushEnviar").click();}
   });
-  $("adminLoginBg").addEventListener("click",function(){$("adminLoginModal").classList.remove("abierto")});
-  $("adminLoginCerrar").addEventListener("click",function(){$("adminLoginModal").classList.remove("abierto")});
+  $("adminLoginBg").addEventListener("click",function(){cerrarCapsula("adminLoginModal","abierto")});
+  $("adminLoginCerrar").addEventListener("click",function(){cerrarCapsula("adminLoginModal","abierto")});
   document.addEventListener("keydown",function(ev){
     if(ev.key!=="Escape")return;
-    $("adminPanel").classList.remove("abierto"); $("adminLoginModal").classList.remove("abierto");
+    cerrarCapsula("adminPanel","abierto"); cerrarCapsula("adminLoginModal","abierto");
   });
   $("adminToggle").addEventListener("click",function(){
     if(localStorage.getItem(SESION)||sessionStorage.getItem(SESION)){$("adminPanel").classList.add("abierto");burbuja();contarDispositivos();estadoPush();return}
@@ -3292,7 +3297,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     }catch(e){ msg.className="admin-msg err"; msg.textContent="No se pudo comprobar. "+e.message; }
   });
   $("adminSalir").addEventListener("click",function(){
-    try{localStorage.removeItem(SESION);sessionStorage.removeItem(SESION);}catch(e){} $("adminPass").value=""; $("pushMensaje").value=""; $("pushTitulo").value=""; $("pushCount").textContent="0 / 300"; $("imDelivered").textContent=""; $("adminPanel").classList.remove("abierto"); burbuja(); mostrar();
+    try{localStorage.removeItem(SESION);sessionStorage.removeItem(SESION);}catch(e){} $("adminPass").value=""; $("pushMensaje").value=""; $("pushTitulo").value=""; $("pushCount").textContent="0 / 300"; $("imDelivered").textContent=""; cerrarCapsula("adminPanel","abierto"); burbuja(); mostrar();
   });
   $("pushEnviar").addEventListener("click",async function(){
     var msg=$("adminPanelMsg"), btn=$("pushEnviar");
@@ -3308,7 +3313,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
         body:JSON.stringify({usuario:cred.usuario,contrasena:cred.contrasena,titulo:$("pushTitulo").value.trim(),mensaje:mensaje})
       });
       var d=await r.json().catch(function(){return{}});
-      if(r.status===401){ msg.className="im-msg err"; msg.textContent="Credenciales rechazadas, entra otra vez."; $("imDelivered").textContent=""; try{localStorage.removeItem(SESION);sessionStorage.removeItem(SESION);}catch(e){} $("adminPanel").classList.remove("abierto"); if(typeof toast==="function")toast("Credenciales rechazadas, entra otra vez","error"); mostrar(); return; }
+      if(r.status===401){ msg.className="im-msg err"; msg.textContent="Credenciales rechazadas, entra otra vez."; $("imDelivered").textContent=""; try{localStorage.removeItem(SESION);sessionStorage.removeItem(SESION);}catch(e){} cerrarCapsula("adminPanel","abierto"); if(typeof toast==="function")toast("Credenciales rechazadas, entra otra vez","error"); mostrar(); return; }
       if(!r.ok) throw new Error(d.error||("Error "+r.status));
       msg.className="im-msg"; msg.textContent="";
       $("imDelivered").textContent=d.total===0?"Entregado a 0 dispositivos · aún no hay nadie suscrito":("Entregado a "+d.enviadas+" de "+d.total+" dispositivos");
@@ -3348,6 +3353,10 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   });
   window.addEventListener("appinstalled",function(){ caja.classList.remove("visible"); evento=null; });
 })();
+</script>
+
+<script>
+window.cerrarCapsula=function(id,clase){ var el=document.getElementById(id); if(!el||!el.classList.contains(clase)) return; el.classList.add("cerrando-cap"); setTimeout(function(){ el.classList.remove(clase); el.classList.remove("cerrando-cap"); },330); };
 </script>
 </body>
 </html>
