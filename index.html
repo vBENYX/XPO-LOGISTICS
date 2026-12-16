@@ -823,6 +823,32 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 @keyframes histDesdeCapsula{0%{transform:scale(.16,.10);border-radius:999px;opacity:.4}55%{opacity:1}100%{transform:none;border-radius:28px;opacity:1}}
 @keyframes histContenido{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (min-width:700px){#histPanel{padding-top:calc(env(safe-area-inset-top) + 70px)}}
+
+/* Última actividad compacta */
+#histPanel .hist-sheet{padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+#histPanel .grab{display:none}
+#histPanel .hist-head{padding:0 40px 10px}
+#histPanel .hist-ico{width:40px;height:40px;margin-bottom:6px}
+#histPanel .hist-ico svg{width:26px;height:26px}
+#histPanel .hist-head h3{font-size:17px}
+#histPanel .hist-head .sub{font-size:12px}
+#histPanel .hist-head .admin-close{top:5px}
+#histPanel .presencia{margin-bottom:10px;padding:10px 12px;border-radius:16px}
+#histPanel .presencia-tit{margin-bottom:6px}
+#histPanel .presencia-av{width:32px;height:32px;font-size:12px}
+#histPanel .presencia-nombres{margin-top:6px;font-size:13px}
+#histPanel .hist-list{border-radius:16px}
+#histPanel .hist-row{grid-template-columns:44px 1fr 48px;column-gap:8px;min-height:54px;padding:8px 12px}
+#histPanel .hist-avatar{width:36px;height:36px;font-size:14px}
+
+/* Como Apple: popover de cristal líquido anclado a la cápsula, compacto */
+#histPanel .hist-sheet{background:rgba(251,251,253,.78);-webkit-backdrop-filter:blur(32px) saturate(180%);backdrop-filter:blur(32px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.12),inset 0 1px 0 rgba(255,255,255,.85),0 18px 48px rgba(0,0,0,.18)}
+#histPanel .hist-head{text-align:left;padding:2px 40px 8px 2px}
+#histPanel .hist-ico{display:none}
+#histPanel .hist-head h3{font-size:17px;font-weight:700;letter-spacing:-.02em}
+#histPanel .hist-head .sub{font-size:12px}
+#histPanel .hist-list{background:rgba(255,255,255,.72)}
+#histPanel .presencia{background:rgba(255,255,255,.72)}
 @media (prefers-reduced-motion:reduce){#histPanel .hist-sheet,#histPanel .hist-sheet>*{animation:fadeIn .2s ease both}}
 .hist-head{position:relative;text-align:center;padding:0 48px 18px}
 .hist-ico{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(180deg,#3a3a3c,#1c1c1e);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px rgba(0,0,0,.16)}
