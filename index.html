@@ -2807,7 +2807,8 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     }
   }
   async function guardarSub(sub){
-    var fila={endpoint:sub.endpoint,p256dh:abToB64u(sub.getKey("p256dh")),auth:abToB64u(sub.getKey("auth")),instalada:esInstalada};
+    var esAdmin=false; try{ esAdmin=!!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){}
+    var fila={endpoint:sub.endpoint,p256dh:abToB64u(sub.getKey("p256dh")),auth:abToB64u(sub.getKey("auth")),instalada:esInstalada,es_admin:esAdmin};
     var r=await fetch(SB+"/rest/v1/xpo_push_subscriptions?on_conflict=endpoint",{
       method:"POST",
       headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"},
@@ -2926,6 +2927,14 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     var nombre=miNombre();
     try{
       if(nombre){
+        var soyAdminP=false; try{ soyAdminP=!!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){}
+        if(!soyAdminP){
+          var yaAvisado=false; try{ yaAvisado=!!sessionStorage.getItem("xpo-push-enlinea"); }catch(e){}
+          if(!yaAvisado){
+            try{ sessionStorage.setItem("xpo-push-enlinea","1"); }catch(e){}
+            fetch(SB+"/functions/v1/xpo-send-push",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({accion:"en-linea",nombre:nombre.slice(0,60)})}).catch(function(){});
+          }
+        }
         await fetch(SB+"/rest/v1/xpo_presencia",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({dispositivo:dispId,nombre:nombre.slice(0,60),visto:new Date().toISOString()})});
       }
       var soyAdmin=false; try{ soyAdmin=!!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){}
@@ -3077,7 +3086,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     $("adminPanel").classList.remove("abierto"); $("adminLoginModal").classList.remove("abierto");
   });
   $("adminToggle").addEventListener("click",function(){
-    if(localStorage.getItem(SESION)||sessionStorage.getItem(SESION)){$("adminPanel").classList.add("abierto");burbuja();contarDispositivos();return}
+    if(localStorage.getItem(SESION)||sessionStorage.getItem(SESION)){$("adminPanel").classList.add("abierto");burbuja();contarDispositivos();estadoPush();return}
     $("adminLoginModal").classList.add("abierto"); $("adminUser").focus();
   });
   $("adminLoginForm").addEventListener("submit",async function(ev){
