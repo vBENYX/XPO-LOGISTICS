@@ -905,6 +905,12 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 @keyframes introEntra{from{opacity:0;transform:scale(.86) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes introAcebo{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:none}}
 @keyframes introCae{from{transform:translateY(-30px);opacity:0}30%{opacity:1}to{transform:translateY(90px);opacity:0}}
+
+/* La intro se fusiona con la cabecera y la bola roja cae */
+#introCode .intro-logo{transition:transform .55s cubic-bezier(.5,0,.2,1),opacity .55s ease}
+#introCode.fuera .intro-logo{transform:translate(-38vw,-42vh) scale(.24);opacity:0}
+#introCode .intro-bola{position:absolute;left:50%;top:38%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7a,#e30613 55%,#8f0a20);box-shadow:inset 0 -3px 8px rgba(0,0,0,.25);animation:introBola .8s cubic-bezier(.34,1.4,.64,1) .3s both}
+@keyframes introBola{from{transform:translateY(-120px) scale(.6);opacity:0}60%{opacity:1}to{transform:translateY(46px) scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){#introCode .intro-logo,#introCode .intro-logo svg,#introCode .copo{animation:fadeIn .2s ease both}}
 @media (prefers-reduced-motion:reduce){#histPanel .hist-sheet,#histPanel .hist-sheet>*{animation:fadeIn .2s ease both}}
 .hist-head{position:relative;text-align:center;padding:0 48px 18px}
@@ -986,7 +992,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 </style>
 </head>
 <body>
-<div id="introCode" aria-hidden="true"><span class="copo" style="left:18%;top:32%"></span><span class="copo" style="left:30%;top:24%;animation-delay:.15s"></span><span class="copo" style="left:68%;top:26%;animation-delay:.3s"></span><span class="copo" style="left:80%;top:38%;animation-delay:.1s"></span><div class="intro-logo">CODE<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/><path d="M12 13 Q21 15 22 21 Q14 20 12 14 Z" fill="#106634"/><circle cx="11" cy="10" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="14.5" cy="13.5" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="11" cy="16.5" r="2.6" fill="#e30613" stroke="#fff"/></svg></div></div>
+<div id="introCode" aria-hidden="true"><span class="copo" style="left:18%;top:32%"></span><span class="copo" style="left:30%;top:24%;animation-delay:.15s"></span><span class="copo" style="left:68%;top:26%;animation-delay:.3s"></span><span class="copo" style="left:80%;top:38%;animation-delay:.1s"></span><span class="intro-bola"></span><div class="intro-logo">CODE<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/><path d="M12 13 Q21 15 22 21 Q14 20 12 14 Z" fill="#106634"/><circle cx="11" cy="10" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="14.5" cy="13.5" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="11" cy="16.5" r="2.6" fill="#e30613" stroke="#fff"/></svg></div></div>
 <script>(function(){var el=document.getElementById("introCode");if(!el)return;if(/[?&](recuento|informe)=/.test(location.search)){el.remove();return;}var t0=Date.now();function fuera(){var espera=Math.max(0,950-(Date.now()-t0));setTimeout(function(){el.classList.add("fuera");setTimeout(function(){el.remove();},500);},espera);}if(document.readyState==="complete")fuera();else window.addEventListener("load",fuera);setTimeout(fuera,2500);})();</script>
 <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
 <div class="chat-flotante" id="chatFlotante">
@@ -3397,6 +3403,8 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
 <script>
 window.cerrarCapsula=function(id,clase){ var el=document.getElementById(id); if(!el||!el.classList.contains(clase)) return; el.classList.add("cerrando-cap"); setTimeout(function(){ el.classList.remove(clase); el.classList.remove("cerrando-cap"); },330); };
 </script>
+
+<script>(function(){var hecho=false;function cascabel(){if(hecho)return;hecho=true;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var ctx=new C(),t=ctx.currentTime;[2093,2637,3136].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.06,t+i*.09+.015);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.7);o.connect(g);g.connect(ctx.destination);o.start(t+i*.09);o.stop(t+i*.09+.75);});}catch(e){}}window.addEventListener("pointerdown",function(){if(Date.now()<window._introHasta)cascabel();},{once:false});window._introHasta=Date.now()+12000;})();</script>
 </body>
 </html>
 
