@@ -922,6 +922,16 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 
 /* Fluidez 120Hz: solo transform/opacity en GPU */
 #introCode .intro-logo,#introCode .intro-bola,#introCode .copo{will-change:transform,opacity;transform:translateZ(0);backface-visibility:hidden}
+
+/* Intro cinematográfica estilo Apple */
+#introCode{background:radial-gradient(120% 90% at 50% 38%,#2a2a30 0%,#101014 55%,#000 100%);transition:opacity .9s ease}
+#introCode .intro-logo{color:#f5f5f7;font-size:84px;filter:blur(14px);animation:introCine 2.2s cubic-bezier(.22,.61,.21,1) both;text-shadow:0 0 42px rgba(255,255,255,.28)}
+#introCode .intro-logo::after{content:"";position:absolute;inset:-10% -30%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);transform:translateX(-120%);animation:introLuz 1.6s ease .7s both;pointer-events:none}
+#introCode .intro-bola{box-shadow:inset -6px -8px 16px rgba(0,0,0,.3),inset 4px 6px 12px rgba(255,255,255,.5),0 0 54px rgba(227,6,19,.65),0 18px 36px rgba(0,0,0,.5)}
+#introCode .copo{background:rgba(255,255,255,.75);box-shadow:0 0 8px rgba(255,255,255,.8)}
+@keyframes introCine{0%{opacity:0;filter:blur(16px);transform:scale(1.14)}45%{opacity:1;filter:blur(0)}100%{opacity:1;filter:blur(0);transform:scale(1)}}
+@keyframes introLuz{to{transform:translateX(120%)}}
+#introCode.fuera .intro-logo{transform:translate(-38vw,-42vh) scale(.22);opacity:0;filter:blur(6px)}
 @media (prefers-reduced-motion:reduce){#introCode .intro-logo,#introCode .intro-logo svg,#introCode .copo{animation:fadeIn .2s ease both}}
 @media (prefers-reduced-motion:reduce){#histPanel .hist-sheet,#histPanel .hist-sheet>*{animation:fadeIn .2s ease both}}
 .hist-head{position:relative;text-align:center;padding:0 48px 18px}
