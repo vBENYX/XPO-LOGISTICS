@@ -841,6 +841,15 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .chat-caja{background:#fff;padding:10px;display:flex;gap:8px;align-items:center;border-top:.5px solid rgba(60,60,67,.14)}
 .chat-caja input{flex:1;border:1px solid rgba(60,60,67,.22);border-radius:999px;padding:10px 14px;font-size:16px;outline:none;box-shadow:none!important}
 .chat-enviar{width:36px;height:36px;border-radius:50%;border:0;background:#007AFF;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.chat-msg.grupo{margin-top:-5px}
+.chat-msg.mio.sin-cola{border-bottom-right-radius:20px}
+.chat-msg.suyo.sin-cola{border-bottom-left-radius:20px}
+.chat-msg.pendiente{opacity:.55}
+.chat-hora{align-self:center;font-size:11px;color:#8e8e93;font-weight:600;margin:4px 0 0}
+.chat-flotante.abierto .chat-panel{animation:chatAbre .5s cubic-bezier(.34,1.3,.64,1);transform-origin:bottom right}
+@keyframes chatAbre{0%{opacity:0;transform:scale(.6) translateY(30px)}100%{opacity:1;transform:none}}
+.chat-enviar{opacity:0;transform:scale(.5);pointer-events:none;transition:opacity .25s ease,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.chat-caja.con-texto .chat-enviar{opacity:1;transform:none;pointer-events:auto}
 .presencia-nombres button{border:0;background:#f2f2f7;color:#0066CC;font-size:14px;font-weight:600;border-radius:999px;padding:6px 14px;margin:2px;cursor:pointer}
 
 .cap-presencia{position:absolute;top:5px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#34C759;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;border:1.5px solid #fff;opacity:0;transform:scale(.4);transition:opacity .3s var(--spring),transform .3s var(--spring);pointer-events:none}
@@ -2975,7 +2984,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   }
 
   /* Chat flotante administrador <-> en línea */
-  var chatActual=null, chatRol=null, chatUltimoId=0, chatNoLeidos=0, chatCerrando=false, chatUltimoMio=0, chatEscribiendoHasta=0;
+  var chatActual=null, chatRol=null, chatUltimoId=0, chatNoLeidos=0, chatCerrando=false, chatUltimoMio=0, chatEscribiendoHasta=0, chatUltimoAutor=null, chatUltimaHora=0;
   function soyAdminChat(){ try{ return !!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){ return false; } }
   function chatCab(){ return {apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"}; }
   window.abrirChatCon=async function(nombre,disp){
@@ -2987,7 +2996,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       if(!r.ok) return;
     }catch(e){ return; }
     chatActual={id:id,admin_nombre:miNombre()||"Administrador",invitado_nombre:nombre,estado:"activo"};
-    chatRol="admin"; chatUltimoId=0; chatNoLeidos=0; chatCerrando=false; chatUltimoMio=0; $("chatVisto").style.display="none"; $("chatEscribiendo").style.display="none";
+    chatRol="admin"; chatUltimoAutor=null; chatUltimaHora=0; chatUltimoId=0; chatNoLeidos=0; chatCerrando=false; chatUltimoMio=0; $("chatVisto").style.display="none"; $("chatEscribiendo").style.display="none";
     $("chatMsgs").innerHTML=""; mostrarChat(true);
   };
   function mostrarChat(abierto){
@@ -2999,16 +3008,36 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     if(abierto){ chatNoLeidos=0; b.style.display="none"; setTimeout(function(){ var i=$("chatInput"); if(i) i.focus(); },250); }
   }
   $("chatBurbuja").addEventListener("click",function(){ mostrarChat(!$("chatFlotante").classList.contains("abierto")); });
+  function pintarMsg(autor,texto,creado,pendiente){
+    var msgs=$("chatMsgs");
+    if(creado&&(!chatUltimaHora||creado-chatUltimaHora>15*60*1000)){
+      var h=document.createElement("div"); h.className="chat-hora";
+      h.textContent=new Date(creado).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
+      msgs.appendChild(h);
+    }
+    if(creado) chatUltimaHora=Math.max(chatUltimaHora,creado);
+    var previo=msgs.querySelector(".chat-msg:last-of-type");
+    var d=document.createElement("div");
+    d.className="chat-msg "+(autor===chatRol?"mio":"suyo")+(pendiente?" pendiente":"");
+    if(chatUltimoAutor===autor){ d.classList.add("grupo"); if(previo) previo.classList.add("sin-cola"); }
+    d.textContent=texto; msgs.appendChild(d);
+    chatUltimoAutor=autor;
+    msgs.scrollTop=msgs.scrollHeight;
+    return d;
+  }
   async function enviarChat(){
     var i=$("chatInput"), texto=(i.value||"").trim(); if(!texto||!chatActual||chatActual.estado!=="activo") return;
-    i.value="";
+    i.value=""; i.closest(".chat-caja").classList.remove("con-texto");
+    var burbuja=pintarMsg(chatRol,texto.slice(0,500),Date.now(),true);
     try{ await fetch(SB+"/rest/v1/xpo_chat_mensajes",{method:"POST",headers:Object.assign(chatCab(),{Prefer:"return=minimal"}),body:JSON.stringify({chat_id:chatActual.id,autor:chatRol,texto:texto.slice(0,500)})}); }catch(e){}
+    burbuja.remove();
     fetch(SB+"/functions/v1/xpo-send-push",{method:"POST",headers:chatCab(),body:JSON.stringify({accion:"chat-push",destino:chatRol==="admin"?chatActual.invitado_disp:"admin",nombre:(chatRol==="admin"?chatActual.admin_nombre:chatActual.invitado_nombre),texto:texto.slice(0,180)})}).catch(function(){});
     cargarMensajesChat();
   }
   $("chatEnviar").addEventListener("click",enviarChat);
   $("chatInput").addEventListener("keydown",function(e){ if(e.key==="Enter") enviarChat(); });
   $("chatInput").addEventListener("input",function(){
+    this.closest(".chat-caja").classList.toggle("con-texto",!!this.value.trim());
     if(!chatActual||chatActual.estado!=="activo"||Date.now()<chatEscribiendoHasta) return;
     chatEscribiendoHasta=Date.now()+2000;
     var campo=chatRol==="admin"?"escribiendo_admin":"escribiendo_invitado", cuerpo={}; cuerpo[campo]=new Date().toISOString();
@@ -3032,15 +3061,13 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     if(!chatActual||chatCargando) return;
     chatCargando=true;
     try{
-      var r=await fetch(SB+"/rest/v1/xpo_chat_mensajes?select=id,autor,texto&chat_id=eq."+encodeURIComponent(chatActual.id)+"&id=gt."+chatUltimoId+"&order=id.asc",{headers:chatCab()});
+      var r=await fetch(SB+"/rest/v1/xpo_chat_mensajes?select=id,autor,texto,creado&chat_id=eq."+encodeURIComponent(chatActual.id)+"&id=gt."+chatUltimoId+"&order=id.asc",{headers:chatCab()});
       var filas=await r.json().catch(function(){return null});
       if(!r.ok||!Array.isArray(filas)) return;
       filas.forEach(function(m){
         if(m.id<=chatUltimoId) return;
         chatUltimoId=Math.max(chatUltimoId,m.id);
-        var d=document.createElement("div");
-        d.className="chat-msg "+(m.autor===chatRol?"mio":"suyo"); d.textContent=m.texto;
-        $("chatMsgs").appendChild(d);
+        pintarMsg(m.autor,m.texto,m.creado?new Date(m.creado).getTime():0,false);
         if(m.autor===chatRol) chatUltimoMio=Math.max(chatUltimoMio,m.id);
         if(m.autor!==chatRol&&!$("chatFlotante").classList.contains("abierto")){ chatNoLeidos++; mostrarChat(false); }
       });
@@ -3051,7 +3078,9 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
         var otroEsc=chatRol==="admin"?chats[0].escribiendo_invitado:chats[0].escribiendo_admin;
         $("chatEscribiendo").style.display=(otroEsc&&Date.now()-new Date(otroEsc).getTime()<4500)?"flex":"none";
         var otroVisto=chatRol==="admin"?chats[0].visto_invitado:chats[0].visto_admin;
-        $("chatVisto").style.display=(chatUltimoMio&&otroVisto>=chatUltimoMio)?"block":"none";
+        var vEl=$("chatVisto");
+        if(chatUltimoMio&&otroVisto>=chatUltimoMio){ $("chatMsgs").appendChild(vEl); vEl.style.display="block"; }
+        else vEl.style.display="none";
         if($("chatFlotante").classList.contains("abierto")&&chatUltimoId&&chatVistoEnviado!==chatUltimoId){
           chatVistoEnviado=chatUltimoId;
           var campoV=chatRol==="admin"?"visto_admin":"visto_invitado", cuerpoV={}; cuerpoV[campoV]=chatUltimoId;
@@ -3067,10 +3096,19 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       var r=await fetch(SB+"/rest/v1/xpo_chats?select=id,admin_nombre,invitado_nombre,invitado_disp,estado&invitado_disp=eq."+encodeURIComponent(dispId)+"&estado=eq.activo&order=creado.desc&limit=1",{headers:chatCab()});
       var filas=await r.json().catch(function(){return null});
       if(!r.ok||!Array.isArray(filas)||!filas.length) return;
-      chatActual=filas[0]; chatRol="invitado"; chatUltimoId=0; chatNoLeidos=0; chatCerrando=false; chatUltimoMio=0; $("chatVisto").style.display="none"; $("chatEscribiendo").style.display="none";
+      chatActual=filas[0]; chatRol="invitado"; chatUltimoAutor=null; chatUltimaHora=0; chatUltimoId=0; chatNoLeidos=0; chatCerrando=false; chatUltimoMio=0; $("chatVisto").style.display="none"; $("chatEscribiendo").style.display="none";
       $("chatMsgs").innerHTML=""; mostrarChat(true); cargarMensajesChat();
     }catch(e){}
   }
+
+  (function(){
+    var cab=document.querySelector(".chat-cab"), y0=null;
+    cab.addEventListener("touchstart",function(e){ y0=e.touches[0].clientY; },{passive:true});
+    cab.addEventListener("touchend",function(e){
+      if(y0!==null&&e.changedTouches[0].clientY-y0>70) mostrarChat(false);
+      y0=null;
+    },{passive:true});
+  })();
   setInterval(function(){ if(chatActual) cargarMensajesChat(); else buscarChatInvitado(); },15000);
   presencia();
   setInterval(presencia,30000);
