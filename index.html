@@ -888,6 +888,13 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 #adminPanel .im-salir{margin-top:8px;min-height:44px}
 #adminLoginModal .admin-sheet{padding:16px}
 #adminLoginModal .admin-main{min-height:52px}
+
+/* Corrección cabecera Administrador: columnas fijas, nada se mueve */
+#adminPanel .im-avatar{grid-column:1;align-self:center}
+#adminPanel .im-head h3{grid-column:2;grid-row:1;align-self:end}
+#adminPanel .im-head .sub{grid-column:2;grid-row:2;align-self:start;margin:0}
+#adminPanel .im-head .admin-close{grid-column:3;align-self:center;justify-self:end}
+#adminPanel .im-sheet{overflow-y:auto}
 @media (prefers-reduced-motion:reduce){#histPanel .hist-sheet,#histPanel .hist-sheet>*{animation:fadeIn .2s ease both}}
 .hist-head{position:relative;text-align:center;padding:0 48px 18px}
 .hist-ico{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(180deg,#3a3a3c,#1c1c1e);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px rgba(0,0,0,.16)}
