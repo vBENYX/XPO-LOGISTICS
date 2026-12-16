@@ -919,6 +919,9 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 #introCode .copo{width:6px;height:6px;animation-duration:2.2s}
 #introCode{transition:opacity .7s ease}
 #introCode .intro-logo{transition:transform .8s cubic-bezier(.5,0,.2,1),opacity .8s ease}
+
+/* Fluidez 120Hz: solo transform/opacity en GPU */
+#introCode .intro-logo,#introCode .intro-bola,#introCode .copo{will-change:transform,opacity;transform:translateZ(0);backface-visibility:hidden}
 @media (prefers-reduced-motion:reduce){#introCode .intro-logo,#introCode .intro-logo svg,#introCode .copo{animation:fadeIn .2s ease both}}
 @media (prefers-reduced-motion:reduce){#histPanel .hist-sheet,#histPanel .hist-sheet>*{animation:fadeIn .2s ease both}}
 .hist-head{position:relative;text-align:center;padding:0 48px 18px}
