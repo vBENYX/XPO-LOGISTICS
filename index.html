@@ -3282,10 +3282,9 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   var caja=document.getElementById("instalar"), btn=document.getElementById("instalarBtn"), x=document.getElementById("instalarX");
   if(!caja||!btn||!x) return;
   var evento=null;
-  function ocultadoHacePoco(){ try{ var t=+localStorage.getItem("xpo-instalar-no")||0; return Date.now()-t<7*24*60*60*1000; }catch(e){ return false; } }
   window.addEventListener("beforeinstallprompt",function(e){
     e.preventDefault(); evento=e;
-    if(!ocultadoHacePoco()) setTimeout(function(){ caja.classList.add("visible"); },900);
+    setTimeout(function(){ caja.classList.add("visible"); },900);
   });
   btn.addEventListener("click",async function(){
     if(!evento) return;
@@ -3296,7 +3295,6 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   });
   x.addEventListener("click",function(){
     caja.classList.remove("visible");
-    try{ localStorage.setItem("xpo-instalar-no",String(Date.now())); }catch(e){}
   });
   window.addEventListener("appinstalled",function(){ caja.classList.remove("visible"); evento=null; });
 })();
