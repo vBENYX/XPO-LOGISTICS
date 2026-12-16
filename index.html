@@ -937,6 +937,9 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 #introCode .intro-bola{display:none}
 #introCode .intro-bola-svg{position:absolute;left:50%;top:16%;width:150px;margin-left:-75px;filter:blur(18px) drop-shadow(0 24px 50px rgba(227,6,19,.45));animation:introBolaCine 2.4s cubic-bezier(.22,.61,.21,1) both;will-change:transform,opacity,filter}
 @keyframes introBolaCine{0%{opacity:0;transform:scale(2.1) translateY(30px);filter:blur(20px)}38%{opacity:1;filter:blur(0)}72%{transform:scale(1) translateY(0);filter:blur(0)}100%{transform:scale(.62) translateY(118px);filter:blur(0)}}
+
+/* Sin toque navideño en la intro */
+#introCode .intro-bola-svg,#introCode .intro-bola,#introCode .copo,#introCode .intro-logo svg{display:none!important}
 @media (prefers-reduced-motion:reduce){#introCode .intro-logo,#introCode .intro-logo svg,#introCode .copo{animation:fadeIn .2s ease both}}
 @media (prefers-reduced-motion:reduce){#histPanel .hist-sheet,#histPanel .hist-sheet>*{animation:fadeIn .2s ease both}}
 .hist-head{position:relative;text-align:center;padding:0 48px 18px}
