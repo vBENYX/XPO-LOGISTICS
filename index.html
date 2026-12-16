@@ -911,6 +911,14 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 #introCode.fuera .intro-logo{transform:translate(-38vw,-42vh) scale(.24);opacity:0}
 #introCode .intro-bola{position:absolute;left:50%;top:38%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7a,#e30613 55%,#8f0a20);box-shadow:inset 0 -3px 8px rgba(0,0,0,.25);animation:introBola .8s cubic-bezier(.34,1.4,.64,1) .3s both}
 @keyframes introBola{from{transform:translateY(-120px) scale(.6);opacity:0}60%{opacity:1}to{transform:translateY(46px) scale(1);opacity:1}}
+
+/* Intro curada HD: vectorial nítida, lenta */
+#introCode .intro-logo{font-size:76px;letter-spacing:.01em;animation-duration:1.1s;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+#introCode .intro-logo svg{width:54px;height:54px;top:-26px;right:-36px;animation-delay:.45s;animation-duration:1s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.14))}
+#introCode .intro-bola{width:46px;height:46px;margin-left:-23px;top:34%;background:radial-gradient(circle at 32% 26%,#fff 0,#ffb3a3 12%,#ff5a4a 34%,#e30613 58%,#7d0819 100%);box-shadow:inset -6px -8px 16px rgba(0,0,0,.28),inset 4px 6px 12px rgba(255,255,255,.45),0 14px 30px rgba(227,6,19,.28);animation-duration:1.5s;animation-delay:.55s}
+#introCode .copo{width:6px;height:6px;animation-duration:2.2s}
+#introCode{transition:opacity .7s ease}
+#introCode .intro-logo{transition:transform .8s cubic-bezier(.5,0,.2,1),opacity .8s ease}
 @media (prefers-reduced-motion:reduce){#introCode .intro-logo,#introCode .intro-logo svg,#introCode .copo{animation:fadeIn .2s ease both}}
 @media (prefers-reduced-motion:reduce){#histPanel .hist-sheet,#histPanel .hist-sheet>*{animation:fadeIn .2s ease both}}
 .hist-head{position:relative;text-align:center;padding:0 48px 18px}
@@ -993,7 +1001,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 </head>
 <body>
 <div id="introCode" aria-hidden="true"><span class="copo" style="left:18%;top:32%"></span><span class="copo" style="left:30%;top:24%;animation-delay:.15s"></span><span class="copo" style="left:68%;top:26%;animation-delay:.3s"></span><span class="copo" style="left:80%;top:38%;animation-delay:.1s"></span><span class="intro-bola"></span><div class="intro-logo">CODE<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/><path d="M12 13 Q21 15 22 21 Q14 20 12 14 Z" fill="#106634"/><circle cx="11" cy="10" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="14.5" cy="13.5" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="11" cy="16.5" r="2.6" fill="#e30613" stroke="#fff"/></svg></div></div>
-<script>(function(){var el=document.getElementById("introCode");if(!el)return;if(/[?&](recuento|informe)=/.test(location.search)){el.remove();return;}var t0=Date.now();function fuera(){var espera=Math.max(0,950-(Date.now()-t0));setTimeout(function(){el.classList.add("fuera");setTimeout(function(){el.remove();},500);},espera);}if(document.readyState==="complete")fuera();else window.addEventListener("load",fuera);setTimeout(fuera,2500);})();</script>
+<script>(function(){var el=document.getElementById("introCode");if(!el)return;if(/[?&](recuento|informe)=/.test(location.search)){el.remove();return;}var t0=Date.now();function fuera(){var espera=Math.max(0,2200-(Date.now()-t0));setTimeout(function(){el.classList.add("fuera");setTimeout(function(){el.remove();},500);},espera);}if(document.readyState==="complete")fuera();else window.addEventListener("load",fuera);setTimeout(fuera,3800);})();</script>
 <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
 <div class="chat-flotante" id="chatFlotante">
   <div class="chat-panel">
