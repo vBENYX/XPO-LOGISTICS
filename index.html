@@ -1451,7 +1451,7 @@ function handleNewRecord(rec){
 }
 function commitRecord(rec){
   const hoy=new Date(); const primeraHoy=!data.some(d=>{ const f=new Date(d.iso); return f.getFullYear()===hoy.getFullYear()&&f.getMonth()===hoy.getMonth()&&f.getDate()===hoy.getDate(); });
-  data.push(rec); save(); saveLastReg(); triggerBadgeEffect(rec.estado);
+  var estabaLimpio=data.length===0; data.push(rec); save(); saveLastReg(); if(estabaLimpio&&window.avisarInicioRegistro) avisarInicioRegistro(); triggerBadgeEffect(rec.estado);
   $('matriculaInput').value=''; $('contenidoInput').value=''; $('charCount').textContent='0 / 120'; curMat=''; curEst='';
   document.querySelectorAll('.state').forEach(c=>c.classList.remove('selected'));
   try{ localStorage.removeItem(DRAFT); }catch{} render(); showStep(1); confirmarGuardado(rec.matricula,primeraHoy,rec.estado); updateDupHint();
@@ -3050,6 +3050,14 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   }
 
   /* Historial: quién generó el PDF o compartió el informe web (últimos 5) */
+  window.avisarInicioRegistro=function(){
+    var soyAdmin=false; try{ soyAdmin=!!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){}
+    if(soyAdmin) return;
+    var el=$("operarioInput"), nombre=((el&&el.value)||"").trim();
+    if(!nombre){ try{nombre=(localStorage.getItem("xpo-operario")||"").trim();}catch(e){} }
+    if(!nombre) return;
+    fetch(SB+"/functions/v1/xpo-send-push",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({accion:"inicio-registro",nombre:nombre.slice(0,60)})}).catch(function(){});
+  };
   window.registrarActividad=function(accion){
     var el=$("operarioInput"), nombre=((el&&el.value)||"").trim();
     if(!nombre){ try{nombre=(localStorage.getItem("xpo-operario")||"").trim();}catch(e){} }
