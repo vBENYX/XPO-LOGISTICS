@@ -792,7 +792,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula.expandida .cap-lado{width:35px}
 .cap-historial{transform:translateX(-14px) scale(.35)}
 .cap-historial{position:relative}
-.cap-hist-badge{position:absolute;top:7px;right:4px;width:9px;height:9px;border-radius:50%;background:#FF3B30;border:1.5px solid #fff;opacity:0;transform:scale(.4);transition:opacity .3s var(--spring),transform .3s var(--spring);pointer-events:none}
+.cap-hist-badge{position:absolute;top:4px;right:1px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#FF3B30;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;border:1.5px solid #fff;opacity:0;transform:scale(.4);transition:opacity .3s var(--spring),transform .3s var(--spring);pointer-events:none}
 .cap-historial.con-novedad .cap-hist-badge{opacity:1;transform:none}
 .capsula.expandida .cap-historial{margin-left:2px;transition-delay:.08s}
 @media (max-width:480px){.capsula.expandida{width:156px}.capsula.expandida .cap-lado{width:34px}.capsula.expandida .cap-btn{width:34px}}
@@ -917,7 +917,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .cap-presencia{position:absolute;top:5px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#34C759;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;border:1.5px solid #fff;opacity:0;transform:scale(.4);transition:opacity .3s var(--spring),transform .3s var(--spring);pointer-events:none}
 .cap-persona-ico{position:relative}
 .cap-persona-ico.con-presencia .cap-presencia{opacity:1;transform:none}
-.cap-novedad-punto{position:absolute;top:6px;right:3px;width:10px;height:10px;border-radius:50%;background:#FF3B30;border:1.5px solid #fff;opacity:0;transform:scale(.4);transition:opacity .35s var(--spring),transform .45s var(--spring);pointer-events:none}
+.cap-novedad-punto{position:absolute;top:4px;right:1px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#FF3B30;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;border:1.5px solid #fff;opacity:0;transform:scale(.4);transition:opacity .35s var(--spring),transform .45s var(--spring);pointer-events:none}
 .cap-persona-ico.con-novedad .cap-novedad-punto{opacity:1;transform:none}
 .capsula.expandida .cap-persona-ico.con-novedad .cap-novedad-punto{opacity:0;transform:translateX(34px) scale(.4)}
 @media (prefers-reduced-motion:reduce){.hist-row{animation:none}}
@@ -2986,16 +2986,16 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   async function vigilarActividad(){
     if(document.hidden) return;
     try{
-      var r=await fetch(SB+"/rest/v1/xpo_actividad?select=nombre,accion,created_at&order=id.desc&limit=1",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+      var r=await fetch(SB+"/rest/v1/xpo_actividad?select=nombre,accion,created_at&order=id.desc&limit=5",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
       var filas=await r.json().catch(function(){return null});
       if(!r.ok||!Array.isArray(filas)||!filas.length) return;
       var a=filas[0], ts=a.created_at;
-      if(ts===histUltima) return;
+      var misma=ts===histUltima;
       var esNueva=histUltima!==null&&ts>histUltima;
       histUltima=ts;
-      if(ts>histVisto()){ $("histToggle").classList.add("con-novedad"); $("menuOperario").classList.add("con-novedad"); }
+      var sinVer=filas.filter(function(f){return f.created_at>histVisto();}).length; if(sinVer){ $("histToggle").classList.add("con-novedad"); $("menuOperario").classList.add("con-novedad"); var txt=sinVer>9?"9+":String(sinVer); var hb=$("histToggle").querySelector(".cap-hist-badge"); if(hb) hb.textContent=txt; var pb=$("menuOperario").querySelector(".cap-novedad-punto"); if(pb) pb.textContent=txt; }
       if(esNueva&&$("histPanel").classList.contains("abierto")) abrirHistorial(true);
-      if(esNueva&&!histPrimera&&ts>histVisto()&&!$("histPanel").classList.contains("abierto")){
+      if(!misma&&esNueva&&!histPrimera&&ts>histVisto()&&!$("histPanel").classList.contains("abierto")){
         var nombre=String(a.nombre||"").trim()||"Alguien";
         if(typeof toast==="function") toast(nombre+(a.accion==="pdf"?" generó el PDF":" compartió el informe web"));
       }
