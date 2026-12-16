@@ -2922,11 +2922,11 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   try{ dispId=localStorage.getItem("xpo-dispositivo"); if(!dispId){ dispId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"d"+Date.now()+Math.random().toString(16).slice(2); localStorage.setItem("xpo-dispositivo",dispId); } }catch(e){ dispId="d"+Date.now(); }
   function miNombre(){ var el=$("operarioInput"), n=((el&&el.value)||"").trim(); if(!n){ try{n=(localStorage.getItem("xpo-operario")||"").trim();}catch(e){} } return n; }
   var presenciaAntes=null, presenciaAvisados={};
-  async function presencia(){
+  async function presencia(soloLeer){
     if(document.hidden) return;
     var nombre=miNombre();
     try{
-      if(nombre){
+      if(nombre&&!soloLeer){
         var soyAdminP=false; try{ soyAdminP=!!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){}
         if(!soyAdminP){
           var yaAvisado=false; try{ yaAvisado=!!sessionStorage.getItem("xpo-push-enlinea"); }catch(e){}
@@ -3080,7 +3080,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       rt.channel("xpo-en-directo")
         .on("postgres_changes",{event:"INSERT",schema:"public",table:"xpo_chat_mensajes"},function(){ if(chatActual) cargarMensajesChat(); })
         .on("postgres_changes",{event:"*",schema:"public",table:"xpo_chats"},function(){ if(chatActual) cargarMensajesChat(); else buscarChatInvitado(); })
-        .on("postgres_changes",{event:"*",schema:"public",table:"xpo_presencia"},function(){ presencia(); })
+        .on("postgres_changes",{event:"*",schema:"public",table:"xpo_presencia"},function(){ presencia(true); })
         .on("postgres_changes",{event:"INSERT",schema:"public",table:"xpo_actividad"},function(){ vigilarActividad(); })
         .subscribe();
     }
