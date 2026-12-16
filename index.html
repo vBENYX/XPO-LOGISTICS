@@ -895,6 +895,17 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 #adminPanel .im-head .sub{grid-column:2;grid-row:2;align-self:start;margin:0}
 #adminPanel .im-head .admin-close{grid-column:3;align-self:center;justify-self:end}
 #adminPanel .im-sheet{overflow-y:auto}
+
+/* Intro CODE navideña antes de cargar */
+#introCode{position:fixed;inset:0;z-index:999;background:#fbfbfd;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease}
+#introCode.fuera{opacity:0;pointer-events:none}
+#introCode .intro-logo{position:relative;font-size:64px;font-weight:800;letter-spacing:.02em;color:#1c1c1e;animation:introEntra .7s cubic-bezier(.34,1.3,.64,1) both}
+#introCode .intro-logo svg{position:absolute;top:-22px;right:-30px;width:44px;height:44px;animation:introAcebo .7s cubic-bezier(.34,1.56,.64,1) .25s both}
+#introCode .copo{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(60,60,67,.18);animation:introCae 1.4s ease-in both}
+@keyframes introEntra{from{opacity:0;transform:scale(.86) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes introAcebo{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:none}}
+@keyframes introCae{from{transform:translateY(-30px);opacity:0}30%{opacity:1}to{transform:translateY(90px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#introCode .intro-logo,#introCode .intro-logo svg,#introCode .copo{animation:fadeIn .2s ease both}}
 @media (prefers-reduced-motion:reduce){#histPanel .hist-sheet,#histPanel .hist-sheet>*{animation:fadeIn .2s ease both}}
 .hist-head{position:relative;text-align:center;padding:0 48px 18px}
 .hist-ico{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(180deg,#3a3a3c,#1c1c1e);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px rgba(0,0,0,.16)}
@@ -975,6 +986,8 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 </style>
 </head>
 <body>
+<div id="introCode" aria-hidden="true"><span class="copo" style="left:18%;top:32%"></span><span class="copo" style="left:30%;top:24%;animation-delay:.15s"></span><span class="copo" style="left:68%;top:26%;animation-delay:.3s"></span><span class="copo" style="left:80%;top:38%;animation-delay:.1s"></span><div class="intro-logo">CODE<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/><path d="M12 13 Q21 15 22 21 Q14 20 12 14 Z" fill="#106634"/><circle cx="11" cy="10" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="14.5" cy="13.5" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="11" cy="16.5" r="2.6" fill="#e30613" stroke="#fff"/></svg></div></div>
+<script>(function(){var el=document.getElementById("introCode");if(!el)return;if(/[?&](recuento|informe)=/.test(location.search)){el.remove();return;}var t0=Date.now();function fuera(){var espera=Math.max(0,950-(Date.now()-t0));setTimeout(function(){el.classList.add("fuera");setTimeout(function(){el.remove();},500);},espera);}if(document.readyState==="complete")fuera();else window.addEventListener("load",fuera);setTimeout(fuera,2500);})();</script>
 <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
 <div class="chat-flotante" id="chatFlotante">
   <div class="chat-panel">
