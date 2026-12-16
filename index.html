@@ -3025,13 +3025,16 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     $("chatMsgs").scrollTop=$("chatMsgs").scrollHeight;
     setTimeout(function(){ chatActual=null; chatRol=null; chatUltimoId=0; chatNoLeidos=0; chatCerrando=false; mostrarChat(false); },3000);
   }
+  var chatCargando=false, chatVistoEnviado=0;
   async function cargarMensajesChat(){
-    if(!chatActual) return;
+    if(!chatActual||chatCargando) return;
+    chatCargando=true;
     try{
       var r=await fetch(SB+"/rest/v1/xpo_chat_mensajes?select=id,autor,texto&chat_id=eq."+encodeURIComponent(chatActual.id)+"&id=gt."+chatUltimoId+"&order=id.asc",{headers:chatCab()});
       var filas=await r.json().catch(function(){return null});
       if(!r.ok||!Array.isArray(filas)) return;
       filas.forEach(function(m){
+        if(m.id<=chatUltimoId) return;
         chatUltimoId=Math.max(chatUltimoId,m.id);
         var d=document.createElement("div");
         d.className="chat-msg "+(m.autor===chatRol?"mio":"suyo"); d.textContent=m.texto;
@@ -3047,13 +3050,14 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
         $("chatEscribiendo").style.display=(otroEsc&&Date.now()-new Date(otroEsc).getTime()<4500)?"flex":"none";
         var otroVisto=chatRol==="admin"?chats[0].visto_invitado:chats[0].visto_admin;
         $("chatVisto").style.display=(chatUltimoMio&&otroVisto>=chatUltimoMio)?"block":"none";
-        if($("chatFlotante").classList.contains("abierto")&&chatUltimoId){
+        if($("chatFlotante").classList.contains("abierto")&&chatUltimoId&&chatVistoEnviado!==chatUltimoId){
+          chatVistoEnviado=chatUltimoId;
           var campoV=chatRol==="admin"?"visto_admin":"visto_invitado", cuerpoV={}; cuerpoV[campoV]=chatUltimoId;
           fetch(SB+"/rest/v1/xpo_chats?id=eq."+encodeURIComponent(chatActual.id),{method:"PATCH",headers:Object.assign(chatCab(),{Prefer:"return=minimal"}),body:JSON.stringify(cuerpoV)}).catch(function(){});
         }
         if(chats[0].estado==="finalizado"&&chatActual.estado==="activo"){ chatActual.estado="finalizado"; finChatVisible(); }
       }
-    }catch(e){}
+    }catch(e){}finally{ chatCargando=false; }
   }
   async function buscarChatInvitado(){
     if(chatActual||soyAdminChat()||document.hidden) return;
