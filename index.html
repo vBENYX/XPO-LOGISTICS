@@ -2822,7 +2822,8 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   }
   async function guardarSub(sub){
     var esAdmin=false; try{ esAdmin=!!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){}
-    var fila={endpoint:sub.endpoint,p256dh:abToB64u(sub.getKey("p256dh")),auth:abToB64u(sub.getKey("auth")),instalada:esInstalada,es_admin:esAdmin,dispositivo:(function(){try{var d=localStorage.getItem("xpo-dispositivo");if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"d"+Date.now()+Math.random().toString(16).slice(2);localStorage.setItem("xpo-dispositivo",d);}return d;}catch(e){return null}})()};
+    var nombreOp=""; try{ nombreOp=(localStorage.getItem("xpo-operario")||"").trim(); }catch(e){}
+    var fila={nombre:nombreOp?nombreOp.slice(0,60):null,endpoint:sub.endpoint,p256dh:abToB64u(sub.getKey("p256dh")),auth:abToB64u(sub.getKey("auth")),instalada:esInstalada,es_admin:esAdmin,dispositivo:(function(){try{var d=localStorage.getItem("xpo-dispositivo");if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"d"+Date.now()+Math.random().toString(16).slice(2);localStorage.setItem("xpo-dispositivo",d);}return d;}catch(e){return null}})()};
     var r=await fetch(SB+"/rest/v1/xpo_push_subscriptions?on_conflict=endpoint",{
       method:"POST",
       headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"},
@@ -3149,7 +3150,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     try{
       var r=await fetch(SB+"/functions/v1/xpo-send-push",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({usuario:cred.usuario,contrasena:cred.contrasena,accion:"contar"})});
       var d=await r.json().catch(function(){return{}});
-      if(r.ok&&typeof d.total==="number") $("adminDevices").textContent=d.total===1?"1 con app instalada y avisos":d.total+" con app instalada y avisos";
+      if(r.ok&&typeof d.total==="number") $("adminDevices").textContent=d.total===1?"1 usuario con app instalada y avisos":d.total+" usuarios con app instalada y avisos";
     }catch(e){}
   }
   $("adminPanelBg").addEventListener("click",function(){$("adminPanel").classList.remove("abierto")});
