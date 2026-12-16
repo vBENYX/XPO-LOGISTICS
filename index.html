@@ -869,6 +869,25 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .cerrando-cap .hist-sheet,.cerrando-cap .admin-sheet,.cerrando-cap .card,.cerrando-cap .push-gate-card{animation:capSeCierra .34s cubic-bezier(.5,0,.75,.4) both!important}
 .cerrando-cap .bg{animation:fadeIn .34s ease reverse both}
 @keyframes capSeCierra{to{transform:scale(.16,.10);border-radius:999px;opacity:0}}
+
+/* Administrador ergonómico: compacto, todo al alcance del pulgar */
+#adminPanel .im-sheet{height:auto;max-height:min(86dvh,640px);padding:14px 14px calc(12px + env(safe-area-inset-bottom))}
+#adminPanel .im-head{display:grid;grid-template-columns:40px 1fr 36px;align-items:center;column-gap:10px;text-align:left;padding:0 0 10px}
+#adminPanel .im-avatar{width:40px;height:40px;margin:0;font-size:18px;grid-row:1/3}
+#adminPanel .im-head h3{font-size:17px}
+#adminPanel .im-head .sub{font-size:12px}
+#adminPanel .im-head .admin-close{position:static;grid-row:1/3}
+#adminPanel .im-chat{min-height:84px;padding:12px 2px 8px}
+#adminPanel .im-empty{font-size:13px}
+#adminPanel .im-foot{padding:8px 0 0;border-top:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+#adminPanel .im-compose{border-radius:22px;padding:4px 6px 6px 16px}
+#adminPanel .im-compose input{padding:11px 8px 10px 0}
+#adminPanel .im-composer textarea{min-height:44px;padding:11px 8px 10px 0}
+#adminPanel .im-send{width:40px;height:40px;flex:none}
+#adminPanel .im-count-row{margin-top:6px}
+#adminPanel .im-salir{margin-top:8px;min-height:44px}
+#adminLoginModal .admin-sheet{padding:16px}
+#adminLoginModal .admin-main{min-height:52px}
 @media (prefers-reduced-motion:reduce){#histPanel .hist-sheet,#histPanel .hist-sheet>*{animation:fadeIn .2s ease both}}
 .hist-head{position:relative;text-align:center;padding:0 48px 18px}
 .hist-ico{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(180deg,#3a3a3c,#1c1c1e);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px rgba(0,0,0,.16)}
