@@ -818,6 +818,28 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .presencia-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(180deg,#c7c7cc,#aeaeb2);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;border:2px solid #fff;margin-left:-10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 .presencia-av:first-child{margin-left:0}
 .presencia-nombres{margin-top:10px;font-size:14px;color:var(--t1);line-height:1.4}
+.chat-flotante{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:120;display:none;flex-direction:column;align-items:flex-end;gap:10px}
+.chat-flotante.visible{display:flex}
+.chat-burbuja{width:56px;height:56px;border-radius:50%;border:2px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.22);padding:0;overflow:hidden;background:#000;cursor:pointer;position:relative}
+.chat-burbuja img{width:100%;height:100%;object-fit:cover;display:block}
+.chat-burbuja .chat-badge{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:999px;background:#FF3B30;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;border:2px solid #fff;display:none}
+.chat-panel{width:min(340px,calc(100vw - 32px));height:min(460px,calc(100dvh - 120px));background:#f2f2f7;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden}
+.chat-flotante.abierto .chat-panel{display:flex}
+.chat-cab{background:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:.5px solid rgba(60,60,67,.14)}
+.chat-cab img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.chat-cab-nombre{flex:1;font-size:16px;font-weight:600;color:var(--t1)}
+.chat-cab-sub{font-size:12px;color:var(--t2)}
+.chat-fin{border:0;background:#f2f2f7;color:#D70015;font-size:13px;font-weight:600;border-radius:999px;padding:7px 12px;cursor:pointer}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.chat-msg{max-width:78%;padding:9px 13px;border-radius:20px;font-size:15px;line-height:1.35;word-break:break-word}
+.chat-msg.mio{align-self:flex-end;background:#007AFF;color:#fff;border-bottom-right-radius:6px}
+.chat-msg.suyo{align-self:flex-start;background:#e9e9eb;color:var(--t1);border-bottom-left-radius:6px}
+.chat-fin-msg{align-self:center;font-size:12px;color:var(--t2);background:#e9e9eb;border-radius:999px;padding:5px 12px}
+.chat-caja{background:#fff;padding:10px;display:flex;gap:8px;align-items:center;border-top:.5px solid rgba(60,60,67,.14)}
+.chat-caja input{flex:1;border:1px solid rgba(60,60,67,.22);border-radius:999px;padding:10px 14px;font-size:16px;outline:none;box-shadow:none!important}
+.chat-enviar{width:36px;height:36px;border-radius:50%;border:0;background:#007AFF;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.presencia-nombres button{border:0;background:#f2f2f7;color:#0066CC;font-size:14px;font-weight:600;border-radius:999px;padding:6px 14px;margin:2px;cursor:pointer}
+
 .cap-presencia{position:absolute;top:5px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#34C759;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;border:1.5px solid #fff;opacity:0;transform:scale(.4);transition:opacity .3s var(--spring),transform .3s var(--spring);pointer-events:none}
 .cap-persona-ico{position:relative}
 .cap-persona-ico.con-presencia .cap-presencia{opacity:1;transform:none}
@@ -831,6 +853,15 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 </head>
 <body>
 <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+<div class="chat-flotante" id="chatFlotante">
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-cab"><img src="avatar.png" alt=""><div style="flex:1"><div class="chat-cab-nombre" id="chatNombre">Chat</div><div class="chat-cab-sub" id="chatSub">En línea</div></div><button class="chat-fin" id="chatFinalizar" type="button">Finalizar</button></div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <div class="chat-caja"><input id="chatInput" type="text" placeholder="Mensaje" autocomplete="off"><button class="chat-enviar" id="chatEnviar" type="button" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+  </div>
+  <button class="chat-burbuja" id="chatBurbuja" type="button" aria-label="Chat"><img src="avatar.png" alt=""><span class="chat-badge" id="chatBadge"></span></button>
+</div>
+
 <div class="push-gate" id="pushGate"><div class="push-gate-card">
     <img src="avatar.png" alt="">
     <h3>Activa las notificaciones</h3>
@@ -2923,10 +2954,90 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       if(gente.length){
         caja.style.display="block";
         $("presenciaFila").innerHTML=gente.slice(0,6).map(function(n){ var ini=n.split(/\s+/).slice(0,2).map(function(p){return p.charAt(0).toUpperCase();}).join(""); return '<div class="presencia-av">'+escHtml(ini)+'</div>'; }).join("");
-        $("presenciaNombres").textContent=gente.join(" · ");
+        $("presenciaNombres").innerHTML="";
+        filas.forEach(function(f){ var n=String(f.nombre||"").trim(); if(!n) return;
+          if(n.toLowerCase()===nombre.toLowerCase()){ var sp=document.createElement("span"); sp.textContent=n+" (tú) "; $("presenciaNombres").appendChild(sp); }
+          else { var bt=document.createElement("button"); bt.type="button"; bt.textContent=n; bt.title="Abrir chat"; bt.addEventListener("click",function(){ if(window.abrirChatCon) abrirChatCon(n,f.dispositivo); }); $("presenciaNombres").appendChild(bt); }
+        });
       } else caja.style.display="none";
     }catch(e){}
   }
+
+  /* Chat flotante administrador <-> en línea */
+  var chatActual=null, chatRol=null, chatUltimoId=0, chatNoLeidos=0, chatCerrando=false;
+  function soyAdminChat(){ try{ return !!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){ return false; } }
+  function chatCab(){ return {apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"}; }
+  window.abrirChatCon=async function(nombre,disp){
+    if(!soyAdminChat()||!disp) return;
+    var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"c"+Date.now()+Math.random().toString(16).slice(2);
+    try{
+      var r=await fetch(SB+"/rest/v1/xpo_chats",{method:"POST",headers:Object.assign(chatCab(),{Prefer:"return=minimal"}),body:JSON.stringify({id:id,admin_nombre:(miNombre()||"Administrador").slice(0,60),invitado_nombre:String(nombre).slice(0,60),invitado_disp:disp,estado:"activo"})});
+      if(!r.ok) return;
+    }catch(e){ return; }
+    chatActual={id:id,admin_nombre:miNombre()||"Administrador",invitado_nombre:nombre,estado:"activo"};
+    chatRol="admin"; chatUltimoId=0; chatNoLeidos=0; chatCerrando=false;
+    $("chatMsgs").innerHTML=""; mostrarChat(true);
+  };
+  function mostrarChat(abierto){
+    var f=$("chatFlotante"); if(!chatActual){ f.classList.remove("visible","abierto"); return; }
+    f.classList.add("visible"); f.classList.toggle("abierto",!!abierto);
+    $("chatNombre").textContent=chatRol==="admin"?chatActual.invitado_nombre:chatActual.admin_nombre;
+    $("chatSub").textContent=chatActual.estado==="activo"?"En línea":"Chat finalizado";
+    var b=$("chatBadge"); b.style.display=(!abierto&&chatNoLeidos)?"block":"none"; b.textContent=chatNoLeidos;
+    if(abierto){ chatNoLeidos=0; b.style.display="none"; setTimeout(function(){ var i=$("chatInput"); if(i) i.focus(); },250); }
+  }
+  $("chatBurbuja").addEventListener("click",function(){ mostrarChat(!$("chatFlotante").classList.contains("abierto")); });
+  async function enviarChat(){
+    var i=$("chatInput"), texto=(i.value||"").trim(); if(!texto||!chatActual||chatActual.estado!=="activo") return;
+    i.value="";
+    try{ await fetch(SB+"/rest/v1/xpo_chat_mensajes",{method:"POST",headers:Object.assign(chatCab(),{Prefer:"return=minimal"}),body:JSON.stringify({chat_id:chatActual.id,autor:chatRol,texto:texto.slice(0,500)})}); }catch(e){}
+    cargarMensajesChat();
+  }
+  $("chatEnviar").addEventListener("click",enviarChat);
+  $("chatInput").addEventListener("keydown",function(e){ if(e.key==="Enter") enviarChat(); });
+  $("chatFinalizar").addEventListener("click",async function(){
+    if(!chatActual||chatActual.estado!=="activo") return;
+    chatActual.estado="finalizado"; chatActual.finalizado_por=chatRol;
+    try{ await fetch(SB+"/rest/v1/xpo_chats?id=eq."+encodeURIComponent(chatActual.id),{method:"PATCH",headers:Object.assign(chatCab(),{Prefer:"return=minimal"}),body:JSON.stringify({estado:"finalizado",finalizado_por:chatRol})}); }catch(e){}
+    finChatVisible();
+  });
+  function finChatVisible(){
+    if(chatCerrando) return; chatCerrando=true;
+    mostrarChat(true);
+    var d=document.createElement("div"); d.className="chat-fin-msg"; d.textContent="Chat finalizado"; $("chatMsgs").appendChild(d);
+    $("chatMsgs").scrollTop=$("chatMsgs").scrollHeight;
+    setTimeout(function(){ chatActual=null; chatRol=null; chatUltimoId=0; chatNoLeidos=0; chatCerrando=false; mostrarChat(false); },3000);
+  }
+  async function cargarMensajesChat(){
+    if(!chatActual) return;
+    try{
+      var r=await fetch(SB+"/rest/v1/xpo_chat_mensajes?select=id,autor,texto&chat_id=eq."+encodeURIComponent(chatActual.id)+"&id=gt."+chatUltimoId+"&order=id.asc",{headers:chatCab()});
+      var filas=await r.json().catch(function(){return null});
+      if(!r.ok||!Array.isArray(filas)) return;
+      filas.forEach(function(m){
+        chatUltimoId=Math.max(chatUltimoId,m.id);
+        var d=document.createElement("div");
+        d.className="chat-msg "+(m.autor===chatRol?"mio":"suyo"); d.textContent=m.texto;
+        $("chatMsgs").appendChild(d);
+        if(m.autor!==chatRol&&!$("chatFlotante").classList.contains("abierto")){ chatNoLeidos++; mostrarChat(false); }
+      });
+      if(filas.length) $("chatMsgs").scrollTop=$("chatMsgs").scrollHeight;
+      var rc=await fetch(SB+"/rest/v1/xpo_chats?select=estado,finalizado_por&id=eq."+encodeURIComponent(chatActual.id),{headers:chatCab()});
+      var chats=await rc.json().catch(function(){return null});
+      if(rc.ok&&Array.isArray(chats)&&chats[0]&&chats[0].estado==="finalizado"&&chatActual.estado==="activo"){ chatActual.estado="finalizado"; finChatVisible(); }
+    }catch(e){}
+  }
+  async function buscarChatInvitado(){
+    if(chatActual||soyAdminChat()||document.hidden) return;
+    try{
+      var r=await fetch(SB+"/rest/v1/xpo_chats?select=id,admin_nombre,invitado_nombre,estado&invitado_disp=eq."+encodeURIComponent(dispId)+"&estado=eq.activo&order=creado.desc&limit=1",{headers:chatCab()});
+      var filas=await r.json().catch(function(){return null});
+      if(!r.ok||!Array.isArray(filas)||!filas.length) return;
+      chatActual=filas[0]; chatRol="invitado"; chatUltimoId=0; chatNoLeidos=0; chatCerrando=false;
+      $("chatMsgs").innerHTML=""; mostrarChat(true); cargarMensajesChat();
+    }catch(e){}
+  }
+  setInterval(function(){ if(chatActual) cargarMensajesChat(); else buscarChatInvitado(); },3000);
   presencia();
   setInterval(presencia,30000);
   document.addEventListener("visibilitychange",function(){ if(!document.hidden) presencia(); });
