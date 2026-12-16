@@ -2954,7 +2954,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       }
       var soyAdmin=false; try{ soyAdmin=!!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){}
       if(!soyAdmin){ var b0=$("menuOperario"); if(b0) b0.classList.remove("con-presencia"); var c0=$("presencia"); if(c0) c0.style.display="none"; presenciaAntes=null; return; }
-      var desde=new Date(Date.now()-90000).toISOString();
+      var desde=new Date(Date.now()-60000).toISOString();
       var r=await fetch(SB+"/rest/v1/xpo_presencia?select=nombre,dispositivo&visto=gte."+encodeURIComponent(desde)+"&order=visto.desc",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
       var filas=await r.json().catch(function(){return null});
       if(!r.ok||!Array.isArray(filas)) return;
@@ -3116,7 +3116,14 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   setInterval(function(){ if(chatActual) cargarMensajesChat(); else buscarChatInvitado(); },15000);
   presencia();
   setInterval(presencia,30000);
-  document.addEventListener("visibilitychange",function(){ if(!document.hidden) presencia(); });
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){
+      try{ fetch(SB+"/rest/v1/xpo_presencia?dispositivo=eq."+encodeURIComponent(dispId),{method:"PATCH",keepalive:true,headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({visto:new Date(Date.now()-120000).toISOString()})}).catch(function(){}); }catch(e){}
+    } else {
+      presencia();
+      if(chatActual) cargarMensajesChat(); else buscarChatInvitado();
+    }
+  });
   window._vigilarActividad=vigilarActividad;
   vigilarActividad();
   setInterval(vigilarActividad,60000);
