@@ -592,9 +592,6 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 </style>
 <style>
 /* Administrador y notificaciones push */
-.push-btn{display:block;width:100%;margin:4px 0 10px;padding:13px;border:0;border-radius:14px;background:rgba(118,118,128,.12);color:var(--t1);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-.push-btn:active{opacity:.7}
-.push-btn.activo{color:#248a3d}
 .admin-main{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
 .admin-main:active{background:var(--blue-press)}
 .admin-main:disabled{opacity:.55}
@@ -610,7 +607,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 /* Cápsula de cristal líquido: solo la personita; al tocarla emergen campana y escudo, cada uno actúa directo */
 .hdr-right{position:relative;width:58px;height:46px;flex:none}
 .capsula{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Segoe UI",system-ui,sans-serif;position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:5;overflow:hidden;display:flex;align-items:center;justify-content:center;width:58px;height:46px;padding:0 10px;border-radius:999px;background:rgba(251,251,253,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.13),inset 0 1px 0 rgba(255,255,255,.75),0 4px 16px rgba(0,0,0,.06);color:var(--t1);animation:capRespira 5s ease-in-out infinite;transition:width .65s cubic-bezier(.34,1.10,.64,1),height .65s cubic-bezier(.34,1.10,.64,1),padding .65s cubic-bezier(.34,1.10,.64,1),background .45s ease}
-.capsula.expandida{width:134px;padding:0 8px;background:rgba(251,251,253,.78)}
+.capsula.expandida{padding:0 8px;background:rgba(251,251,253,.78)}
 .capsula::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.28) 50%,transparent 68%);transform:translateX(-120%);animation:capBrillo 7s ease-in-out infinite;pointer-events:none}
 @keyframes capRespira{0%,100%{box-shadow:inset 0 0 0 .5px rgba(60,60,67,.13),inset 0 1px 0 rgba(255,255,255,.75),0 4px 16px rgba(0,0,0,.06)}50%{box-shadow:inset 0 0 0 .5px rgba(60,60,67,.09),inset 0 1px 0 rgba(255,255,255,.85),0 6px 20px rgba(0,0,0,.085)}}
 @keyframes capBrillo{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
@@ -624,7 +621,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .cap-lado{width:0;opacity:0;pointer-events:none}
 .cap-campana{transform:translateX(20px) scale(.35)}
 .cap-llave{transform:translateX(-20px) scale(.35)}
-.capsula.expandida .cap-lado{width:38px;opacity:1;transform:none;pointer-events:auto}
+.capsula.expandida .cap-lado{opacity:1;transform:none;pointer-events:auto}
 .capsula.expandida .cap-campana{margin-right:2px;transition-delay:.05s}
 .capsula.expandida .cap-llave{margin-left:2px;transition-delay:.11s}
 #pushBtn svg{transform-origin:50% 12%;animation:capCampana 9s ease-in-out infinite}
@@ -655,8 +652,8 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula.sueno:not(.expandida) .cap-pack{color:#5856D6}
 @media (min-width:700px){.cap-pack{width:28px;height:28px}}
 @media (max-height:500px) and (orientation:landscape){.cap-pack{width:23px;height:23px;bottom:1px}}
-@media (max-width:480px){.capsula.expandida{width:128px;padding:0 6px}.capsula.expandida .cap-lado{width:36px}}
-@media (max-width:360px){.capsula.expandida{width:122px;padding:0 5px}.capsula.expandida .cap-lado{width:34px}.cap-pack{width:20px;height:20px;bottom:1px}}
+@media (max-width:480px){.capsula.expandida{padding:0 6px}}
+@media (max-width:360px){.capsula.expandida{padding:0 5px}.cap-pack{width:20px;height:20px;bottom:1px}}
 /* Buscando, pensando y celebrando: la misma personita, todo fundido */
 .capsula.pensando:not(.expandida) .cap-puntos,.capsula.celebrando:not(.expandida) .cap-celebra{opacity:1}
 .capsula.pensando:not(.expandida) .cap-puntos circle{animation:capPunto 1.7s ease-in-out infinite}
@@ -671,15 +668,13 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula.celebrando:not(.expandida) .cap-confeti.c4{animation-delay:1.2s}
 @keyframes capConfeti{0%{opacity:0}40%{opacity:.9}100%{opacity:0}}
 .cap-persona-svg{transition:opacity .45s ease,width .65s cubic-bezier(.34,1.10,.64,1),height .65s cubic-bezier(.34,1.10,.64,1)}
-@media (max-height:500px) and (orientation:landscape){.capsula{width:54px;height:42px;padding:0 9px}.capsula.expandida{width:118px;padding:0 7px}.capsula .cap-btn{width:36px;height:42px}.capsula .cap-btn svg{width:23px;height:23px}.capsula.expandida .cap-lado{width:33px}.capsula.expandida .cap-campana{margin-right:1px}.capsula.expandida .cap-llave{margin-left:1px}.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg,.capsula.duplicada:not(.expandida) .cap-persona-svg,.capsula.senala:not(.expandida) .cap-persona-svg,.capsula.navidad:not(.expandida) .cap-persona-svg,.capsula.verano:not(.expandida) .cap-persona-svg,.capsula.primavera:not(.expandida) .cap-persona-svg,.capsula.otono:not(.expandida) .cap-persona-svg,.capsula.invierno:not(.expandida) .cap-persona-svg,.capsula.compartido:not(.expandida) .cap-persona-svg,.capsula.aviso-enviado:not(.expandida) .cap-persona-svg,.capsula.admin-dentro:not(.expandida) .cap-persona-svg,.capsula.sin-conexion:not(.expandida) .cap-persona-svg,.capsula.descanso:not(.expandida) .cap-persona-svg,.capsula.sueno:not(.expandida) .cap-persona-svg{width:28px;height:28px}}
+@media (max-height:500px) and (orientation:landscape){.capsula{width:54px;height:42px;padding:0 9px}.capsula.expandida{padding:0 7px}.capsula .cap-btn{width:36px;height:42px}.capsula .cap-btn svg{width:23px;height:23px}.capsula.expandida .cap-campana{margin-right:1px}.capsula.expandida .cap-llave{margin-left:1px}.capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg,.capsula.duplicada:not(.expandida) .cap-persona-svg,.capsula.senala:not(.expandida) .cap-persona-svg,.capsula.navidad:not(.expandida) .cap-persona-svg,.capsula.verano:not(.expandida) .cap-persona-svg,.capsula.primavera:not(.expandida) .cap-persona-svg,.capsula.otono:not(.expandida) .cap-persona-svg,.capsula.invierno:not(.expandida) .cap-persona-svg,.capsula.compartido:not(.expandida) .cap-persona-svg,.capsula.aviso-enviado:not(.expandida) .cap-persona-svg,.capsula.admin-dentro:not(.expandida) .cap-persona-svg,.capsula.sin-conexion:not(.expandida) .cap-persona-svg,.capsula.descanso:not(.expandida) .cap-persona-svg,.capsula.sueno:not(.expandida) .cap-persona-svg{width:28px;height:28px}}
 /* Tablet y escritorio: la cápsula crece con el resto, mismo diseño y gestos sutiles */
 @media (min-width:700px) and (min-height:501px){
 .hdr-right{width:62px;height:50px}
 .capsula{width:62px;height:50px}
 .capsula .cap-btn{width:40px;height:50px}
 .capsula .cap-btn svg{width:28px;height:28px}
-.capsula.expandida{width:140px}
-.capsula.expandida .cap-lado{width:40px}
 .capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg,.capsula.duplicada:not(.expandida) .cap-persona-svg,.capsula.senala:not(.expandida) .cap-persona-svg,.capsula.navidad:not(.expandida) .cap-persona-svg,.capsula.verano:not(.expandida) .cap-persona-svg,.capsula.primavera:not(.expandida) .cap-persona-svg,.capsula.otono:not(.expandida) .cap-persona-svg,.capsula.invierno:not(.expandida) .cap-persona-svg,.capsula.compartido:not(.expandida) .cap-persona-svg,.capsula.aviso-enviado:not(.expandida) .cap-persona-svg,.capsula.admin-dentro:not(.expandida) .cap-persona-svg,.capsula.sin-conexion:not(.expandida) .cap-persona-svg,.capsula.descanso:not(.expandida) .cap-persona-svg,.capsula.sueno:not(.expandida) .cap-persona-svg{width:32px;height:32px}
 }
 @media (min-width:1024px) and (min-height:501px){
@@ -687,8 +682,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula{width:64px;height:50px}
 .capsula .cap-btn{width:42px;height:50px}
 .capsula .cap-btn svg{width:29px;height:29px}
-.capsula.expandida{width:148px;padding:0 9px}
-.capsula.expandida .cap-lado{width:42px}
+.capsula.expandida{padding:0 9px}
 .capsula.sin-operario:not(.expandida) .cap-persona-svg,.capsula.tecleando:not(.expandida) .cap-persona-svg,.capsula.reloj:not(.expandida) .cap-persona-svg,.capsula.buscando:not(.expandida) .cap-persona-svg,.capsula.pensando:not(.expandida) .cap-persona-svg,.capsula.celebrando:not(.expandida) .cap-persona-svg,.capsula.duplicada:not(.expandida) .cap-persona-svg,.capsula.senala:not(.expandida) .cap-persona-svg,.capsula.navidad:not(.expandida) .cap-persona-svg,.capsula.verano:not(.expandida) .cap-persona-svg,.capsula.primavera:not(.expandida) .cap-persona-svg,.capsula.otono:not(.expandida) .cap-persona-svg,.capsula.invierno:not(.expandida) .cap-persona-svg,.capsula.compartido:not(.expandida) .cap-persona-svg,.capsula.aviso-enviado:not(.expandida) .cap-persona-svg,.capsula.admin-dentro:not(.expandida) .cap-persona-svg,.capsula.sin-conexion:not(.expandida) .cap-persona-svg,.capsula.descanso:not(.expandida) .cap-persona-svg,.capsula.sueno:not(.expandida) .cap-persona-svg{width:33px;height:33px}
 }
 /* Solo cuando el símbolo lo necesita, la cápsula se alarga un poco; nunca tapa el logo */
@@ -860,7 +854,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 <body>
 <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
 <div class="chat-flotante" id="chatFlotante">
-  <div class="chat-panel" id="chatPanel">
+  <div class="chat-panel">
     <div class="chat-cab"><img src="avatar.png" alt=""><div style="flex:1"><div class="chat-cab-nombre" id="chatNombre">Chat</div><div class="chat-cab-sub" id="chatSub">En línea</div></div><button class="chat-fin" id="chatFinalizar" type="button">Finalizar</button></div>
     <div class="chat-msgs" id="chatMsgs"></div><div style="display:flex;flex-direction:column;padding:0 14px 6px"><div class="chat-escribiendo" id="chatEscribiendo"><i></i><i></i><i></i></div><div class="chat-visto" id="chatVisto">Visto</div></div>
     <div class="chat-caja"><input id="chatInput" type="text" placeholder="Mensaje" autocomplete="off"><button class="chat-enviar" id="chatEnviar" type="button" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
@@ -877,7 +871,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
   </div></div>
 
 <div class="app">
-  <div class="h-wrap" id="hWrap"><header class="hdr">
+  <div class="h-wrap"><header class="hdr">
     <div class="brand"><span class="badge-code">CODE<svg class="badge-holly" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/><path d="M12 13 Q21 15 22 21 Q14 20 12 14 Z" fill="#106634"/><circle cx="11" cy="10" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="14.5" cy="13.5" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="11" cy="16.5" r="2.6" fill="#e30613" stroke="#fff"/></svg></span><div class="logo"><b>XP<span class="logo-o">O<svg viewBox="0 0 34 52" aria-hidden="true"><circle cx="17" cy="5" r="3.4" fill="none" stroke="#c9a227" stroke-width="1.6"/><line x1="17" y1="8.4" x2="17" y2="17" stroke="#b4a06e" stroke-width="1.6"/><rect x="10.5" y="17" width="13" height="6.5" rx="1.8" fill="#c9a227"/><line x1="14" y1="17.8" x2="14" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/><line x1="17" y1="17.8" x2="17" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/><line x1="20" y1="17.8" x2="20" y2="22.7" stroke="#a07e1c" stroke-width="1.2"/><defs><radialGradient id="hdr-bola-g" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#ff8a7a"/><stop offset="45%" stop-color="#e30613"/><stop offset="100%" stop-color="#8f0a20"/></radialGradient></defs><ellipse cx="17" cy="37" rx="13.5" ry="13" fill="url(#hdr-bola-g)" stroke="#7d0819" stroke-width="1"/><path d="M4.2 40 Q17 46 29.8 40" fill="none" stroke="#f2c14e" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="42.5" r="1" fill="#ffe9a8"/><circle cx="17" cy="44.2" r="1" fill="#ffe9a8"/><circle cx="24" cy="42.5" r="1" fill="#ffe9a8"/><ellipse cx="11.5" cy="31" rx="3.4" ry="2.2" fill="#ffffff" opacity=".75" transform="rotate(-24 11.5 31)"/><path d="M24.5 29.5 l.9 2.1 2.1.9 -2.1.9 -.9 2.1 -.9 -2.1 -2.1 -.9 2.1 -.9 Z" fill="#ffe9a8"/></svg></span></b><i>LOGISTICS</i></div></div>
     <div class="hdr-right">
       <input type="hidden" id="operarioInput"/>
@@ -888,14 +882,14 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
     </div>
   </header></div>
 
-  <div class="sum-capsule" id="sumCapsule" aria-hidden="true">
+  <div class="sum-capsule" aria-hidden="true">
     <span class="sum-cap" data-k="CARGADA">Cargadas <b id="scCargadas">0</b></span>
     <span class="sum-cap" data-k="VACÍA">Vacías <b id="scVacias">0</b></span>
     <span class="sum-cap" data-k="AVERIADA">Averiadas <b id="scAveriadas">0</b></span>
     <span class="sum-cap" data-k="TOTAL">Total <b id="scTotal">0</b></span>
   </div>
 
-  <section class="sheet" id="flowCard">
+  <section class="sheet">
     <div class="sheet-head"><div class="sheet-title" id="flowTitle"><span class="st-cur">Matrícula</span></div></div>
     <div class="screens">
       <div class="screen active" id="s1">
@@ -1961,7 +1955,6 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   border:0;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;
   box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .inf-live{text-align:center;color:#86868b;font-size:11px;margin-top:10px}
-.inf-live .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34c759;margin-right:5px}
 .inf-msg{text-align:center;color:#6e6e73;font-size:15px;padding:40px 16px;line-height:1.5}
 
 .inf-trow.entra{animation:inf-entra .55s cubic-bezier(.32,.72,0,1) both}
