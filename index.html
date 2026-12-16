@@ -2885,11 +2885,11 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     if(d.toDateString()===ayer.toDateString()) return "Ayer "+hora;
     return d.toLocaleDateString("es-ES",{day:"numeric",month:"short"})+" "+hora;
   }
-  async function abrirHistorial(){
+  async function abrirHistorial(silencioso){
     $("histPanel").classList.add("abierto");
-    $("histList").innerHTML='<p class="hist-empty">Cargando…</p>';
+    if(!silencioso) $("histList").innerHTML='<p class="hist-empty">Cargando…</p>';
     try{
-      var r=await fetch(SB+"/rest/v1/xpo_actividad?select=nombre,accion,created_at&order=created_at.desc&limit=5",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+      var r=await fetch(SB+"/rest/v1/xpo_actividad?select=nombre,accion,created_at&order=id.desc&limit=5",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
       var filas=await r.json().catch(function(){return null});
       if(!r.ok||!Array.isArray(filas)) throw new Error();
       var d={actividad:filas};
@@ -2913,7 +2913,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   async function vigilarActividad(){
     if(document.hidden) return;
     try{
-      var r=await fetch(SB+"/rest/v1/xpo_actividad?select=nombre,accion,created_at&order=created_at.desc&limit=1",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+      var r=await fetch(SB+"/rest/v1/xpo_actividad?select=nombre,accion,created_at&order=id.desc&limit=1",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
       var filas=await r.json().catch(function(){return null});
       if(!r.ok||!Array.isArray(filas)||!filas.length) return;
       var a=filas[0], ts=a.created_at;
@@ -2921,6 +2921,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       var esNueva=histUltima!==null&&ts>histUltima;
       histUltima=ts;
       if(ts>histVisto()) $("histToggle").classList.add("con-novedad");
+      if(esNueva&&$("histPanel").classList.contains("abierto")) abrirHistorial(true);
       if(esNueva&&!histPrimera&&ts>histVisto()&&!$("histPanel").classList.contains("abierto")){
         var nombre=String(a.nombre||"").trim()||"Alguien";
         if(typeof toast==="function") toast(nombre+(a.accion==="pdf"?" generó el PDF":" compartió el informe web"));
