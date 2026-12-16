@@ -2969,6 +2969,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   function chatCab(){ return {apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"}; }
   window.abrirChatCon=async function(nombre,disp){
     if(!soyAdminChat()||!disp) return;
+    $("histPanel").classList.remove("abierto");
     var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"c"+Date.now()+Math.random().toString(16).slice(2);
     try{
       var r=await fetch(SB+"/rest/v1/xpo_chats",{method:"POST",headers:Object.assign(chatCab(),{Prefer:"return=minimal"}),body:JSON.stringify({id:id,admin_nombre:(miNombre()||"Administrador").slice(0,60),invitado_nombre:String(nombre).slice(0,60),invitado_disp:disp,estado:"activo"})});
