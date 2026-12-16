@@ -3445,7 +3445,6 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
 window.cerrarCapsula=function(id,clase){ var el=document.getElementById(id); if(!el||!el.classList.contains(clase)) return; el.classList.add("cerrando-cap"); setTimeout(function(){ el.classList.remove(clase); el.classList.remove("cerrando-cap"); },330); };
 </script>
 
-<script>(function(){var hecho=false;function cascabel(){if(hecho)return;hecho=true;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var ctx=new C(),t=ctx.currentTime;[2093,2637,3136].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.06,t+i*.09+.015);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.7);o.connect(g);g.connect(ctx.destination);o.start(t+i*.09);o.stop(t+i*.09+.75);});}catch(e){}}window.addEventListener("pointerdown",function(){if(Date.now()<window._introHasta)cascabel();},{once:false});window._introHasta=Date.now()+12000;})();</script>
 </body>
 </html>
 
