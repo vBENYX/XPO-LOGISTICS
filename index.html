@@ -2882,7 +2882,8 @@ body.inf-mode{background:#ffffff}
     var esAdmin=false; try{ esAdmin=!!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){}
     var nombreOp=""; try{ nombreOp=(localStorage.getItem("xpo-operario")||"").trim(); }catch(e){}
     if(!nombreOp){ var elOp=$("operarioInput"); nombreOp=((elOp&&elOp.value)||"").trim(); }
-    var fila={nombre:nombreOp?nombreOp.slice(0,60):null,endpoint:sub.endpoint,p256dh:abToB64u(sub.getKey("p256dh")),auth:abToB64u(sub.getKey("auth")),instalada:esInstalada,es_admin:esAdmin,dispositivo:(function(){try{var d=localStorage.getItem("xpo-dispositivo");if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"d"+Date.now()+Math.random().toString(16).slice(2);localStorage.setItem("xpo-dispositivo",d);}return d;}catch(e){return null}})()};
+    var fila={endpoint:sub.endpoint,p256dh:abToB64u(sub.getKey("p256dh")),auth:abToB64u(sub.getKey("auth")),instalada:esInstalada,es_admin:esAdmin,dispositivo:(function(){try{var d=localStorage.getItem("xpo-dispositivo");if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"d"+Date.now()+Math.random().toString(16).slice(2);localStorage.setItem("xpo-dispositivo",d);}return d;}catch(e){return null}})()};
+    if(nombreOp) fila.nombre=nombreOp.slice(0,60);
     var r=await fetch(SB+"/rest/v1/xpo_push_subscriptions?on_conflict=endpoint",{
       method:"POST",
       headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"},
@@ -3121,6 +3122,12 @@ body.inf-mode{background:#ffffff}
           }
         }
         await fetch(SB+"/rest/v1/xpo_presencia",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({dispositivo:dispId,nombre:nombre.slice(0,60),visto:new Date().toISOString()})});
+        /* Regla: el nombre de operario manda en el registro de avisos */
+        var nombreSync=null; try{ nombreSync=sessionStorage.getItem("xpo-nombre-sync"); }catch(e){}
+        if(nombreSync!==nombre){
+          try{ sessionStorage.setItem("xpo-nombre-sync",nombre); }catch(e){}
+          fetch(SB+"/rest/v1/xpo_push_subscriptions?dispositivo=eq."+encodeURIComponent(dispId),{method:"PATCH",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({nombre:nombre.slice(0,60)})}).catch(function(){});
+        }
       }
       var soyAdmin=false; try{ soyAdmin=!!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){}
       if(!soyAdmin){ histResumenDatos.enlinea=null; pintarResumenHist(); var cap0=$("capsula"); if(cap0) cap0.classList.remove("con-enlinea"); var b0=$("menuOperario"); if(b0) b0.classList.remove("con-presencia"); var c0=$("presencia"); if(c0) c0.style.display="none"; presenciaAntes=null; return; }
