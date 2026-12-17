@@ -904,6 +904,15 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .presencia-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(180deg,#c7c7cc,#aeaeb2);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;border:2px solid #fff;margin-left:-10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 .presencia-av:first-child{margin-left:0}
 .presencia-nombres{margin-top:10px;font-size:14px;color:var(--t1);line-height:1.4}
+#histPanel .usuarios-app{text-align:left}
+#histPanel .usuarios-app .presencia-tit{text-align:center}
+#histPanel .usuarios-lista{background:rgba(255,255,255,.72);border-radius:16px}
+#histPanel .usuarios-lista .hist-row{grid-template-columns:40px 1fr auto;min-height:52px;padding:7px 12px}
+#histPanel .usuarios-lista .hist-avatar{width:34px;height:34px;font-size:13px}
+#histPanel .usuarios-lista .hist-name{font-size:15px}
+#histPanel .usuarios-lista .hist-what{font-size:12px}
+.usuario-estado{font-size:12px;font-weight:600;color:var(--t3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.usuario-estado.enlinea{color:#248a3d}
 .chat-flotante{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:120;display:none;flex-direction:column;align-items:flex-end;gap:10px}
 .chat-flotante.visible{display:flex}
 .chat-burbuja{width:56px;height:56px;border-radius:50%;border:0;box-shadow:0 8px 24px rgba(0,0,0,.22);padding:0;background:none;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;transition:transform .35s cubic-bezier(.34,1.4,.64,1)}
@@ -1092,6 +1101,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
       </div>
       <div class="presencia" id="ayudaChats" style="display:none"><div class="presencia-tit">Ayuda de instalación</div><div class="presencia-nombres" id="ayudaChatsNombres"></div></div>
       <div class="presencia" id="presencia" style="display:none"><div class="presencia-tit">En línea ahora</div><div class="presencia-fila" id="presenciaFila"></div><div class="presencia-nombres" id="presenciaNombres"></div></div>
+      <div class="presencia usuarios-app" id="usuariosApp" style="display:none"><div class="presencia-tit">Usuarios con la app</div><div class="hist-list usuarios-lista" id="usuariosLista"></div></div>
       <div class="hist-list" id="histList"><p class="hist-empty">Cargando…</p></div>
       <p class="hist-foot">Se muestran los últimos 5 registros</p>
     </div></div>
@@ -2914,8 +2924,50 @@ body.inf-mode{background:#ffffff}
     if(d.toDateString()===ayer.toDateString()) return "Ayer "+hora;
     return d.toLocaleDateString("es-ES",{day:"numeric",month:"short"})+" "+hora;
   }
+  /* Usuarios con la app instalada y avisos: solo administrador.
+     Los nombres salen del servidor tras validar sus credenciales. */
+  function haceCuanto(iso){
+    var s=Math.max(0,(Date.now()-new Date(iso).getTime())/1000);
+    if(s<=75) return "En línea";
+    if(s<3600) return "Hace "+Math.max(1,Math.round(s/60))+" min";
+    if(s<86400) return "Hace "+Math.round(s/3600)+" h";
+    return "Hace "+Math.round(s/86400)+" d";
+  }
+  async function cargarUsuariosApp(){
+    var caja=$("usuariosApp"); if(!caja) return;
+    var cred; try{ cred=JSON.parse(localStorage.getItem(SESION)||"null"); }catch(e){}
+    if(!cred||!cred.usuario||!cred.contrasena){ caja.style.display="none"; $("usuariosLista").innerHTML=""; return; }
+    try{
+      var cab={apikey:KEY,Authorization:"Bearer "+KEY};
+      var res=await Promise.all([
+        fetch(SB+"/functions/v1/xpo-send-push",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},cab),body:JSON.stringify({usuario:cred.usuario,contrasena:cred.contrasena,accion:"contar"})}),
+        fetch(SB+"/rest/v1/xpo_presencia?select=nombre,dispositivo,visto&order=visto.desc&limit=100",{headers:cab})
+      ]);
+      var d=await res[0].json().catch(function(){return{}});
+      if(!res[0].ok||!Array.isArray(d.usuarios)){ caja.style.display="none"; return; }
+      var pres=await res[1].json().catch(function(){return[]});
+      if(!Array.isArray(pres)) pres=[];
+      var porDisp={}, porNombre={};
+      pres.forEach(function(p){
+        if(p.dispositivo&&!porDisp[p.dispositivo]) porDisp[p.dispositivo]=p.visto;
+        var n=String(p.nombre||"").trim().toLowerCase();
+        if(n&&!porNombre[n]) porNombre[n]=p.visto;
+      });
+      if(!d.usuarios.length){ caja.style.display="none"; return; }
+      $("usuariosLista").innerHTML=d.usuarios.map(function(u){
+        var nombre=String(u.nombre||"").trim()||"Sin nombre";
+        var ini=nombre.split(/\s+/).slice(0,2).map(function(p){return p.charAt(0).toUpperCase();}).join("");
+        var visto=(u.dispositivo&&(porDisp[u.dispositivo]||porDisp[u.dispositivo+"-admin"]))||porNombre[nombre.toLowerCase()]||null;
+        var estado=visto?haceCuanto(visto):"—";
+        var sub="Instalada · Avisos activos"+(u.es_admin?" · Administrador":"");
+        return '<div class="hist-row"><div class="hist-avatar">'+escHtml(ini)+'</div><div class="hist-main"><div class="hist-name">'+escHtml(nombre)+'</div><div class="hist-what">'+sub+'</div></div><div class="usuario-estado'+(estado==="En línea"?" enlinea":"")+'">'+escHtml(estado)+'</div></div>';
+      }).join("");
+      caja.style.display="block";
+    }catch(e){ caja.style.display="none"; }
+  }
   async function abrirHistorial(silencioso){
     $("histPanel").classList.add("abierto");
+    cargarUsuariosApp();
     if(!silencioso) $("histList").innerHTML='<p class="hist-empty">Cargando…</p>';
     try{
       var r=await fetch(SB+"/rest/v1/xpo_actividad?select=nombre,accion,created_at&order=id.desc&limit=5",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
@@ -3291,7 +3343,7 @@ body.inf-mode{background:#ffffff}
     }catch(e){ msg.className="admin-msg err"; msg.textContent="No se pudo comprobar. "+e.message; }
   });
   $("adminSalir").addEventListener("click",function(){
-    try{localStorage.removeItem(SESION);sessionStorage.removeItem(SESION);}catch(e){} $("adminPass").value=""; $("pushMensaje").value=""; $("pushTitulo").value=""; $("pushCount").textContent="0 / 300"; $("imDelivered").textContent=""; cerrarCapsula("adminPanel","abierto"); burbuja(); mostrar();
+    try{localStorage.removeItem(SESION);sessionStorage.removeItem(SESION);}catch(e){} var ua=$("usuariosApp"); if(ua){ua.style.display="none";$("usuariosLista").innerHTML="";} $("adminPass").value=""; $("pushMensaje").value=""; $("pushTitulo").value=""; $("pushCount").textContent="0 / 300"; $("imDelivered").textContent=""; cerrarCapsula("adminPanel","abierto"); burbuja(); mostrar();
   });
   $("pushEnviar").addEventListener("click",async function(){
     var msg=$("adminPanelMsg"), btn=$("pushEnviar");
