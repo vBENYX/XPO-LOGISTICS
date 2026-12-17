@@ -3003,7 +3003,14 @@ body.inf-mode{background:#ffffff}
         fetch(SB+"/rest/v1/xpo_presencia?select=nombre,dispositivo,visto&order=visto.desc&limit=100",{headers:cab})
       ]);
       var d=await res[0].json().catch(function(){return{}});
-      if(!res[0].ok||!Array.isArray(d.usuarios)){ caja.style.display="none"; usuariosAppDatos=[]; cerrarVerTodos(); histResumenDatos.usuarios=null; pintarResumenHist(); return; }
+      if(!res[0].ok||!Array.isArray(d.usuarios)){
+        /* Respaldo directo si el servidor falla: misma lista, solo nombres */
+        var rs=await fetch(SB+"/rest/v1/xpo_push_subscriptions?select=nombre,instalada,es_admin,dispositivo&instalada=eq.true",{headers:cab});
+        var filas=rs.ok?await rs.json().catch(function(){return[]}):[];
+        if(!Array.isArray(filas)||!filas.length){ caja.style.display="none"; usuariosAppDatos=[]; cerrarVerTodos(); histResumenDatos.usuarios=null; pintarResumenHist(); return; }
+        var vistos={}; d={usuarios:[]};
+        filas.forEach(function(f){ var n=String(f.nombre||"").trim(); var cl=n?n.toLowerCase():"d:"+String(f.dispositivo||""); if(vistos[cl]){ vistos[cl].es_admin=vistos[cl].es_admin||!!f.es_admin; return; } var u={nombre:n||"Sin nombre",es_admin:!!f.es_admin,dispositivo:f.dispositivo||null,ultima_entrada:null}; vistos[cl]=u; d.usuarios.push(u); });
+      }
       var pres=await res[1].json().catch(function(){return[]});
       if(!Array.isArray(pres)) pres=[];
       var porDisp={}, porNombre={};
