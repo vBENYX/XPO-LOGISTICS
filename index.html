@@ -615,16 +615,16 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 #histPanel .ver-todos-btn:active{opacity:.55}
 #histPanel button.hist-mas{display:block;width:100%;border:0;background:none;font:inherit;color:#0066CC;font-weight:600;cursor:pointer}
 #histPanel button.hist-mas:active{opacity:.55}
-#usuariosTodos,#actividadTodos{display:none;text-align:left}
-#histPanel.ver-todos .hist-sheet>*:not(#usuariosTodos),#histPanel.ver-actividad .hist-sheet>*:not(#actividadTodos){display:none !important}
-#histPanel.ver-todos #usuariosTodos,#histPanel.ver-actividad #actividadTodos{display:block;animation:histContenido .38s cubic-bezier(.32,.72,0,1) both}
-#usuariosTodos .ut-head,#actividadTodos .ut-head{display:flex;align-items:center;gap:8px;padding:0 2px 9px}
-#usuariosTodos .ut-atras,#actividadTodos .ut-atras{display:flex;align-items:center;gap:1px;border:0;background:none;padding:4px 2px 4px 0;font:inherit;font-size:15px;font-weight:500;color:#0066CC;cursor:pointer;flex:none}
-#usuariosTodos .ut-atras:active,#actividadTodos .ut-atras:active{opacity:.55}
-#usuariosTodos .ut-tit,#actividadTodos .ut-tit{flex:1;text-align:center;font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--t1)}
-#usuariosTodos .ut-head .hist-count,#actividadTodos .ut-head .hist-count{flex:none}
-#usuariosTodos .ut-lista,#actividadTodos .ut-lista{max-height:calc(100dvh - env(safe-area-inset-top) - 190px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:rgba(255,255,255,.72);border:.5px solid rgba(60,60,67,.10);border-radius:16px;padding:4px 11px}
-@media (prefers-reduced-motion:reduce){#histPanel.ver-todos #usuariosTodos,#histPanel.ver-actividad #actividadTodos{animation:none}}
+#usuariosTodos{display:none;text-align:left}
+#histPanel.ver-todos .hist-sheet>*:not(#usuariosTodos){display:none !important}
+#histPanel.ver-todos #usuariosTodos{display:block;animation:histContenido .38s cubic-bezier(.32,.72,0,1) both}
+#usuariosTodos .ut-head{display:flex;align-items:center;gap:8px;padding:0 2px 9px}
+#usuariosTodos .ut-atras{display:flex;align-items:center;gap:1px;border:0;background:none;padding:4px 2px 4px 0;font:inherit;font-size:15px;font-weight:500;color:#0066CC;cursor:pointer;flex:none}
+#usuariosTodos .ut-atras:active{opacity:.55}
+#usuariosTodos .ut-tit{flex:1;text-align:center;font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--t1)}
+#usuariosTodos .ut-head .hist-count{flex:none}
+#usuariosTodos .ut-lista{max-height:calc(100dvh - env(safe-area-inset-top) - 190px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:rgba(255,255,255,.72);border:.5px solid rgba(60,60,67,.10);border-radius:16px;padding:4px 11px}
+@media (prefers-reduced-motion:reduce){#histPanel.ver-todos #usuariosTodos{animation:none}}
 </style>
 <style>
 /* Administrador y notificaciones push */
@@ -1133,9 +1133,8 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
       <div class="presencia hist-sec" id="ayudaChats" style="display:none"><div class="presencia-tit"><span>Ayuda de instalación</span><span class="hist-count" id="ayudaCount"></span></div><div class="presencia-nombres" id="ayudaChatsNombres"></div></div>
       <div class="presencia hist-sec" id="presencia" style="display:none"><div class="presencia-tit"><span>En línea ahora</span><span class="hist-count" id="presenciaCount"></span></div><div class="presencia-fila" id="presenciaFila"></div></div>
       <div class="presencia hist-sec usuarios-app" id="usuariosApp" style="display:none"><div class="presencia-tit"><span>Usuarios con la app</span><span class="hist-tit-der"><button class="ver-todos-btn" id="usuariosVerTodos" type="button" style="display:none">Ver todos</button><span class="hist-count" id="usuariosCount"></span></span></div><div class="hist-list usuarios-lista" id="usuariosLista"></div></div>
-      <div class="hist-sec hist-sec-act"><div class="presencia-tit"><span>Actividad reciente</span><span class="hist-tit-der"><button class="ver-todos-btn" id="actividadVerTodos" type="button" style="display:none">Ver todos</button><span class="hist-count" id="actividadCount"></span></span></div><div class="hist-list" id="histList"><p class="hist-empty">Cargando…</p></div></div>
+      <div class="hist-sec hist-sec-act"><div class="presencia-tit"><span>Actividad reciente</span><span class="hist-count" id="actividadCount"></span></div><div class="hist-list" id="histList"><p class="hist-empty">Cargando…</p></div></div>
       <div id="usuariosTodos"><div class="ut-head"><button class="ut-atras" id="usuariosAtras" type="button" aria-label="Volver a Última actividad"><svg width="11" height="18" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2L2.5 9 9 16"/></svg><span>Atrás</span></button><div class="ut-tit">Usuarios con la app</div><span class="hist-count" id="usuariosTodosCount"></span></div><div class="hist-list ut-lista" id="usuariosTodosLista"></div></div>
-    <div id="actividadTodos"><div class="ut-head"><button class="ut-atras" id="actividadAtras" type="button" aria-label="Volver a Última actividad"><svg width="11" height="18" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2L2.5 9 9 16"/></svg><span>Atrás</span></button><div class="ut-tit">Actividad reciente</div><span class="hist-count" id="actividadTodosCount"></span></div><div class="hist-list ut-lista" id="actividadTodosLista"></div></div>
     </div></div>
   <div class="last-wrap" style="text-align:center"><button class="btn-last" id="lastInforme" style="display:none">Ver último informe compartido</button></div>
 
@@ -2983,7 +2982,7 @@ body.inf-mode{background:#ffffff}
     return '<div class="hist-row"><div class="hist-avatar">'+escHtml(ini)+'</div><div class="hist-main"><div class="hist-name">'+escHtml(u.nombre)+'</div><div class="hist-what">'+sub+'</div></div><div class="usuario-estado'+(u.estado==="En línea"?" enlinea":"")+'">'+escHtml(u.estado)+'</div></div>';
   }
   function cerrarVerTodos(){
-    var panel=$("histPanel"); if(panel){ panel.classList.remove("ver-todos"); panel.classList.remove("ver-actividad"); }
+    var panel=$("histPanel"); if(panel){ panel.classList.remove("ver-todos"); }
     var lista=$("usuariosTodosLista"); if(lista) lista.innerHTML="";
   }
   function abrirVerTodos(){
@@ -3043,7 +3042,6 @@ body.inf-mode{background:#ffffff}
       caja.style.display="block";
     }catch(e){ caja.style.display="none"; usuariosAppDatos=[]; cerrarVerTodos(); histResumenDatos.usuarios=null; pintarResumenHist(); }
   }
-  var actividadDatos=[];
   function filaActividad(a){
     var nombre=String(a.nombre||"").trim()||"Sin nombre";
     var ini=nombre.split(/\s+/).slice(0,2).map(function(x){return x.charAt(0).toUpperCase();}).join("");
@@ -3052,12 +3050,6 @@ body.inf-mode{background:#ffffff}
       ? '<span class="hist-badge pdf"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/></svg></span>'
       : '<span class="hist-badge informe"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v7h14v-7"/></svg></span>';
     return '<div class="hist-row"><div class="hist-avatar">'+escHtml(ini)+badge+'</div><div class="hist-main"><div class="hist-name">'+escHtml(nombre)+'</div><div class="hist-what">'+que+'</div></div><div class="hist-when">'+escHtml(cuando(a.created_at))+'</div></div>';
-  }
-  function abrirActividadTodos(){
-    if(!actividadDatos.length) return;
-    $("actividadTodosCount").textContent=actividadDatos.length;
-    $("actividadTodosLista").innerHTML=actividadDatos.map(filaActividad).join("");
-    $("histPanel").classList.add("ver-actividad");
   }
   async function abrirHistorial(silencioso){
     cerrarVerTodos();
@@ -3069,14 +3061,10 @@ body.inf-mode{background:#ffffff}
       var filas=await r.json().catch(function(){return null});
       if(!r.ok||!Array.isArray(filas)) throw new Error();
       var d={actividad:filas};
-      $("actividadCount").textContent=d.actividad.length||"";
+      $("actividadCount").textContent=Math.min(d.actividad.length,5)||"";
       histResumenDatos.ultima=d.actividad.length?d.actividad[0].created_at:null; pintarResumenHist();
-      actividadDatos=d.actividad;
-      $("actividadVerTodos").style.display=d.actividad.length?"":"none";
       if(!d.actividad.length){ $("histList").innerHTML='<p class="hist-empty">Todavía no hay actividad registrada.</p>'; return; }
-      $("histList").innerHTML=d.actividad.slice(0,5).map(filaActividad).join("")
-        +(d.actividad.length>5?'<button class="hist-mas" id="actividadMas" type="button">+'+(d.actividad.length-5)+' más · Ver todos</button>':"");
-      var am=$("actividadMas"); if(am) am.addEventListener("click",abrirActividadTodos);
+      $("histList").innerHTML=d.actividad.slice(0,5).map(filaActividad).join("");
     }catch(e){ $("histList").innerHTML='<p class="hist-empty">No se pudo cargar la actividad.</p>'; }
   }
   function escHtml(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -3390,8 +3378,6 @@ body.inf-mode{background:#ffffff}
   $("histToggle").addEventListener("click",function(){ histMarcarVisto(); abrirHistorial(); buscarChatsAyuda(); });
   $("histCerrar").addEventListener("click",function(){cerrarVerTodos();cerrarCapsula("histPanel","abierto")});
   $("usuariosVerTodos").addEventListener("click",abrirVerTodos);
-  $("actividadVerTodos").addEventListener("click",abrirActividadTodos);
-  $("actividadAtras").addEventListener("click",cerrarVerTodos);
   $("usuariosAtras").addEventListener("click",cerrarVerTodos);
   $("histPanelBg").addEventListener("click",function(){cerrarVerTodos();cerrarCapsula("histPanel","abierto")});
   async function contarDispositivos(){
