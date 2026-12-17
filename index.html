@@ -2941,7 +2941,7 @@ body.inf-mode{background:#ffffff}
     var el=$("operarioInput"), nombre=((el&&el.value)||"").trim();
     if(!nombre){ try{nombre=(localStorage.getItem("xpo-operario")||"").trim();}catch(e){} }
     if(!nombre) return;
-    fetch(SB+"/functions/v1/xpo-send-push",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({accion:"inicio-registro",nombre:nombre.slice(0,60)})}).catch(function(){});
+    fetch(SB+"/functions/v1/avisos-push",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({accion:"inicio-registro",nombre:nombre.slice(0,60)})}).catch(function(){});
   };
   window.registrarActividad=function(accion){
     var el=$("operarioInput"), nombre=((el&&el.value)||"").trim();
@@ -3001,7 +3001,7 @@ body.inf-mode{background:#ffffff}
     try{
       var cab={apikey:KEY,Authorization:"Bearer "+KEY};
       var res=await Promise.all([
-        fetch(SB+"/functions/v1/xpo-send-push",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},cab),body:JSON.stringify({usuario:cred.usuario,contrasena:cred.contrasena,accion:"contar"})}),
+        fetch(SB+"/functions/v1/avisos-push",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},cab),body:JSON.stringify({usuario:cred.usuario,contrasena:cred.contrasena,accion:"contar"})}),
         fetch(SB+"/rest/v1/xpo_presencia?select=nombre,dispositivo,visto&order=visto.desc&limit=100",{headers:cab})
       ]);
       var d=await res[0].json().catch(function(){return{}});
@@ -3119,7 +3119,7 @@ body.inf-mode{background:#ffffff}
           var yaAvisado=false; try{ yaAvisado=!!sessionStorage.getItem("xpo-push-enlinea"); }catch(e){}
           if(!yaAvisado){
             try{ sessionStorage.setItem("xpo-push-enlinea","1"); }catch(e){}
-            fetch(SB+"/functions/v1/xpo-send-push",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({accion:"en-linea",nombre:nombre.slice(0,60)})}).catch(function(){});
+            fetch(SB+"/functions/v1/avisos-push",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({accion:"en-linea",nombre:nombre.slice(0,60)})}).catch(function(){});
           }
         }
         await fetch(SB+"/rest/v1/xpo_presencia",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({dispositivo:dispId,nombre:nombre.slice(0,60),visto:new Date().toISOString()})});
@@ -3231,7 +3231,7 @@ body.inf-mode{background:#ffffff}
     var burbuja=pintarMsg(chatRol,texto.slice(0,500),Date.now(),true);
     try{ await fetch(SB+"/rest/v1/xpo_chat_mensajes",{method:"POST",headers:Object.assign(chatCab(),{Prefer:"return=minimal"}),body:JSON.stringify({chat_id:chatActual.id,autor:chatRol,texto:texto.slice(0,500)})}); }catch(e){}
     burbuja.remove();
-    fetch(SB+"/functions/v1/xpo-send-push",{method:"POST",headers:chatCab(),body:JSON.stringify({accion:"chat-push",destino:chatRol==="admin"?chatActual.invitado_disp:"admin",nombre:(chatRol==="admin"?chatActual.admin_nombre:chatActual.invitado_nombre),texto:texto.slice(0,180)})}).catch(function(){});
+    fetch(SB+"/functions/v1/avisos-push",{method:"POST",headers:chatCab(),body:JSON.stringify({accion:"chat-push",destino:chatRol==="admin"?chatActual.invitado_disp:"admin",nombre:(chatRol==="admin"?chatActual.admin_nombre:chatActual.invitado_nombre),texto:texto.slice(0,180)})}).catch(function(){});
     cargarMensajesChat();
   }
   $("chatEnviar").addEventListener("click",enviarChat);
@@ -3396,7 +3396,7 @@ body.inf-mode{background:#ffffff}
     var cred; try{ cred=JSON.parse(localStorage.getItem(SESION)||"null"); }catch(e){}
     if(!cred) return;
     try{
-      var r=await fetch(SB+"/functions/v1/xpo-send-push",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({usuario:cred.usuario,contrasena:cred.contrasena,accion:"contar"})});
+      var r=await fetch(SB+"/functions/v1/avisos-push",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({usuario:cred.usuario,contrasena:cred.contrasena,accion:"contar"})});
       var d=await r.json().catch(function(){return{}});
       if(r.ok&&typeof d.total==="number") $("adminDevices").textContent=d.total===1?"1 usuario con app instalada y avisos":d.total+" usuarios con app instalada y avisos";
     }catch(e){}
@@ -3429,7 +3429,7 @@ body.inf-mode{background:#ffffff}
     msg.className="admin-msg"; msg.textContent="Comprobando…";
     var cred={usuario:$("adminUser").value.trim(),contrasena:$("adminPass").value};
     try{
-      var r=await fetch(SB+"/functions/v1/xpo-send-push",{
+      var r=await fetch(SB+"/functions/v1/avisos-push",{
         method:"POST",
         headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},
         body:JSON.stringify({usuario:cred.usuario,contrasena:cred.contrasena,titulo:"",mensaje:""})
@@ -3456,7 +3456,7 @@ body.inf-mode{background:#ffffff}
     if(!mensaje){ msg.className="im-msg err"; msg.textContent="Escribe un mensaje."; return; }
     window._pushSending=true; btn.disabled=true; msg.className="im-msg"; msg.textContent=""; $("imDelivered").textContent="Enviando…"; burbuja(); $("imDelivered").textContent="Enviando…";
     try{
-      var r=await fetch(SB+"/functions/v1/xpo-send-push",{
+      var r=await fetch(SB+"/functions/v1/avisos-push",{
         method:"POST",
         headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},
         body:JSON.stringify({usuario:cred.usuario,contrasena:cred.contrasena,titulo:$("pushTitulo").value.trim(),mensaje:mensaje})
