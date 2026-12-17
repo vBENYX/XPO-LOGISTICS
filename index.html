@@ -576,6 +576,40 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
   .modal .card{padding:16px;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
+
+/* Última actividad recogida: todo a la vista, sin scroll */
+#histPanel .hist-sheet{overflow:hidden;max-height:calc(100dvh - env(safe-area-inset-top) - 82px);padding:12px 14px}
+@media (max-height:560px){#histPanel .hist-sheet{overflow-y:auto}}
+#histPanel .grab{display:none}
+#histPanel .hist-head{text-align:left;padding:0 40px 9px 2px}
+#histPanel .hist-ico{display:none}
+#histPanel .hist-head h3{font-size:17px;font-weight:700;letter-spacing:-.02em}
+#histPanel .hist-head .sub{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#histPanel .hist-head .admin-close{top:2px;right:0}
+#histPanel .hist-sec{margin:0 0 8px;padding:8px 11px;background:rgba(255,255,255,.72);border:.5px solid rgba(60,60,67,.10);border-radius:16px;text-align:left}
+#histPanel .hist-sec:last-child{margin-bottom:0}
+#histPanel .presencia-tit{display:flex;align-items:center;justify-content:space-between;margin:0 1px 6px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t2);text-align:left}
+#histPanel .hist-count{font-size:11px;font-weight:700;color:#0066CC;background:rgba(0,122,255,.10);border-radius:999px;padding:1px 7px;letter-spacing:0}
+#histPanel .presencia-fila{display:flex;justify-content:flex-start;align-items:center;gap:6px;flex-wrap:nowrap;overflow:hidden}
+#histPanel .pres-chip{display:flex;align-items:center;gap:6px;border:0;background:rgba(118,118,128,.10);color:var(--t1);font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:3px 11px 3px 3px;white-space:nowrap}
+#histPanel button.pres-chip{color:#0066CC;cursor:pointer}
+#histPanel button.pres-chip:active{transform:scale(.96)}
+#histPanel .pres-chip .presencia-av{width:24px;height:24px;margin:0;border:0;font-size:10px;flex:none}
+#histPanel .pres-chip.mas{padding:5px 10px;color:var(--t3);font-size:12px}
+#histPanel .presencia-nombres{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+#histPanel .presencia-nombres button{font-size:13px;padding:5px 12px;margin:0}
+#histPanel .hist-list{background:transparent;border:0;border-radius:12px;box-shadow:none}
+#histPanel .hist-row{grid-template-columns:34px 1fr auto;column-gap:8px;min-height:42px;padding:5px 2px}
+#histPanel .hist-row+.hist-row::before{left:42px;right:2px}
+#histPanel .hist-avatar{width:30px;height:30px;font-size:12px}
+#histPanel .hist-badge{width:15px;height:15px;border-width:1.5px}
+#histPanel .hist-main{text-align:left}
+#histPanel .hist-name{font-size:15px}
+#histPanel .hist-what{margin-top:0;font-size:11px;display:flex;align-items:center;gap:3px}
+#histPanel .hist-what svg{flex:none;color:var(--t3)}
+#histPanel .hist-when{font-size:12px;text-align:right}
+#histPanel .hist-empty{padding:12px 8px;font-size:13px}
+#histPanel .hist-mas{padding:4px 2px 1px;text-align:center;font-size:12px;font-weight:500;color:var(--t3)}
 </style>
 <style>
 /* Administrador y notificaciones push */
@@ -810,23 +844,6 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 @keyframes histContenido{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (min-width:700px){#histPanel{padding-top:calc(env(safe-area-inset-top) + 70px)}}
 
-/* Última actividad compacta */
-#histPanel .hist-sheet{padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
-#histPanel .grab{display:none}
-#histPanel .hist-head{padding:0 40px 10px}
-#histPanel .hist-ico{width:40px;height:40px;margin-bottom:6px}
-#histPanel .hist-ico svg{width:26px;height:26px}
-#histPanel .hist-head h3{font-size:17px}
-#histPanel .hist-head .sub{font-size:12px}
-#histPanel .hist-head .admin-close{top:5px}
-#histPanel .presencia{margin-bottom:10px;padding:10px 12px;border-radius:16px}
-#histPanel .presencia-tit{margin-bottom:6px}
-#histPanel .presencia-av{width:32px;height:32px;font-size:12px}
-#histPanel .presencia-nombres{margin-top:6px;font-size:13px}
-#histPanel .hist-list{border-radius:16px}
-#histPanel .hist-row{grid-template-columns:44px 1fr 48px;column-gap:8px;min-height:54px;padding:8px 12px}
-#histPanel .hist-avatar{width:36px;height:36px;font-size:14px}
-
 /* Como Apple: popover de cristal líquido anclado a la cápsula, compacto */
 #histPanel .hist-sheet{background:rgba(251,251,253,.78);-webkit-backdrop-filter:blur(32px) saturate(180%);backdrop-filter:blur(32px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.12),inset 0 1px 0 rgba(255,255,255,.85),0 18px 48px rgba(0,0,0,.18)}
 #histPanel .hist-head{text-align:left;padding:2px 40px 8px 2px}
@@ -897,7 +914,6 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .hist-what{margin-top:2px;font-size:13px;line-height:1.3;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hist-when{text-align:center;font-size:13px;font-weight:500;color:var(--t3);font-variant-numeric:tabular-nums}
 .hist-empty{margin:0;padding:30px 24px;text-align:center;font-size:15px;line-height:1.5;color:var(--t3)}
-.hist-foot{margin:14px 0 2px;text-align:center;font-size:12px;color:var(--t3)}
 .presencia{margin:0 0 14px;background:#fff;border:.5px solid rgba(60,60,67,.10);border-radius:20px;padding:14px 16px;text-align:center}
 .presencia-tit{font-size:13px;font-weight:600;color:var(--t2);margin-bottom:10px}
 .presencia-fila{display:flex;justify-content:center;align-items:center}
@@ -1096,14 +1112,13 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
       <div class="grab"></div>
       <div class="hist-head">
         <div class="hist-ico"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 1 0 8.8 8.8A8.8 8.8 0 0 0 12 3.2Z"/><path d="M12 7.4v4.9l3.4 2" fill="none" stroke="#1c1c1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Última actividad</h3><p class="sub">PDF e informes web recientes</p>
+        <h3>Última actividad</h3><p class="sub" id="histResumen">PDF e informes web recientes</p>
         <button class="admin-close" id="histCerrar" type="button" aria-label="Cerrar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       </div>
-      <div class="presencia" id="ayudaChats" style="display:none"><div class="presencia-tit">Ayuda de instalación</div><div class="presencia-nombres" id="ayudaChatsNombres"></div></div>
-      <div class="presencia" id="presencia" style="display:none"><div class="presencia-tit">En línea ahora</div><div class="presencia-fila" id="presenciaFila"></div><div class="presencia-nombres" id="presenciaNombres"></div></div>
-      <div class="presencia usuarios-app" id="usuariosApp" style="display:none"><div class="presencia-tit">Usuarios con la app</div><div class="hist-list usuarios-lista" id="usuariosLista"></div></div>
-      <div class="hist-list" id="histList"><p class="hist-empty">Cargando…</p></div>
-      <p class="hist-foot">Se muestran los últimos 5 registros</p>
+      <div class="presencia hist-sec" id="ayudaChats" style="display:none"><div class="presencia-tit"><span>Ayuda de instalación</span><span class="hist-count" id="ayudaCount"></span></div><div class="presencia-nombres" id="ayudaChatsNombres"></div></div>
+      <div class="presencia hist-sec" id="presencia" style="display:none"><div class="presencia-tit"><span>En línea ahora</span><span class="hist-count" id="presenciaCount"></span></div><div class="presencia-fila" id="presenciaFila"></div></div>
+      <div class="presencia hist-sec usuarios-app" id="usuariosApp" style="display:none"><div class="presencia-tit"><span>Usuarios con la app</span><span class="hist-count" id="usuariosCount"></span></div><div class="hist-list usuarios-lista" id="usuariosLista"></div></div>
+      <div class="hist-sec hist-sec-act"><div class="presencia-tit"><span>Actividad reciente</span><span class="hist-count" id="actividadCount"></span></div><div class="hist-list" id="histList"><p class="hist-empty">Cargando…</p></div></div>
     </div></div>
   <div class="last-wrap" style="text-align:center"><button class="btn-last" id="lastInforme" style="display:none">Ver último informe compartido</button></div>
 
@@ -2924,6 +2939,16 @@ body.inf-mode{background:#ffffff}
     if(d.toDateString()===ayer.toDateString()) return "Ayer "+hora;
     return d.toLocaleDateString("es-ES",{day:"numeric",month:"short"})+" "+hora;
   }
+  /* Resumen de Última actividad en una línea */
+  var histResumenDatos={enlinea:null,usuarios:null,ultima:null};
+  function pintarResumenHist(){
+    var el=$("histResumen"); if(!el) return;
+    var partes=[];
+    if(histResumenDatos.enlinea!==null) partes.push(histResumenDatos.enlinea+" en línea");
+    if(histResumenDatos.usuarios!==null) partes.push(histResumenDatos.usuarios+" con la app");
+    if(histResumenDatos.ultima) partes.push("Última "+cuando(histResumenDatos.ultima));
+    el.textContent=partes.length?partes.join(" · "):"PDF e informes web recientes";
+  }
   /* Usuarios con la app instalada y avisos: solo administrador.
      Los nombres salen del servidor tras validar sus credenciales. */
   function haceCuanto(iso){
@@ -2936,7 +2961,7 @@ body.inf-mode{background:#ffffff}
   async function cargarUsuariosApp(){
     var caja=$("usuariosApp"); if(!caja) return;
     var cred; try{ cred=JSON.parse(localStorage.getItem(SESION)||"null"); }catch(e){}
-    if(!cred||!cred.usuario||!cred.contrasena){ caja.style.display="none"; $("usuariosLista").innerHTML=""; return; }
+    if(!cred||!cred.usuario||!cred.contrasena){ caja.style.display="none"; $("usuariosLista").innerHTML=""; histResumenDatos.usuarios=null; pintarResumenHist(); return; }
     try{
       var cab={apikey:KEY,Authorization:"Bearer "+KEY};
       var res=await Promise.all([
@@ -2944,7 +2969,7 @@ body.inf-mode{background:#ffffff}
         fetch(SB+"/rest/v1/xpo_presencia?select=nombre,dispositivo,visto&order=visto.desc&limit=100",{headers:cab})
       ]);
       var d=await res[0].json().catch(function(){return{}});
-      if(!res[0].ok||!Array.isArray(d.usuarios)){ caja.style.display="none"; return; }
+      if(!res[0].ok||!Array.isArray(d.usuarios)){ caja.style.display="none"; histResumenDatos.usuarios=null; pintarResumenHist(); return; }
       var pres=await res[1].json().catch(function(){return[]});
       if(!Array.isArray(pres)) pres=[];
       var porDisp={}, porNombre={};
@@ -2953,17 +2978,19 @@ body.inf-mode{background:#ffffff}
         var n=String(p.nombre||"").trim().toLowerCase();
         if(n&&!porNombre[n]) porNombre[n]=p.visto;
       });
+      histResumenDatos.usuarios=d.usuarios.length; pintarResumenHist(); $("usuariosCount").textContent=d.usuarios.length;
       if(!d.usuarios.length){ caja.style.display="none"; return; }
-      $("usuariosLista").innerHTML=d.usuarios.map(function(u){
+      var campana='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+      $("usuariosLista").innerHTML=d.usuarios.slice(0,5).map(function(u){
         var nombre=String(u.nombre||"").trim()||"Sin nombre";
         var ini=nombre.split(/\s+/).slice(0,2).map(function(p){return p.charAt(0).toUpperCase();}).join("");
         var visto=(u.dispositivo&&(porDisp[u.dispositivo]||porDisp[u.dispositivo+"-admin"]))||porNombre[nombre.toLowerCase()]||null;
         var estado=visto?haceCuanto(visto):"—";
-        var sub="Instalada · Avisos activos"+(u.es_admin?" · Administrador":"");
+        var sub=campana+"<span>Instalada · Avisos activos"+(u.es_admin?" · Administrador":"")+(visto&&estado!=="En línea"?" · "+cuando(visto):"")+"</span>";
         return '<div class="hist-row"><div class="hist-avatar">'+escHtml(ini)+'</div><div class="hist-main"><div class="hist-name">'+escHtml(nombre)+'</div><div class="hist-what">'+sub+'</div></div><div class="usuario-estado'+(estado==="En línea"?" enlinea":"")+'">'+escHtml(estado)+'</div></div>';
-      }).join("");
+      }).join("")+(d.usuarios.length>5?'<div class="hist-mas">+'+(d.usuarios.length-5)+' más</div>':"");
       caja.style.display="block";
-    }catch(e){ caja.style.display="none"; }
+    }catch(e){ caja.style.display="none"; histResumenDatos.usuarios=null; pintarResumenHist(); }
   }
   async function abrirHistorial(silencioso){
     $("histPanel").classList.add("abierto");
@@ -2974,8 +3001,10 @@ body.inf-mode{background:#ffffff}
       var filas=await r.json().catch(function(){return null});
       if(!r.ok||!Array.isArray(filas)) throw new Error();
       var d={actividad:filas};
-      if(!d.actividad.length){ $("histList").innerHTML='<p class="hist-empty">Todavía no hay actividad registrada.<br>Aparecerá aquí cuando alguien genere el PDF o comparta el informe web.</p>'; return; }
-      $("histList").innerHTML=d.actividad.map(function(a){
+      $("actividadCount").textContent=d.actividad.length||"";
+      histResumenDatos.ultima=d.actividad.length?d.actividad[0].created_at:null; pintarResumenHist();
+      if(!d.actividad.length){ $("histList").innerHTML='<p class="hist-empty">Todavía no hay actividad registrada.</p>'; return; }
+      $("histList").innerHTML=d.actividad.slice(0,3).map(function(a){
         var nombre=String(a.nombre||"").trim()||"Sin nombre";
         var ini=nombre.split(/\s+/).slice(0,2).map(function(p){return p.charAt(0).toUpperCase();}).join("");
         var que=a.accion==="pdf"?"Generó el PDF":"Compartió el informe web";
@@ -2983,7 +3012,7 @@ body.inf-mode{background:#ffffff}
           ? '<span class="hist-badge pdf"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/></svg></span>'
           : '<span class="hist-badge informe"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v7h14v-7"/></svg></span>';
         return '<div class="hist-row"><div class="hist-avatar">'+escHtml(ini)+badge+'</div><div class="hist-main"><div class="hist-name">'+escHtml(nombre)+'</div><div class="hist-what">'+que+'</div></div><div class="hist-when">'+escHtml(cuando(a.created_at))+'</div></div>';
-      }).join("");
+      }).join("")+(d.actividad.length>3?'<div class="hist-mas">+'+(d.actividad.length-3)+' más</div>':"");
     }catch(e){ $("histList").innerHTML='<p class="hist-empty">No se pudo cargar la actividad.</p>'; }
   }
   function escHtml(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -3038,7 +3067,7 @@ body.inf-mode{background:#ffffff}
         await fetch(SB+"/rest/v1/xpo_presencia",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({dispositivo:dispId,nombre:nombre.slice(0,60),visto:new Date().toISOString()})});
       }
       var soyAdmin=false; try{ soyAdmin=!!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){}
-      if(!soyAdmin){ var cap0=$("capsula"); if(cap0) cap0.classList.remove("con-enlinea"); var b0=$("menuOperario"); if(b0) b0.classList.remove("con-presencia"); var c0=$("presencia"); if(c0) c0.style.display="none"; presenciaAntes=null; return; }
+      if(!soyAdmin){ histResumenDatos.enlinea=null; pintarResumenHist(); var cap0=$("capsula"); if(cap0) cap0.classList.remove("con-enlinea"); var b0=$("menuOperario"); if(b0) b0.classList.remove("con-presencia"); var c0=$("presencia"); if(c0) c0.style.display="none"; presenciaAntes=null; return; }
       var desde=new Date(Date.now()-60000).toISOString();
       var r=await fetch(SB+"/rest/v1/xpo_presencia?select=nombre,dispositivo&visto=gte."+encodeURIComponent(desde)+"&order=visto.desc",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
       var filas=await r.json().catch(function(){return null});
@@ -3071,14 +3100,21 @@ body.inf-mode{background:#ffffff}
         } else { enL.innerHTML=""; capEl.classList.remove("con-enlinea"); }
       }
       var caja=$("presencia");
+      histResumenDatos.enlinea=otros.length; pintarResumenHist();
       if(gente.length){
         caja.style.display="block";
-        $("presenciaFila").innerHTML=gente.slice(0,6).map(function(n){ var ini=n.split(/\s+/).slice(0,2).map(function(p){return p.charAt(0).toUpperCase();}).join(""); return '<div class="presencia-av">'+escHtml(ini)+'</div>'; }).join("");
-        $("presenciaNombres").innerHTML="";
-        filas.forEach(function(f){ var n=String(f.nombre||"").trim(); if(!n) return;
-          if(n.toLowerCase()===nombre.toLowerCase()){ var sp=document.createElement("span"); sp.textContent=n+" (tú) "; $("presenciaNombres").appendChild(sp); }
-          else { var bt=document.createElement("button"); bt.type="button"; bt.textContent=n; bt.title="Abrir chat"; bt.addEventListener("click",function(){ if(window.abrirChatCon) abrirChatCon(n,f.dispositivo); }); $("presenciaNombres").appendChild(bt); }
+        $("presenciaCount").textContent=gente.length;
+        var filaEl=$("presenciaFila"); filaEl.innerHTML="";
+        var puestos={}, mostrados=0;
+        filas.forEach(function(f){ var n=String(f.nombre||"").trim(); if(!n||puestos[n.toLowerCase()]||mostrados>=5) return; puestos[n.toLowerCase()]=1; mostrados++;
+          var ini=n.split(/\s+/).slice(0,2).map(function(p){return p.charAt(0).toUpperCase();}).join("");
+          var chip=document.createElement(n.toLowerCase()===nombre.toLowerCase()?"span":"button");
+          chip.className="pres-chip";
+          chip.innerHTML='<span class="presencia-av">'+escHtml(ini)+'</span>'+escHtml(n)+(n.toLowerCase()===nombre.toLowerCase()?" (tú)":"");
+          if(chip.tagName==="BUTTON"){ chip.type="button"; chip.title="Abrir chat"; chip.addEventListener("click",function(){ if(window.abrirChatCon) abrirChatCon(n,f.dispositivo); }); }
+          filaEl.appendChild(chip);
         });
+        if(gente.length>mostrados){ var mas=document.createElement("span"); mas.className="pres-chip mas"; mas.textContent="+"+(gente.length-mostrados)+" más"; filaEl.appendChild(mas); }
       } else caja.style.display="none";
     }catch(e){}
   }
@@ -3217,14 +3253,15 @@ body.inf-mode{background:#ffffff}
       if(!r.ok||!Array.isArray(filas)) return;
       var caja=$("ayudaChats"), nombres=$("ayudaChatsNombres");
       if(filas.length){
-        caja.style.display="block"; nombres.innerHTML="";
-        filas.forEach(function(c){
+        caja.style.display="block"; nombres.innerHTML=""; $("ayudaCount").textContent=filas.length;
+        filas.slice(0,3).forEach(function(c){
           var bt=document.createElement("button"); bt.type="button";
           bt.textContent="Ayuda · "+(String(c.invitado_nombre||"Visitante").trim()||"Visitante");
           bt.title="Abrir chat de ayuda";
           bt.addEventListener("click",function(){ abrirChatAyuda(c); });
           nombres.appendChild(bt);
         });
+        if(filas.length>3){ var masA=document.createElement("span"); masA.className="pres-chip mas"; masA.textContent="+"+(filas.length-3)+" más"; nombres.appendChild(masA); }
         var nuevo=filas[0];
         if(!chatActual&&!ayudaVistos[nuevo.id]){
           ayudaVistos[nuevo.id]=1;
@@ -3343,7 +3380,7 @@ body.inf-mode{background:#ffffff}
     }catch(e){ msg.className="admin-msg err"; msg.textContent="No se pudo comprobar. "+e.message; }
   });
   $("adminSalir").addEventListener("click",function(){
-    try{localStorage.removeItem(SESION);sessionStorage.removeItem(SESION);}catch(e){} var ua=$("usuariosApp"); if(ua){ua.style.display="none";$("usuariosLista").innerHTML="";} $("adminPass").value=""; $("pushMensaje").value=""; $("pushTitulo").value=""; $("pushCount").textContent="0 / 300"; $("imDelivered").textContent=""; cerrarCapsula("adminPanel","abierto"); burbuja(); mostrar();
+    try{localStorage.removeItem(SESION);sessionStorage.removeItem(SESION);}catch(e){} var ua=$("usuariosApp"); if(ua){ua.style.display="none";$("usuariosLista").innerHTML="";} histResumenDatos.usuarios=null; histResumenDatos.enlinea=null; pintarResumenHist(); $("adminPass").value=""; $("pushMensaje").value=""; $("pushTitulo").value=""; $("pushCount").textContent="0 / 300"; $("imDelivered").textContent=""; cerrarCapsula("adminPanel","abierto"); burbuja(); mostrar();
   });
   $("pushEnviar").addEventListener("click",async function(){
     var msg=$("adminPanelMsg"), btn=$("pushEnviar");
