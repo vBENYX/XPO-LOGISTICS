@@ -2881,6 +2881,7 @@ body.inf-mode{background:#ffffff}
   async function guardarSub(sub){
     var esAdmin=false; try{ esAdmin=!!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){}
     var nombreOp=""; try{ nombreOp=(localStorage.getItem("xpo-operario")||"").trim(); }catch(e){}
+    if(!nombreOp){ var elOp=$("operarioInput"); nombreOp=((elOp&&elOp.value)||"").trim(); }
     var fila={nombre:nombreOp?nombreOp.slice(0,60):null,endpoint:sub.endpoint,p256dh:abToB64u(sub.getKey("p256dh")),auth:abToB64u(sub.getKey("auth")),instalada:esInstalada,es_admin:esAdmin,dispositivo:(function(){try{var d=localStorage.getItem("xpo-dispositivo");if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"d"+Date.now()+Math.random().toString(16).slice(2);localStorage.setItem("xpo-dispositivo",d);}return d;}catch(e){return null}})()};
     var r=await fetch(SB+"/rest/v1/xpo_push_subscriptions?on_conflict=endpoint",{
       method:"POST",
@@ -3013,14 +3014,14 @@ body.inf-mode{background:#ffffff}
       }
       var pres=await res[1].json().catch(function(){return[]});
       if(!Array.isArray(pres)) pres=[];
-      var porDisp={}, porNombre={};
+      var porDisp={}, porNombre={}, nombrePorDisp={};
       pres.forEach(function(p){
-        if(p.dispositivo&&!porDisp[p.dispositivo]) porDisp[p.dispositivo]=p.visto;
+        if(p.dispositivo&&!porDisp[p.dispositivo]){ porDisp[p.dispositivo]=p.visto; nombrePorDisp[p.dispositivo]=String(p.nombre||"").trim(); }
         var n=String(p.nombre||"").trim().toLowerCase();
         if(n&&!porNombre[n]) porNombre[n]=p.visto;
       });
       usuariosAppDatos=d.usuarios.map(function(u){
-        var nombre=String(u.nombre||"").trim()||"Sin nombre";
+        var nombre=String(u.nombre||"").trim()||(u.dispositivo&&nombrePorDisp[u.dispositivo])||"Sin nombre";
         var visto=u.ultima_entrada||(u.dispositivo&&(porDisp[u.dispositivo]||porDisp[u.dispositivo+"-admin"]))||porNombre[nombre.toLowerCase()]||null;
         return {nombre:nombre,es_admin:!!u.es_admin,visto:visto,estado:visto?haceCuanto(visto):"—"};
       }).filter(function(u){
@@ -3032,6 +3033,9 @@ body.inf-mode{background:#ffffff}
         var ta=a.visto?new Date(a.visto).getTime():0, tb=b.visto?new Date(b.visto).getTime():0;
         if(ta!==tb) return tb-ta;
         return a.nombre.localeCompare(b.nombre,"es");
+      }).filter(function(u,i,arr){
+        if(u.nombre==="Sin nombre") return true;
+        return arr.findIndex(function(x){return x.nombre.toLowerCase()===u.nombre.toLowerCase();})===i;
       });
       histResumenDatos.usuarios=usuariosAppDatos.length; pintarResumenHist(); $("usuariosCount").textContent=usuariosAppDatos.length;
       if(!usuariosAppDatos.length){ caja.style.display="none"; cerrarVerTodos(); return; }
