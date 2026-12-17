@@ -3023,10 +3023,11 @@ body.inf-mode{background:#ffffff}
       });
       usuariosAppDatos=d.usuarios.map(function(u){
         var nombre=String(u.nombre||"").trim()||(u.dispositivo&&nombrePorDisp[u.dispositivo])||"Sin nombre";
-        var visto=u.ultima_entrada||(u.dispositivo&&(porDisp[u.dispositivo]||porDisp[u.dispositivo+"-admin"]))||porNombre[nombre.toLowerCase()]||null;
+        var visto=[u.ultima_entrada,u.dispositivo&&porDisp[u.dispositivo],u.dispositivo&&porDisp[u.dispositivo+"-admin"],porNombre[nombre.toLowerCase()]].filter(Boolean).sort().pop()||null;
         return {nombre:nombre,es_admin:!!u.es_admin,visto:visto,estado:visto?haceCuanto(visto):"—"};
       }).filter(function(u){
         /* Precisión 30 días: sin entrar en 30 días, fuera de la lista */
+        if(u.nombre==="Sin nombre"&&!u.visto) return false;
         return !u.visto||(Date.now()-new Date(u.visto).getTime())<=30*86400000;
       }).sort(function(a,b){
         var ea=a.estado==="En línea"?0:1, eb=b.estado==="En línea"?0:1;
