@@ -1484,52 +1484,14 @@ function generatePDF_ORIGINAL(){
     doc.setDrawColor(210,210,214); doc.setLineWidth(0.6); doc.line(14,12,14,22);
     doc.setFont('helvetica','bold'); doc.setFontSize(6.5); doc.setTextColor(120,124,130); doc.text('REGISTRADO POR',18,15);
     doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(35,35,38); doc.text(registrador.toUpperCase(),18,20);
-    doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.setTextColor(40,40,40); doc.text('CODE',195,14,{align:'right'});
-    // Toque navideño minimalista: acebo mini junto a CODE
-    (function drawHollyCode(){
-      const leaf=(cx,cy,len,ang,col)=>{
-        const pts=[];
-        for(let i=0;i<=20;i++){ const t=i/20; pts.push([t*len,-Math.sin(t*Math.PI)*len*0.30]); }
-        for(let i=20;i>=0;i--){ const t=i/20; pts.push([t*len,Math.sin(t*Math.PI)*len*0.30]); }
-        const ca=Math.cos(ang), sa=Math.sin(ang);
-        const abs=pts.map(([x,y])=>[cx+x*ca-y*sa, cy+x*sa+y*ca]);
-        const segs=[]; let prev=abs[0];
-        for(const pt of abs.slice(1)){ segs.push([pt[0]-prev[0],pt[1]-prev[1]]); prev=pt; }
-        doc.setFillColor(...col);
-        doc.lines(segs, abs[0][0], abs[0][1], [1,1], 'F', true);
-      };
-      leaf(195.7,12.9,3.4,-0.62,[22,128,66]);
-      leaf(195.7,13.25,3.1,0.38,[16,102,52]);
-      for(const [bx,by] of [[195.9,11.95],[197.05,12.75],[195.85,13.65]]){
-        doc.setFillColor(227,6,19); doc.setDrawColor(255,255,255); doc.setLineWidth(0.16);
-        doc.circle(bx,by,0.56,'FD');
-      }
-    })();
-    doc.setFont('helvetica','bold'); doc.setFontSize(18);
-    const full='XPO LOGISTICS'; const xpoPart='XPO '; const startX=105-(doc.getTextWidth(full)/2);
-    doc.setTextColor(227,6,19); doc.text(xpoPart,startX,22);
-    doc.setTextColor(...TEXT); doc.text('LOGISTICS',startX+doc.getTextWidth(xpoPart),22);
-    // Toque navideño estilo Apple: la O de XPO como bola de Navidad dorada
-    (function drawBaubleO(){
-      const ox=startX+doc.getTextWidth('XP');
-      const ow=doc.getTextWidth('XPO')-doc.getTextWidth('XP');
-      const cx=ox+ow/2, cy=19.65;
-      doc.setDrawColor(180,160,110); doc.setLineWidth(0.3); doc.line(cx,11.6,cx,15.3);
-      doc.setDrawColor(201,162,39); doc.setLineWidth(0.32); doc.circle(cx,11.0,0.85,'D');
-      doc.setFillColor(201,162,39); doc.roundedRect(cx-1.7,15.25,3.4,1.6,0.45,0.45,'F');
-      doc.setDrawColor(160,126,28); doc.setLineWidth(0.22);
-      for(const dx of [-0.85,0,0.85]) doc.line(cx+dx,15.45,cx+dx,16.65);
-      doc.setDrawColor(232,197,106); doc.setLineWidth(0.38);
-      doc.ellipse(cx,cy,ow/2+0.75,3.05,'D');
-      doc.setFillColor(255,205,205); doc.circle(cx-1.35,cy-1.35,0.55,'F');
-      const sx2=cx+5.6, sy2=13.6, r=1.25;
-      const pts=[[sx2,sy2-r],[sx2+r*0.22,sy2-r*0.22],[sx2+r,sy2],[sx2+r*0.22,sy2+r*0.22],
-                 [sx2,sy2+r],[sx2-r*0.22,sy2+r*0.22],[sx2-r,sy2],[sx2-r*0.22,sy2-r*0.22]];
-      const segs=[]; let prev=pts[0];
-      for(const pt of pts.slice(1)){ segs.push([pt[0]-prev[0],pt[1]-prev[1]]); prev=pt; }
-      doc.setFillColor(232,197,106);
-      doc.lines(segs, pts[0][0], pts[0][1], [1,1], 'F', true);
-    })();
+    doc.setFont('helvetica','bold'); doc.setFontSize(18); doc.setTextColor(...TEXT);
+    const titulo='Registro de plataformas';
+    const tituloW=doc.getTextWidth(titulo), iconoW=7, hueco=2.5;
+    const grupoX=105-(iconoW+hueco+tituloW)/2;
+    doc.setFillColor(0,102,223); doc.roundedRect(grupoX,15.6,iconoW,iconoW,1.8,1.8,'F');
+    doc.setDrawColor(255,255,255); doc.setLineWidth(0.55); doc.setLineCap('round'); doc.setLineJoin('round');
+    doc.lines([[1.1,1.1],[2.1,-2.8]], grupoX+1.9, 19.4, [1,1], 'S');
+    doc.text(titulo,grupoX+iconoW+hueco,22);
     const fecha=new Date(); const fechaLarga=fecha.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
     const fechaFinal=fechaLarga.charAt(0).toUpperCase()+fechaLarga.slice(1);
     doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(150,150,155); doc.text(fechaFinal,105,28,{align:'center'});
@@ -1539,9 +1501,9 @@ function generatePDF_ORIGINAL(){
     // Cabecera mínima en páginas de continuación — evita conflicto visual
     doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(15,11,195,11);
     doc.setFont('helvetica','bold'); doc.setFontSize(7); doc.setTextColor(...MUTED);
-    doc.text('XPO LOGISTICS',15,9);
-    doc.setFont('helvetica','normal'); doc.text('· Continuación — '+registrador.toUpperCase(), 15+doc.getTextWidth('XPO LOGISTICS')+2, 9);
-    doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.text('© 2026 XPO',195,9,{align:'right'});
+    doc.text('Registro de plataformas',15,9);
+    doc.setFont('helvetica','normal'); doc.text('· Continuación — '+registrador.toUpperCase(), 15+doc.getTextWidth('Registro de plataformas')+2, 9);
+    doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.text('© 2026 Registro de plataformas',195,9,{align:'right'});
   }
 
   function drawBadgeApple(x,y,w,h,style,label,num){
@@ -1792,11 +1754,8 @@ function generatePDF_ORIGINAL(){
   for(let i=1;i<=pageCount;i++){
     doc.setPage(i);
     doc.setFont('helvetica','normal'); doc.setFontSize(7.2); doc.setTextColor(130,130,135);
-    doc.text('© 2026 XPO LOGISTICS — Informe interno',20,287);
-    doc.setTextColor(60,90,180);
-    doc.textWithLink('CODE.COM',105,287,{url:'https://vbenyx.github.io/XPO/', align:'center'});
-    doc.setTextColor(130,130,135);
-    doc.text('Página '+i+' de '+pageCount,190,287,{align:'right'});
+    doc.text('© 2026 Registro de plataformas — Informe interno',15,287);
+    doc.text('Página '+i+' de '+pageCount,195,287,{align:'right'});
     doc.setDrawColor(...LINE); doc.setLineWidth(0.25); doc.line(15,283,195,283);
   }
   const exportDateForName=new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'-');
@@ -1952,14 +1911,10 @@ document.addEventListener('DOMContentLoaded', ()=>{
     if(e.key==='Escape'){ $('editModal').classList.remove('open'); $('dupModal').classList.remove('open'); pendingDup={rec:null,existing:null}; $('inactivityModal').classList.remove('open'); cerrarCapsula("operarioModal","open"); pendingAfterOperario=null; }
     if(e.key==='/' && !e.target.matches('input, textarea')){ e.preventDefault(); if(!listaVisible){ render(); mostrarLista(); } setTimeout(()=>$('searchInput').focus(),60); }
   });
-  let lastScrollY=window.scrollY, bolaTilt=0, bolaRaf=null;
-  const calmaBola=()=>{ bolaTilt*=.88; if(Math.abs(bolaTilt)<.05){ bolaTilt=0; document.documentElement.style.setProperty('--bola-tilt','0deg'); bolaRaf=null; return; } document.documentElement.style.setProperty('--bola-tilt',bolaTilt.toFixed(2)+'deg'); bolaRaf=requestAnimationFrame(calmaBola); };
   const onScroll=()=>{
     const y=window.scrollY;
     const head=$('listHead');
     if(head){ const top=head.getBoundingClientRect().top; const stuck=top<=parseFloat(getComputedStyle(head).top)+2; head.classList.toggle('stuck',stuck); document.body.classList.toggle('sum-stuck',stuck&&window.innerWidth<1024); }
-    if(!REDUCED){ const v=y-lastScrollY; if(Math.abs(v)>1){ bolaTilt=Math.max(-3.5,Math.min(3.5,bolaTilt+v*.03)); document.documentElement.style.setProperty('--bola-tilt',bolaTilt.toFixed(2)+'deg'); if(!bolaRaf) bolaRaf=requestAnimationFrame(calmaBola); } }
-    lastScrollY=y;
   };
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onScroll);
@@ -1992,7 +1947,6 @@ body.inf-mode{background:#ffffff}
 .inf-top{display:flex;justify-content:space-between;align-items:flex-start}
 .inf-reg{font-size:7px;font-weight:700;letter-spacing:.05em;color:#86868b;border-left:2px solid #d2d2d7;padding-left:6px}
 .inf-reg b{display:block;font-size:11px;letter-spacing:0;color:#1d1d1f;margin-top:1px}
-.inf-code{font-size:12px;font-weight:800;color:#1d1d1f;display:flex;align-items:center;gap:2px}
 .inf-h1{margin:6px 0 0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:19px;font-weight:800;letter-spacing:-.02em;color:#1d1d1f}
 .inf-icono{width:32px;height:32px;flex:none;border-radius:9px;background:linear-gradient(160deg,#0a84ff,#0060df);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,102,223,.28),inset 0 1px 0 rgba(255,255,255,.35)}
 .inf-icono svg{width:18px;height:18px}
@@ -2157,7 +2111,6 @@ body.inf-mode{background:#ffffff}
   #informeView{max-width:1140px;padding:26px 26px 10px}
   .inf-panel{padding:18px 26px 16px;border-radius:24px}
   .inf-reg{font-size:9px}.inf-reg b{font-size:14px}
-  .inf-code{font-size:16px}
   .inf-h1{font-size:32px;margin-top:6px}
   .inf-fecha{font-size:13px;margin-bottom:10px}
   .inf-cols{gap:16px;margin-top:16px}
@@ -2288,12 +2241,6 @@ body.inf-mode{background:#ffffff}
   var informe=null, selId=null, lastJson="", filtro="", filtroFocus=false, verDescargas=false;
   var prevQuedan=null, prevHecha=null, prevFases={}, primeraVez=true;
   window.addEventListener("scroll",function(){var pn=document.querySelector(".inf-panel");if(pn)pn.classList.toggle("encogido",window.scrollY>90);},{passive:true});
-  var holly='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">'+
-    '<path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/>'+
-    '<path d="M12 13 Q21 15 22 21 Q14 20 12 14 Z" fill="#106634"/>'+
-    '<circle cx="11" cy="10" r="2.6" fill="#e30613" stroke="#fff"/>'+
-    '<circle cx="14.5" cy="13.5" r="2.6" fill="#e30613" stroke="#fff"/>'+
-    '<circle cx="11" cy="16.5" r="2.6" fill="#e30613" stroke="#fff"/></svg>';
   var check='<span class="inf-check"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">'+
     '<path d="M2 6.5 L4.8 9 L10 3" fill="none" stroke="#fff" stroke-width="2.2" '+
     'stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
@@ -2408,7 +2355,7 @@ body.inf-mode{background:#ffffff}
     view.innerHTML=
       '<div class="inf-panel"><div class="inf-top">'+
       '<div class="inf-reg">REGISTRADO POR<b>'+esc((informe.operario||"OPERARIO").toUpperCase())+'</b></div>'+
-      '<div class="inf-code">CODE'+holly+'</div></div>'+
+      '</div>'+
       '<div class="inf-h1"><span class="inf-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16" rx="2.5"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0"/><path d="m9.3 13.2 2 2 3.6-4"/></svg></span>Registro de plataformas</div>'+
       '<div class="inf-fecha">'+esc(fechaTxt)+'</div>'+
       '<div class="inf-act-wrap">'+
