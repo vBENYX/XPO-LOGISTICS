@@ -3028,7 +3028,7 @@ body.inf-mode{background:#ffffff}
       });
       histResumenDatos.usuarios=usuariosAppDatos.length; pintarResumenHist(); $("usuariosCount").textContent=usuariosAppDatos.length;
       if(!usuariosAppDatos.length){ caja.style.display="none"; cerrarVerTodos(); return; }
-      $("usuariosVerTodos").style.display=usuariosAppDatos.length>5?"":"none";
+      $("usuariosVerTodos").style.display=usuariosAppDatos.length>0?"":"none";
       $("usuariosLista").innerHTML=usuariosAppDatos.slice(0,5).map(filaUsuarioApp).join("")
         +(usuariosAppDatos.length>5?'<button class="hist-mas" id="usuariosMas" type="button">+'+(usuariosAppDatos.length-5)+' más · Ver todos</button>':"");
       var mas=$("usuariosMas"); if(mas) mas.addEventListener("click",abrirVerTodos);
