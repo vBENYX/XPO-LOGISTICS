@@ -2970,7 +2970,7 @@ body.inf-mode{background:#ffffff}
   function haceCuanto(iso){
     var s=Math.max(0,(Date.now()-new Date(iso).getTime())/1000);
     if(s<=75) return "En línea";
-    if(s<3600) return "Hace "+Math.max(1,Math.round(s/60))+" min";
+    if(new Date(iso).toDateString()===new Date().toDateString()) return "Entró hoy";
     if(s<86400) return "Hace "+Math.round(s/3600)+" h";
     return "Hace "+Math.round(s/86400)+" d";
   }
@@ -3012,12 +3012,13 @@ body.inf-mode{background:#ffffff}
         var n=String(p.nombre||"").trim().toLowerCase();
         if(n&&!porNombre[n]) porNombre[n]=p.visto;
       });
-      histResumenDatos.usuarios=d.usuarios.length; pintarResumenHist(); $("usuariosCount").textContent=d.usuarios.length;
-      if(!d.usuarios.length){ caja.style.display="none"; usuariosAppDatos=[]; cerrarVerTodos(); return; }
       usuariosAppDatos=d.usuarios.map(function(u){
         var nombre=String(u.nombre||"").trim()||"Sin nombre";
-        var visto=(u.dispositivo&&(porDisp[u.dispositivo]||porDisp[u.dispositivo+"-admin"]))||porNombre[nombre.toLowerCase()]||null;
+        var visto=u.ultima_entrada||(u.dispositivo&&(porDisp[u.dispositivo]||porDisp[u.dispositivo+"-admin"]))||porNombre[nombre.toLowerCase()]||null;
         return {nombre:nombre,es_admin:!!u.es_admin,visto:visto,estado:visto?haceCuanto(visto):"—"};
+      }).filter(function(u){
+        /* Precisión 30 días: sin entrar en 30 días, fuera de la lista */
+        return !u.visto||(Date.now()-new Date(u.visto).getTime())<=30*86400000;
       }).sort(function(a,b){
         var ea=a.estado==="En línea"?0:1, eb=b.estado==="En línea"?0:1;
         if(ea!==eb) return ea-eb;
@@ -3025,6 +3026,8 @@ body.inf-mode{background:#ffffff}
         if(ta!==tb) return tb-ta;
         return a.nombre.localeCompare(b.nombre,"es");
       });
+      histResumenDatos.usuarios=usuariosAppDatos.length; pintarResumenHist(); $("usuariosCount").textContent=usuariosAppDatos.length;
+      if(!usuariosAppDatos.length){ caja.style.display="none"; cerrarVerTodos(); return; }
       $("usuariosVerTodos").style.display=usuariosAppDatos.length>5?"":"none";
       $("usuariosLista").innerHTML=usuariosAppDatos.slice(0,5).map(filaUsuarioApp).join("")
         +(usuariosAppDatos.length>5?'<button class="hist-mas" id="usuariosMas" type="button">+'+(usuariosAppDatos.length-5)+' más · Ver todos</button>':"");
