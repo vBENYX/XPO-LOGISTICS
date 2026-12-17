@@ -3244,6 +3244,12 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   });
   $("chatFinalizar").addEventListener("click",async function(){
     if(!chatActual||chatActual.estado!=="activo") return;
+    var esAyuda=chatRol==="admin"&&chatActual.invitado_disp&&String(chatActual.invitado_disp).indexOf("ayuda-")===0;
+    if(esAyuda){
+      var despedida="Me alegro de que se haya solucionado. Si necesitas algo más, aquí estoy. ¡Un saludo!";
+      pintarMsg("admin",despedida,Date.now(),false);
+      try{ await fetch(SB+"/rest/v1/xpo_chat_mensajes",{method:"POST",headers:Object.assign(chatCab(),{Prefer:"return=minimal"}),body:JSON.stringify({chat_id:chatActual.id,autor:"admin",texto:despedida})}); }catch(e){}
+    }
     chatActual.estado="finalizado"; chatActual.finalizado_por=chatRol;
     try{ await fetch(SB+"/rest/v1/xpo_chats?id=eq."+encodeURIComponent(chatActual.id),{method:"PATCH",headers:Object.assign(chatCab(),{Prefer:"return=minimal"}),body:JSON.stringify({estado:"finalizado",finalizado_por:chatRol})}); }catch(e){}
     finChatVisible();
