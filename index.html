@@ -3126,6 +3126,13 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
     if(document.hidden) return;
     var nombre=miNombre();
     try{
+      /* Latido de administrador para la página de descarga: fila propia
+         (dispositivo+"-admin"), sin credenciales; solo se publica con
+         sesión de administrador y se excluye de la lista de en línea. */
+      var soyAdminLatido=false; try{ soyAdminLatido=!!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){}
+      if(soyAdminLatido&&!soloLeer){
+        fetch(SB+"/rest/v1/xpo_presencia",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({dispositivo:dispId+"-admin",nombre:(nombre||"Valentin").slice(0,60),visto:new Date().toISOString()})}).catch(function(){});
+      }
       if(nombre&&!soloLeer){
         var soyAdminP=false; try{ soyAdminP=!!(localStorage.getItem("xpo-admin-sesion")||sessionStorage.getItem("xpo-admin-sesion")); }catch(e){}
         if(!soyAdminP){
@@ -3143,6 +3150,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
       var r=await fetch(SB+"/rest/v1/xpo_presencia?select=nombre,dispositivo&visto=gte."+encodeURIComponent(desde)+"&order=visto.desc",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
       var filas=await r.json().catch(function(){return null});
       if(!r.ok||!Array.isArray(filas)) return;
+      filas=filas.filter(function(f){ return !/-admin$/.test(String(f.dispositivo||"")); });
       var vistos={}, gente=[];
       filas.forEach(function(f){ var n=String(f.nombre||"").trim(); if(n&&!vistos[n.toLowerCase()]){ vistos[n.toLowerCase()]=1; gente.push(n); } });
       var otros=gente.filter(function(n){ return n.toLowerCase()!==nombre.toLowerCase(); });
@@ -3361,6 +3369,7 @@ body.bola-aterrizada .inf-o svg{opacity:1;animation:inf-balanceo 3.4s ease-in-ou
   document.addEventListener("visibilitychange",function(){
     if(document.hidden){
       try{ fetch(SB+"/rest/v1/xpo_presencia?dispositivo=eq."+encodeURIComponent(dispId),{method:"PATCH",keepalive:true,headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({visto:new Date(Date.now()-120000).toISOString()})}).catch(function(){}); }catch(e){}
+      try{ fetch(SB+"/rest/v1/xpo_presencia?dispositivo=eq."+encodeURIComponent(dispId+"-admin"),{method:"PATCH",keepalive:true,headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({visto:new Date(Date.now()-120000).toISOString()})}).catch(function(){}); }catch(e){}
     } else {
       presencia();
       if(chatActual) cargarMensajesChat(); if(soyAdminChat()) buscarChatsAyuda(); else if(!chatActual) buscarChatInvitado();
