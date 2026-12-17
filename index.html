@@ -82,15 +82,9 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 .hdr-right{display:flex;align-items:center;gap:8px}
 .brand{display:flex; align-items:center; gap:10px; min-width:0}
 .brand:active{transform:scale(.97)}
-.badge-code{
-  font-size:9px; font-weight:700; letter-spacing:.08em; background:var(--t1); color:#fff; padding:5px 6px; border-radius:6px; line-height:1;
-  transition:all .2s var(--spring);
-}
 .logo{font-size:15.5px; font-weight:700; letter-spacing:-.02em; display:flex; gap:8px; align-items:center; white-space:nowrap; color:var(--t1)}
 .logo-icono{width:30px;height:30px;flex:none;border-radius:8px;background:linear-gradient(160deg,#0a84ff,#0060df);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,102,223,.28),inset 0 1px 0 rgba(255,255,255,.35)}
 .logo-icono svg{width:17px;height:17px}
-.badge-code{position:relative}
-.badge-holly{position:absolute;top:-8px;right:-9px;width:15px;height:15px;pointer-events:none}
 
 
 
@@ -990,7 +984,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 
 <div class="app">
   <div class="h-wrap"><header class="hdr">
-    <div class="brand"><span class="badge-code">CODE<svg class="badge-holly" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 Q20 3 23 4 Q21 12 13 13 Z" fill="#168042"/><path d="M12 13 Q21 15 22 21 Q14 20 12 14 Z" fill="#106634"/><circle cx="11" cy="10" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="14.5" cy="13.5" r="2.6" fill="#e30613" stroke="#fff"/><circle cx="11" cy="16.5" r="2.6" fill="#e30613" stroke="#fff"/></svg></span><div class="logo"><span class="logo-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16" rx="2.5"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0"/><path d="m9.3 13.2 2 2 3.6-4"/></svg></span><span>Registro de plataformas</span></div></div>
+    <div class="brand"><div class="logo"><span class="logo-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="16" rx="2.5"/><path d="M9.5 4.5a2.5 2.5 0 0 1 5 0"/><path d="m9.3 13.2 2 2 3.6-4"/></svg></span><span>Registro de plataformas</span></div></div>
     <div class="hdr-right">
       <input type="hidden" id="operarioInput"/>
       <div class="capsula" id="capsula">
