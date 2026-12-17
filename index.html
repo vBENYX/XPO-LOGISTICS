@@ -3074,8 +3074,8 @@ body.inf-mode{background:#ffffff}
       actividadDatos=d.actividad;
       $("actividadVerTodos").style.display=d.actividad.length?"":"none";
       if(!d.actividad.length){ $("histList").innerHTML='<p class="hist-empty">Todavía no hay actividad registrada.</p>'; return; }
-      $("histList").innerHTML=d.actividad.slice(0,3).map(filaActividad).join("")
-        +(d.actividad.length>3?'<button class="hist-mas" id="actividadMas" type="button">+'+(d.actividad.length-3)+' más · Ver todos</button>':"");
+      $("histList").innerHTML=d.actividad.slice(0,5).map(filaActividad).join("")
+        +(d.actividad.length>5?'<button class="hist-mas" id="actividadMas" type="button">+'+(d.actividad.length-5)+' más · Ver todos</button>':"");
       var am=$("actividadMas"); if(am) am.addEventListener("click",abrirActividadTodos);
     }catch(e){ $("histList").innerHTML='<p class="hist-empty">No se pudo cargar la actividad.</p>'; }
   }
