@@ -1526,15 +1526,14 @@ function generatePDF_ORIGINAL(){
     doc.setFont('helvetica','bold'); doc.setFontSize(6.5); doc.setTextColor(120,124,130); doc.text('REGISTRADO POR',18,15);
     doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(35,35,38); doc.text(registrador.toUpperCase(),18,20);
     doc.setFont('helvetica','bold'); doc.setFontSize(18);
-    const full='XPO LOGISTICS'; const xpoPart='XPO '; const startX=105-(doc.getTextWidth(full)/2);
-    doc.setTextColor(227,6,19); doc.text(xpoPart,startX,22);
-    doc.setTextColor(...TEXT); doc.text('LOGISTICS',startX+doc.getTextWidth(xpoPart),22);
-    // Bola de Navidad colgando de la P de XPO
-    const pX=startX+doc.getTextWidth('X')+doc.getTextWidth('P')/2;
-    doc.setDrawColor(150,150,155); doc.setLineWidth(0.3); doc.line(pX,15.8,pX,17.2);
-    doc.setFillColor(190,150,60); doc.roundedRect(pX-0.9,17.2,1.8,1.1,0.3,0.3,'F');
-    doc.setFillColor(227,6,19); doc.circle(pX,20.6,2.3,'F');
-    doc.setFillColor(255,255,255); doc.circle(pX-0.8,19.8,0.55,'F');
+    const full='XPO LOGISTICS'; const startX=105-(doc.getTextWidth(full)/2);
+    doc.setTextColor(227,6,19); doc.text('XP',startX,22);
+    // La O de XPO es la bola de Navidad dorada, a la altura de la P
+    const oX=startX+doc.getTextWidth('XP')+doc.getTextWidth('O')/2;
+    doc.setFillColor(212,160,32); doc.circle(oX,19.4,3.1,'F');
+    doc.setFillColor(255,255,255); doc.circle(oX-1.1,18.3,0.7,'F');
+    doc.setFillColor(190,150,60); doc.roundedRect(oX-1,15.6,2,1.2,0.3,0.3,'F');
+    doc.setTextColor(...TEXT); doc.text(' LOGISTICS',startX+doc.getTextWidth('XPO'),22);
     const fecha=new Date(); const fechaLarga=fecha.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
     const fechaFinal=fechaLarga.charAt(0).toUpperCase()+fechaLarga.slice(1);
     doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(150,150,155); doc.text(fechaFinal,105,28,{align:'center'});
