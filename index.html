@@ -1525,14 +1525,16 @@ function generatePDF_ORIGINAL(){
     doc.setDrawColor(210,210,214); doc.setLineWidth(0.6); doc.line(14,12,14,22);
     doc.setFont('helvetica','bold'); doc.setFontSize(6.5); doc.setTextColor(120,124,130); doc.text('REGISTRADO POR',18,15);
     doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(35,35,38); doc.text(registrador.toUpperCase(),18,20);
-    doc.setFont('helvetica','bold'); doc.setFontSize(18); doc.setTextColor(...TEXT);
-    const titulo='Registro de plataformas';
-    const tituloW=doc.getTextWidth(titulo), iconoW=7, hueco=2.5;
-    const grupoX=105-(iconoW+hueco+tituloW)/2;
-    doc.setFillColor(0,102,223); doc.roundedRect(grupoX,15.6,iconoW,iconoW,1.8,1.8,'F');
-    doc.setDrawColor(255,255,255); doc.setLineWidth(0.55); doc.setLineCap('round'); doc.setLineJoin('round');
-    doc.lines([[1.1,1.1],[2.1,-2.8]], grupoX+1.9, 19.4, [1,1], 'S');
-    doc.text(titulo,grupoX+iconoW+hueco,22);
+    doc.setFont('helvetica','bold'); doc.setFontSize(18);
+    const full='XPO LOGISTICS'; const xpoPart='XPO '; const startX=105-(doc.getTextWidth(full)/2);
+    doc.setTextColor(227,6,19); doc.text(xpoPart,startX,22);
+    doc.setTextColor(...TEXT); doc.text('LOGISTICS',startX+doc.getTextWidth(xpoPart),22);
+    // Bola de Navidad colgando de la P de XPO
+    const pX=startX+doc.getTextWidth('X')+doc.getTextWidth('P')/2;
+    doc.setDrawColor(150,150,155); doc.setLineWidth(0.3); doc.line(pX,15.8,pX,17.2);
+    doc.setFillColor(190,150,60); doc.roundedRect(pX-0.9,17.2,1.8,1.1,0.3,0.3,'F');
+    doc.setFillColor(227,6,19); doc.circle(pX,20.6,2.3,'F');
+    doc.setFillColor(255,255,255); doc.circle(pX-0.8,19.8,0.55,'F');
     const fecha=new Date(); const fechaLarga=fecha.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
     const fechaFinal=fechaLarga.charAt(0).toUpperCase()+fechaLarga.slice(1);
     doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(150,150,155); doc.text(fechaFinal,105,28,{align:'center'});
@@ -1542,9 +1544,9 @@ function generatePDF_ORIGINAL(){
     // Cabecera mínima en páginas de continuación — evita conflicto visual
     doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(15,11,195,11);
     doc.setFont('helvetica','bold'); doc.setFontSize(7); doc.setTextColor(...MUTED);
-    doc.text('Registro de plataformas',15,9);
-    doc.setFont('helvetica','normal'); doc.text('· Continuación — '+registrador.toUpperCase(), 15+doc.getTextWidth('Registro de plataformas')+2, 9);
-    doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.text('© 2026 Registro de plataformas',195,9,{align:'right'});
+    doc.text('XPO LOGISTICS',15,9);
+    doc.setFont('helvetica','normal'); doc.text('· Continuación — '+registrador.toUpperCase(), 15+doc.getTextWidth('XPO LOGISTICS')+2, 9);
+    doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.text('© 2026 XPO',195,9,{align:'right'});
   }
 
   function drawBadgeApple(x,y,w,h,style,label,num){
@@ -1795,7 +1797,7 @@ function generatePDF_ORIGINAL(){
   for(let i=1;i<=pageCount;i++){
     doc.setPage(i);
     doc.setFont('helvetica','normal'); doc.setFontSize(7.2); doc.setTextColor(130,130,135);
-    doc.text('© 2026 Registro de plataformas — Informe interno',15,287);
+    doc.text('© 2026 XPO LOGISTICS — Informe interno',15,287);
     doc.text('Página '+i+' de '+pageCount,195,287,{align:'right'});
     doc.setDrawColor(...LINE); doc.setLineWidth(0.25); doc.line(15,283,195,283);
   }
