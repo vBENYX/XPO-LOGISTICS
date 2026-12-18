@@ -1525,15 +1525,52 @@ function generatePDF_ORIGINAL(){
     doc.setDrawColor(210,210,214); doc.setLineWidth(0.6); doc.line(14,12,14,22);
     doc.setFont('helvetica','bold'); doc.setFontSize(6.5); doc.setTextColor(120,124,130); doc.text('REGISTRADO POR',18,15);
     doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(35,35,38); doc.text(registrador.toUpperCase(),18,20);
+    doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.setTextColor(40,40,40); doc.text('CODE',195,14,{align:'right'});
+    // Toque navideño minimalista: acebo mini junto a CODE
+    (function drawHollyCode(){
+      const leaf=(cx,cy,len,ang,col)=>{
+        const pts=[];
+        for(let i=0;i<=20;i++){ const t=i/20; pts.push([t*len,-Math.sin(t*Math.PI)*len*0.30]); }
+        for(let i=20;i>=0;i--){ const t=i/20; pts.push([t*len,Math.sin(t*Math.PI)*len*0.30]); }
+        const ca=Math.cos(ang), sa=Math.sin(ang);
+        const abs=pts.map(([x,y])=>[cx+x*ca-y*sa, cy+x*sa+y*ca]);
+        const segs=[]; let prev=abs[0];
+        for(const pt of abs.slice(1)){ segs.push([pt[0]-prev[0],pt[1]-prev[1]]); prev=pt; }
+        doc.setFillColor(...col);
+        doc.lines(segs, abs[0][0], abs[0][1], [1,1], 'F', true);
+      };
+      leaf(195.7,12.9,3.4,-0.62,[22,128,66]);
+      leaf(195.7,13.25,3.1,0.38,[16,102,52]);
+      for(const [bx,by] of [[195.9,11.95],[197.05,12.75],[195.85,13.65]]){
+        doc.setFillColor(227,6,19); doc.setDrawColor(255,255,255); doc.setLineWidth(0.16);
+        doc.circle(bx,by,0.56,'FD');
+      }
+    })();
     doc.setFont('helvetica','bold'); doc.setFontSize(18);
-    const full='XPO LOGISTICS'; const startX=105-(doc.getTextWidth(full)/2);
-    doc.setTextColor(227,6,19); doc.text('XP',startX,22);
-    // La O de XPO es la bola de Navidad dorada, a la altura de la P
-    const oX=startX+doc.getTextWidth('XP')+doc.getTextWidth('O')/2;
-    doc.setFillColor(212,160,32); doc.circle(oX,19.4,3.1,'F');
-    doc.setFillColor(255,255,255); doc.circle(oX-1.1,18.3,0.7,'F');
-    doc.setFillColor(190,150,60); doc.roundedRect(oX-1,15.6,2,1.2,0.3,0.3,'F');
-    doc.setTextColor(...TEXT); doc.text(' LOGISTICS',startX+doc.getTextWidth('XPO'),22);
+    const full='XPO LOGISTICS'; const xpoPart='XPO '; const startX=105-(doc.getTextWidth(full)/2);
+    doc.setTextColor(227,6,19); doc.text(xpoPart,startX,22);
+    doc.setTextColor(...TEXT); doc.text('LOGISTICS',startX+doc.getTextWidth(xpoPart),22);
+    // Toque navideño estilo Apple: la O de XPO como bola de Navidad dorada
+    (function drawBaubleO(){
+      const ox=startX+doc.getTextWidth('XP');
+      const ow=doc.getTextWidth('XPO')-doc.getTextWidth('XP');
+      const cx=ox+ow/2, cy=19.65;
+      doc.setDrawColor(180,160,110); doc.setLineWidth(0.3); doc.line(cx,11.6,cx,15.3);
+      doc.setDrawColor(201,162,39); doc.setLineWidth(0.32); doc.circle(cx,11.0,0.85,'D');
+      doc.setFillColor(201,162,39); doc.roundedRect(cx-1.7,15.25,3.4,1.6,0.45,0.45,'F');
+      doc.setDrawColor(160,126,28); doc.setLineWidth(0.22);
+      for(const dx of [-0.85,0,0.85]) doc.line(cx+dx,15.45,cx+dx,16.65);
+      doc.setDrawColor(232,197,106); doc.setLineWidth(0.38);
+      doc.ellipse(cx,cy,ow/2+0.75,3.05,'D');
+      doc.setFillColor(255,205,205); doc.circle(cx-1.35,cy-1.35,0.55,'F');
+      const sx2=cx+5.6, sy2=13.6, r=1.25;
+      const pts=[[sx2,sy2-r],[sx2+r*0.22,sy2-r*0.22],[sx2+r,sy2],[sx2+r*0.22,sy2+r*0.22],
+                 [sx2,sy2+r],[sx2-r*0.22,sy2+r*0.22],[sx2-r,sy2],[sx2-r*0.22,sy2-r*0.22]];
+      const segs=[]; let prev=pts[0];
+      for(const pt of pts.slice(1)){ segs.push([pt[0]-prev[0],pt[1]-prev[1]]); prev=pt; }
+      doc.setFillColor(232,197,106);
+      doc.lines(segs, pts[0][0], pts[0][1], [1,1], 'F', true);
+    })();
     const fecha=new Date(); const fechaLarga=fecha.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
     const fechaFinal=fechaLarga.charAt(0).toUpperCase()+fechaLarga.slice(1);
     doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(150,150,155); doc.text(fechaFinal,105,28,{align:'center'});
