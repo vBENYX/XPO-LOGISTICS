@@ -88,6 +88,16 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 
 
 
+
+/* Cabecera Apple: transparente arriba, cristal al hacer scroll; título grande que se encoge */
+.hdr{transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+body:not(.hdr-scroll) .hdr{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent;box-shadow:none}
+.logo{transition:font-size .35s cubic-bezier(.32,.72,0,1)}
+.logo-icono{transition:width .35s cubic-bezier(.32,.72,0,1),height .35s cubic-bezier(.32,.72,0,1)}
+body:not(.hdr-scroll) .logo{font-size:19px}
+body:not(.hdr-scroll) .logo-icono{width:36px;height:36px;border-radius:10px}
+body.hdr-scroll .hdr{border-bottom:.5px solid rgba(60,60,67,.18)}
+
 /* SHEET */
 .sheet{
   width:100%; background:var(--card); border:.5px solid var(--hair);
@@ -1992,6 +2002,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   });
   const onScroll=()=>{
     const y=window.scrollY;
+    document.body.classList.toggle('hdr-scroll',y>24);
     const head=$('listHead');
     if(head){ const top=head.getBoundingClientRect().top; const stuck=top<=parseFloat(getComputedStyle(head).top)+2; head.classList.toggle('stuck',stuck); document.body.classList.toggle('sum-stuck',stuck&&window.innerWidth<1024); }
   };
