@@ -155,6 +155,11 @@ body.hora-manana{--bg2:#f2f7ff} body.hora-tarde{--bg2:#fff7ee} body.hora-noche{-
 .capsula .cap-persona-ico{position:relative}
 .capsula .cap-persona-ico::before{content:"";position:absolute;inset:3px;border-radius:50%;background:rgba(0,122,255,.12);z-index:-1}
 
+
+/* Cápsula más grande en móvil: zona táctil cómoda */
+@media (max-width:560px){.capsula{width:68px;height:54px}.capsula.expandida{width:168px}.capsula.expandida .cap-lado{width:38px}.capsula.expandida .cap-btn{width:38px;height:50px}}
+@media (max-width:360px){.capsula.expandida{width:160px}.capsula.expandida .cap-lado{width:36px}.capsula.expandida .cap-btn{width:36px}}
+
 /* SHEET */
 .sheet{
   width:100%; background:var(--card); border:.5px solid var(--hair);
