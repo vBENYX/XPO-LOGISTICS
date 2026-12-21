@@ -159,6 +159,21 @@ body{transition:background 1.2s ease}
 @media (max-width:560px){.capsula{width:68px;height:54px}.capsula.expandida{width:168px}.capsula.expandida .cap-lado{width:38px}.capsula.expandida .cap-btn{width:38px;height:50px}}
 @media (max-width:360px){.capsula.expandida{width:160px}.capsula.expandida .cap-lado{width:36px}.capsula.expandida .cap-btn{width:36px}}
 
+
+/* UI/UX: elevación, títulos pegados, relleno desde toque, zoom matrícula, progreso día, iconos dibujados, vuelo matrícula */
+.rec{transition:transform .35s cubic-bezier(.34,1.3,.64,1),box-shadow .35s ease}
+.rec:active{transform:translateY(-2px) scale(1.01);box-shadow:0 14px 34px rgba(0,0,0,.12)}
+.group-title,.list-title{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:5;background:rgba(242,242,247,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+button{position:relative;overflow:hidden}
+.ripple-uix{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rippleUix .6s ease-out forwards;pointer-events:none}
+@keyframes rippleUix{to{transform:scale(4);opacity:0}}
+.rec.zoom-uix{transform:scale(1.06);z-index:20;box-shadow:0 24px 60px rgba(0,0,0,.2)}
+.rec.zoom-uix .plate{font-size:26px;letter-spacing:.06em}
+#diaProgress{position:fixed;top:0;left:0;height:3px;background:#007AFF;border-radius:0 3px 3px 0;z-index:200;transition:width .8s cubic-bezier(.32,.72,0,1);width:0}
+.pill svg *{stroke-dasharray:60;stroke-dashoffset:60;animation:drawUix 1s ease forwards}
+@keyframes drawUix{to{stroke-dashoffset:0}}
+.vuelo-uix{position:fixed;z-index:300;font-weight:700;pointer-events:none;transition:all .65s cubic-bezier(.32,.72,0,1)}
+
 /* SHEET */
 .sheet{
   width:100%; background:var(--card); border:.5px solid var(--hair);
@@ -3622,6 +3637,24 @@ window.cerrarCapsula=function(id,clase){ var el=document.getElementById(id); if(
 <script>
 (function(){var h=new Date().getHours();document.body.classList.add(h<13?'hora-manana':h<21?'hora-tarde':'hora-noche');
 var g=document.getElementById('genPdf');if(g)g.addEventListener('click',function(){var r=g.getBoundingClientRect();var d=document.createElement('div');d.className='pdf-hoja';d.textContent='PDF';d.style.left=(r.left+r.width/2-17)+'px';d.style.top=(r.top-10)+'px';document.body.appendChild(d);d.animate([{transform:'translateY(0) scale(.6) rotate(-4deg)',opacity:0},{transform:'translateY(-46px) scale(1) rotate(2deg)',opacity:1,offset:.45},{transform:'translateY(-110px) scale(.85) rotate(6deg)',opacity:0}],{duration:950,easing:'cubic-bezier(.32,.72,0,1)'}).onfinish=function(){d.remove()};});})();
+</script>
+
+<script>
+(function(){var bar=document.createElement('div');bar.id='diaProgress';document.body.appendChild(bar);
+function prog(){try{var d=JSON.parse(localStorage.getItem('xpo-mobile-final-v4')||'[]');bar.style.width=Math.min(100,d.length/40*100)+'%'}catch(e){}}
+setInterval(prog,1500);prog();
+document.addEventListener('pointerdown',function(e){var b=e.target.closest('button');if(!b)return;var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='ripple-uix';sp.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.appendChild(sp);setTimeout(function(){sp.remove()},650);
+var rec=e.target.closest('.rec');if(rec){rec._zoomT=setTimeout(function(){rec.classList.add('zoom-uix')},450)}});
+document.addEventListener('pointerup',function(e){document.querySelectorAll('.rec.zoom-uix').forEach(function(r){r.classList.remove('zoom-uix')});document.querySelectorAll('.rec').forEach(function(r){clearTimeout(r._zoomT)})});
+})();
+</script>
+
+<script>
+(function(){var sx=0,sy=0,el=null;
+document.addEventListener('touchstart',function(e){el=e.target.closest('.rec');if(el){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+document.addEventListener('touchend',function(e){if(!el)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+if(dx>90&&Math.abs(dy)<40){var pill=el.querySelector('.pill');if(pill)pill.click()}el=null},{passive:true});
+})();
 </script>
 </body>
 </html>
