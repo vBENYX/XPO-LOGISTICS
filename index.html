@@ -120,6 +120,23 @@ body.hdr-scroll .hdr{border-bottom:.5px solid rgba(60,60,67,.18)}
 .capsula.activo #pushBtn>svg:first-child{opacity:0;transform:scale(.6);transition:opacity .25s ease,transform .35s ease}
 .capsula.activo #pushBtn .cap-tic-bell{opacity:1;transform:scale(1) rotate(0)}
 
+
+/* Microanimaciones 17-24 */
+.pill{transition:background .5s ease,color .5s ease}
+.rec{transition:transform .35s cubic-bezier(.34,1.3,.64,1),box-shadow .35s ease}
+.rec:active{transform:scale(1.012);box-shadow:0 14px 34px rgba(0,0,0,.13)}
+#flowTitle{position:relative}
+#flowTitle::after{content:"";position:absolute;left:50%;bottom:-7px;height:3px;border-radius:99px;background:#007AFF;transform:translateX(-50%);width:26px;transition:width .5s cubic-bezier(.32,.72,0,1)}
+body[data-step="2"] #flowTitle::after{width:52px}
+body[data-step="3"] #flowTitle::after{width:78px;background:#34C759}
+@keyframes tiembla{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+.is-duplicate{animation:tiembla .35s ease 1}
+.pdf-hoja{position:fixed;width:34px;height:44px;background:#fff;border-radius:5px;box-shadow:0 12px 30px rgba(0,0,0,.2);z-index:90;pointer-events:none;display:flex;align-items:center;justify-content:center;color:#FF3B30;font-size:9px;font-weight:800}
+body{transition:background 1.2s ease}
+body.hora-manana{--bg2:#f2f7ff} body.hora-tarde{--bg2:#fff7ee} body.hora-noche{--bg2:#eef0f7}
+.cap-hist-badge{transition:opacity .3s ease,transform .55s cubic-bezier(.34,1.8,.64,1)}
+.cap-tiempo .roll{height:1em}
+
 /* SHEET */
 .sheet{
   width:100%; background:var(--card); border:.5px solid var(--hair);
@@ -1365,7 +1382,7 @@ function findDuplicate(mat, excludeId=null){ const n=normalize(mat); if(!n) retu
 let curStep=1;
 function salienteExiste(n){ const a=document.querySelector('.screen.active'); return !!a && a.id!=='s'+n; }
 function showStep(n){
-  const avanza=n>curStep; const dir=n>=curStep?1:-1; curStep=n; if(avanza&&window.personaSenala) personaSenala(n);
+  const avanza=n>curStep; const dir=n>=curStep?1:-1; curStep=n; document.body.dataset.step=n; if(avanza&&window.personaSenala) personaSenala(n);
   const tit=$('flowTitle'), cur=tit.querySelector('.st-cur'), nuevo=['Matrícula','Estado','Detalle'][n-1];
   tit.querySelectorAll('.st-clone').forEach(c=>c.remove()); cur.getAnimations().forEach(a=>a.cancel());
   if(cur.textContent!==nuevo && !REDUCED && salienteExiste(n)){
@@ -3579,6 +3596,11 @@ body.inf-mode{background:#ffffff}
 window.cerrarCapsula=function(id,clase){ var el=document.getElementById(id); if(!el||!el.classList.contains(clase)) return; el.classList.add("cerrando-cap"); setTimeout(function(){ el.classList.remove(clase); el.classList.remove("cerrando-cap"); },330); };
 </script>
 
+
+<script>
+(function(){var h=new Date().getHours();document.body.classList.add(h<13?'hora-manana':h<21?'hora-tarde':'hora-noche');
+var g=document.getElementById('genPdf');if(g)g.addEventListener('click',function(){var r=g.getBoundingClientRect();var d=document.createElement('div');d.className='pdf-hoja';d.textContent='PDF';d.style.left=(r.left+r.width/2-17)+'px';d.style.top=(r.top-10)+'px';document.body.appendChild(d);d.animate([{transform:'translateY(0) scale(.6) rotate(-4deg)',opacity:0},{transform:'translateY(-46px) scale(1) rotate(2deg)',opacity:1,offset:.45},{transform:'translateY(-110px) scale(.85) rotate(6deg)',opacity:0}],{duration:950,easing:'cubic-bezier(.32,.72,0,1)'}).onfinish=function(){d.remove()};});})();
+</script>
 </body>
 </html>
 
