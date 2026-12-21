@@ -137,6 +137,16 @@ body.hora-manana{--bg2:#f2f7ff} body.hora-tarde{--bg2:#fff7ee} body.hora-noche{-
 .cap-hist-badge{transition:opacity .3s ease,transform .55s cubic-bezier(.34,1.8,.64,1)}
 .cap-tiempo .roll{height:1em}
 
+
+/* Cápsula: estiramiento líquido, iconos escalonados, badge que viaja */
+@keyframes capLiquida{0%{transform:translateY(-50%) scale(1,1)}35%{transform:translateY(-50%) scale(1.06,.94)}65%{transform:translateY(-50%) scale(.99,1.02)}100%{transform:translateY(-50%) scale(1,1)}}
+.capsula.expandida{animation:capLiquida .65s cubic-bezier(.32,.72,0,1)}
+.capsula .cap-lado{transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.3,.64,1)}
+.capsula.expandida .cap-campana{transition-delay:0ms}
+.capsula.expandida .cap-historial{transition-delay:45ms}
+.capsula.expandida .cap-llave{transition-delay:90ms}
+.capsula.expandida .cap-persona-ico.con-novedad .cap-novedad-punto{transform:translate(38px,-4px) scale(.35);transition:opacity .5s ease,transform .6s cubic-bezier(.34,1.2,.64,1)}
+
 /* SHEET */
 .sheet{
   width:100%; background:var(--card); border:.5px solid var(--hair);
