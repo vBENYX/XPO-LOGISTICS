@@ -147,6 +147,14 @@ body.hora-manana{--bg2:#f2f7ff} body.hora-tarde{--bg2:#fff7ee} body.hora-noche{-
 .capsula.expandida .cap-llave{transition-delay:90ms}
 .capsula.expandida .cap-persona-ico.con-novedad .cap-novedad-punto{transform:translate(38px,-4px) scale(.35);transition:opacity .5s ease,transform .6s cubic-bezier(.34,1.2,.64,1)}
 
+
+/* Cápsula integrada: mismo cristal que cabecera, iconos gris/azul, personita en azul suave */
+.capsula{background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid rgba(255,255,255,.65);box-shadow:0 10px 30px rgba(0,0,0,.08),var(--glass-edge)}
+.capsula .cap-lado{color:#8E8E93;transition:color .3s ease,opacity .3s ease,transform .45s cubic-bezier(.34,1.3,.64,1)}
+.capsula .cap-lado:active,.capsula.activo .cap-campana{color:#007AFF}
+.capsula .cap-persona-ico{position:relative}
+.capsula .cap-persona-ico::before{content:"";position:absolute;inset:3px;border-radius:50%;background:rgba(0,122,255,.12);z-index:-1}
+
 /* SHEET */
 .sheet{
   width:100%; background:var(--card); border:.5px solid var(--hair);
