@@ -86,9 +86,6 @@ input, textarea{ -webkit-appearance:none; appearance:none }
 .logo-icono{width:30px;height:30px;flex:none;border-radius:8px;background:linear-gradient(160deg,#0a84ff,#0060df);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,102,223,.28),inset 0 1px 0 rgba(255,255,255,.35)}
 .logo-icono svg{width:17px;height:17px}
 
-
-
-
 /* Cabecera Apple: transparente arriba, cristal al hacer scroll; título grande que se encoge */
 .hdr{transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
 body:not(.hdr-scroll) .hdr{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent;box-shadow:none}
@@ -98,11 +95,9 @@ body:not(.hdr-scroll) .logo{font-size:19px}
 body:not(.hdr-scroll) .logo-icono{width:36px;height:36px;border-radius:10px}
 body.hdr-scroll .hdr{border-bottom:.5px solid rgba(60,60,67,.18)}
 
-
 /* Logo plataformas apiladas; al expandirse la cápsula en móvil, el título se aparta */
 .logo>span:last-child{transition:opacity .3s ease,transform .35s cubic-bezier(.32,.72,0,1)}
 @media (max-width:560px){.hdr:has(.capsula.expandida,.capsula.alarga,.capsula.con-nombre,.capsula.reloj) .logo>span:last-child{opacity:0;transform:translateX(-8px)}}
-
 
 /* Microanimaciones 2026: dígitos rodantes, botón-tic, tic en fila, buscar muelle, campana-tic */
 .roll{display:inline-block;overflow:hidden;height:1em;line-height:1;vertical-align:-.12em}
@@ -120,7 +115,6 @@ body.hdr-scroll .hdr{border-bottom:.5px solid rgba(60,60,67,.18)}
 .capsula.activo #pushBtn>svg:first-child{opacity:0;transform:scale(.6);transition:opacity .25s ease,transform .35s ease}
 .capsula.activo #pushBtn .cap-tic-bell{opacity:1;transform:scale(1) rotate(0)}
 
-
 /* Microanimaciones 17-24 */
 .pill{transition:background .5s ease,color .5s ease}
 .rec{transition:transform .35s cubic-bezier(.34,1.3,.64,1),box-shadow .35s ease}
@@ -136,7 +130,6 @@ body{transition:background 1.2s ease}
 .cap-hist-badge{transition:opacity .3s ease,transform .55s cubic-bezier(.34,1.8,.64,1)}
 .cap-tiempo .roll{height:1em}
 
-
 /* Cápsula: estiramiento líquido, iconos escalonados, badge que viaja */
 @keyframes capLiquida{0%{transform:translateY(-50%) scale(1,1)}35%{transform:translateY(-50%) scale(1.06,.94)}65%{transform:translateY(-50%) scale(.99,1.02)}100%{transform:translateY(-50%) scale(1,1)}}
 .capsula.expandida{animation:capLiquida .65s cubic-bezier(.32,.72,0,1)}
@@ -146,7 +139,6 @@ body{transition:background 1.2s ease}
 .capsula.expandida .cap-llave{transition-delay:90ms}
 .capsula.expandida .cap-persona-ico.con-novedad .cap-novedad-punto{transform:translate(38px,-4px) scale(.35);transition:opacity .5s ease,transform .6s cubic-bezier(.34,1.2,.64,1)}
 
-
 /* Cápsula integrada: mismo cristal que cabecera, iconos gris/azul, personita en azul suave */
 .capsula{background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid rgba(255,255,255,.65);box-shadow:0 10px 30px rgba(0,0,0,.08),var(--glass-edge)}
 .capsula .cap-lado{color:#8E8E93;transition:color .3s ease,opacity .3s ease,transform .45s cubic-bezier(.34,1.3,.64,1)}
@@ -154,11 +146,9 @@ body{transition:background 1.2s ease}
 .capsula .cap-persona-ico{position:relative}
 .capsula .cap-persona-ico::before{content:"";position:absolute;inset:3px;border-radius:50%;background:rgba(0,122,255,.12);z-index:-1}
 
-
 /* Cápsula más grande en móvil: zona táctil cómoda */
 @media (max-width:560px){.capsula{width:68px;height:54px}.capsula.expandida{width:168px}.capsula.expandida .cap-lado{width:38px}.capsula.expandida .cap-btn{width:38px;height:50px}}
 @media (max-width:360px){.capsula.expandida{width:160px}.capsula.expandida .cap-lado{width:36px}.capsula.expandida .cap-btn{width:36px}}
-
 
 /* UI/UX: elevación, títulos pegados, relleno desde toque, zoom matrícula, progreso día, iconos dibujados, vuelo matrícula */
 .rec{transition:transform .35s cubic-bezier(.34,1.3,.64,1),box-shadow .35s ease}
@@ -172,7 +162,6 @@ button{position:relative;overflow:hidden}
 #diaProgress{position:fixed;top:0;left:0;height:3px;background:#007AFF;border-radius:0 3px 3px 0;z-index:200;transition:width .8s cubic-bezier(.32,.72,0,1);width:0}
 .pill svg *{stroke-dasharray:60;stroke-dashoffset:60;animation:drawUix 1s ease forwards}
 @keyframes drawUix{to{stroke-dashoffset:0}}
-.vuelo-uix{position:fixed;z-index:300;font-weight:700;pointer-events:none;transition:all .65s cubic-bezier(.32,.72,0,1)}
 
 /* SHEET */
 .sheet{
@@ -281,7 +270,6 @@ button{position:relative;overflow:hidden}
 .state.selected[data-est="VACÍA"] .state-ico{background:var(--blue); color:#fff; transform:scale(1.06)}
 .state.selected[data-est="AVERIADA"] .state-ico{background:var(--orange); color:#fff; transform:scale(1.06)}
 
-
 @keyframes appleTap{0%{transform:scale(1)}40%{transform:scale(.96)}70%{transform:scale(1.01)}100%{transform:scale(1)}}
 .state.tapped{animation:appleTap .45s var(--spring)}
 
@@ -299,8 +287,6 @@ button{position:relative;overflow:hidden}
 .state[data-est="CARGADA"] .state-ico{background:rgba(52,199,89,.14); color:#248a3d}
 .state[data-est="VACÍA"] .state-ico{background:rgba(0,122,255,.12); color:var(--blue)}
 .state[data-est="AVERIADA"] .state-ico{background:rgba(255,149,0,.15); color:#B25E00}
-
-
 
 .state.selected[data-est="CARGADA"] .lb{color:#248a3d}
 .state.selected[data-est="VACÍA"] .lb{color:var(--blue)}
@@ -1078,7 +1064,6 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 
 @media (min-width:700px){.im-sheet{height:min(88dvh,780px)}}
 @media (min-width:700px){.admin-modal{align-items:center;padding:24px}.admin-sheet{border-radius:24px;padding-bottom:24px}.im-sheet{padding-bottom:calc(14px + env(safe-area-inset-bottom))}}
-
 
 </style>
 </head>
@@ -3632,7 +3617,6 @@ body.inf-mode{background:#ffffff}
 <script>
 window.cerrarCapsula=function(id,clase){ var el=document.getElementById(id); if(!el||!el.classList.contains(clase)) return; el.classList.add("cerrando-cap"); setTimeout(function(){ el.classList.remove(clase); el.classList.remove("cerrando-cap"); },330); };
 </script>
-
 
 <script>
 (function(){var h=new Date().getHours();document.body.classList.add(h<13?'hora-manana':h<21?'hora-tarde':'hora-noche');
