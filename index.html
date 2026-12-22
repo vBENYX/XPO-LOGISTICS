@@ -3666,9 +3666,12 @@ if(typeof Tesseract==='undefined')throw new Error('lector no cargado')
 var plate=null;
 for(var intento=0;intento<3&&!plate;intento++){
 var w=v.videoWidth,h=v.videoHeight,c=document.createElement('canvas');
-var cropY=h*(.34+intento*.03),cropH=h*(.32-intento*.04);
-c.width=w*2;c.height=cropH*2;var ctx=c.getContext('2d');
-ctx.drawImage(v,0,cropY,w,cropH,0,0,c.width,c.height);
+var vr=v.getBoundingClientRect(),fr=$('camFrame').getBoundingClientRect();
+var scale=Math.max(vr.width/w,vr.height/h),offX=(vr.width-w*scale)/2,offY=(vr.height-h*scale)/2;
+var sx=(fr.left-vr.left-offX)/scale,sy=(fr.top-vr.top-offY)/scale,sw=fr.width/scale,sh=fr.height/scale;
+sx+=sw*.02;sy+=sh*.08;sw*=.96;sh*=.84;
+c.width=Math.round(sw*2);c.height=Math.round(sh*2);var ctx=c.getContext('2d');
+ctx.drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);
 var img=ctx.getImageData(0,0,c.width,c.height),d=img.data;for(var k=0;k<d.length;k+=4){var val=d[k]>110?255:0;d[k]=d[k+1]=d[k+2]=val}ctx.putImageData(img,0,0);
 var r=await Tesseract.recognize(c,'eng',{tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',tessedit_pageseg_mode:'7'});window.__ultimaLectura=r.data.text;
 plate=fixPlate((r.data.text||'').toUpperCase());
