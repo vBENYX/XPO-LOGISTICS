@@ -159,6 +159,11 @@ button{position:relative;overflow:hidden}
 .pill svg *{stroke-dasharray:60;stroke-dashoffset:60;animation:drawUix 1s ease forwards}
 @keyframes drawUix{to{stroke-dashoffset:0}}
 
+
+/* IA local matrícula */
+#iaBtn{margin-top:10px;width:100%;height:48px;border:0;border-radius:14px;background:rgba(0,122,255,.12);color:#007AFF;font:600 15px -apple-system,sans-serif}
+#iaStatus{margin-top:8px;text-align:center;color:#8E8E93;font:13px -apple-system,sans-serif;min-height:16px}
+
 /* SHEET */
 .sheet{
   width:100%; background:var(--card); border:.5px solid var(--hair);
@@ -1114,7 +1119,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
       <div class="screen active" id="s1">
         <div class="step-desc">Matrícula de la plataforma</div>
         <div class="input-wrap">
-          <input id="matriculaInput" aria-label="Matrícula de la plataforma" class="input-apple" placeholder="1234 BCD" maxlength="30" autocomplete="off" autocapitalize="characters" enterkeyhint="next" spellcheck="false"/>
+          <input id="matriculaInput" aria-label="Matrícula de la plataforma" class="input-apple" placeholder="1234 BCD" maxlength="30" autocomplete="off" autocapitalize="characters" enterkeyhint="next" spellcheck="false"/><button id="iaBtn" type="button">Foto de la matrícula con IA local</button><input id="iaFile" type="file" accept="image/*" capture="environment" style="display:none"><div id="iaStatus"></div>
           <div class="input-status" id="matStatus" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>
           <div id="dupHint" class="dup-hint" aria-live="polite"></div>
         </div>
@@ -3635,6 +3640,47 @@ document.addEventListener('touchstart',function(e){el=e.target.closest('.rec');i
 document.addEventListener('touchend',function(e){if(!el)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
 if(dx>90&&Math.abs(dy)<40){var pill=el.querySelector('.pill');if(pill)pill.click()}el=null},{passive:true});
 })();
+</script>
+
+<script type="module">
+const $=id=>document.getElementById(id);
+let ocr=null;
+function fixPlate(t){t=(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'');let m=t.match(/R[0-9OQ]{4}[A-Z0-9]{3}/)||t.match(/[0-9OQ]{4}[A-Z0-9]{3}/);if(!m)return null;let raw=m[0];if(raw[0]==='R')raw=raw.slice(1);let p=raw.split('');
+for(let i=0;i<4;i++){if('OQD'.includes(p[i]))p[i]='0';if('IL'.includes(p[i]))p[i]='1';if(p[i]==='S')p[i]='5';if(p[i]==='B')p[i]='8';if(p[i]==='Z')p[i]='2'}
+for(let j=4;j<7;j++){if(p[j]==='0')p[j]='O';if(p[j]==='1')p[j]='I';if(p[j]==='5')p[j]='S';if(p[j]==='8')p[j]='B';if(p[j]==='2')p[j]='Z'}
+let s='R'+p.join('');return /^R[0-9]{4}[A-Z]{3}$/.test(s)?s:null}
+async function cropRedPlate(url){
+ const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});
+ const scale=Math.min(1,1400/img.naturalWidth),w=Math.round(img.naturalWidth*scale),h=Math.round(img.naturalHeight*scale);
+ const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');ctx.drawImage(img,0,0,w,h);
+ const d=ctx.getImageData(0,0,w,h).data;let minX=w,minY=h,maxX=0,maxY=0,count=0;
+ for(let y=0;y<h;y+=3)for(let x=0;x<w;x+=3){const k=(y*w+x)*4;if(d[k]>120&&d[k]>d[k+1]*1.6&&d[k]>d[k+2]*1.4){count++;if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y}}
+ if(count<200||maxX-minX<w*.25)return url;
+ const padX=(maxX-minX)*.04,padY=(maxY-minY)*.25;
+ const sx=Math.max(0,minX-padX),sy=Math.max(0,minY-padY),sw=Math.min(w-sx,(maxX-minX)+padX*2),sh=Math.min(h-sy,(maxY-minY)+padY*2);
+ const out=document.createElement('canvas');out.width=Math.round(sw*2);out.height=Math.round(sh*2);
+ out.getContext('2d').drawImage(c,sx,sy,sw,sh,0,0,out.width,out.height);
+ return out.toDataURL('image/png');
+}
+$('iaBtn').onclick=()=>$('iaFile').click();
+$('iaFile').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const url=URL.createObjectURL(file);
+ $('iaStatus').textContent='Cargando IA local (solo la primera vez)…';
+ try{
+  const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/dist/transformers.min.js');
+  env.allowLocalModels=false;
+  if(!ocr)ocr=await pipeline('image-to-text','Xenova/trocr-small-printed');
+  $('iaStatus').textContent='Buscando la placa roja y leyendo en tu móvil…';
+  const crop=await cropRedPlate(url);
+  const r=await ocr(crop);
+  const raw=r[0]?.generated_text||'';
+  const plate=fixPlate(raw);
+  if(plate){$('matriculaInput').value=plate;$('matriculaInput').dispatchEvent(new Event('input',{bubbles:true}));$('iaStatus').textContent='Detectada: '+plate+' · foto descartada, no se subió.';if(navigator.vibrate)navigator.vibrate(60)}
+  else $('iaStatus').textContent='Leí: '+raw+' — prueba más cerca y de frente.';
+ }catch(err){$('iaStatus').textContent='Error: '+(err.message||err)}
+ URL.revokeObjectURL(url);e.target.value='';
+});
 </script>
 </body>
 </html>
