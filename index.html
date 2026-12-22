@@ -3662,7 +3662,7 @@ var s='R'+p.join('');return /^R[0-9]{4}[A-Z]{3}$/.test(s)?s:null}
 $('camShot').onclick=async function(){var v=$('camVideo');
 $('camStatus').textContent='Leyendo…';
 try{
-if(!worker){worker=await Tesseract.createWorker('eng');await worker.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',tessedit_pageseg_mode:'7'})}
+if(typeof Tesseract==='undefined')throw new Error('lector no cargado')
 var plate=null;
 for(var intento=0;intento<3&&!plate;intento++){
 var w=v.videoWidth,h=v.videoHeight,c=document.createElement('canvas');
@@ -3670,12 +3670,12 @@ var cropY=h*(.34+intento*.03),cropH=h*(.32-intento*.04);
 c.width=w*2;c.height=cropH*2;var ctx=c.getContext('2d');
 ctx.drawImage(v,0,cropY,w,cropH,0,0,c.width,c.height);
 var img=ctx.getImageData(0,0,c.width,c.height),d=img.data;for(var k=0;k<d.length;k+=4){var val=d[k]>110?255:0;d[k]=d[k+1]=d[k+2]=val}ctx.putImageData(img,0,0);
-var r=await worker.recognize(c);
+var r=await Tesseract.recognize(c,'eng',{tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',tessedit_pageseg_mode:'7'});window.__ultimaLectura=r.data.text;
 plate=fixPlate((r.data.text||'').toUpperCase());
 if(!plate)$('camStatus').textContent='Reintentando… mantén la matrícula en el marco';
 }
 if(plate){$('camStatus').textContent='Detectada: '+plate;$('matriculaInput').value=plate;$('matriculaInput').dispatchEvent(new Event('input',{bubbles:true}));if(navigator.vibrate)navigator.vibrate(60);setTimeout(close,1000)}
-else $('camStatus').textContent='No se leyó bien. Acércate, centra la matrícula en el marco y prueba otra vez.'}catch(e){$('camStatus').textContent='Error al leer. Prueba otra vez.'}};
+else $('camStatus').textContent='Leí: '+(window.__ultimaLectura||'nada')+' — centra solo la placa roja en el marco.'}catch(e){$('camStatus').textContent='Error: '+(e&&e.message?e.message:e)}};
 })();
 </script>
 </body>
