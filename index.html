@@ -3655,10 +3655,10 @@ function $(id){return document.getElementById(id)}
 $('camBtn').onclick=async function(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:2560},height:{ideal:1440}},audio:false});$('camVideo').srcObject=stream;$('camOverlay').classList.add('open')}catch(e){alert('No se pudo abrir la cámara. Revisa el permiso.')}};
 function close(){$('camOverlay').classList.remove('open');if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
 $('camClose').onclick=close;
-function fixPlate(t){t=t.replace(/[^A-Z0-9]/g,'');var m=t.match(/[0-9OQ]{4}[A-Z0-9]{3}/);if(!m)return null;var p=m[0].split('');
+function fixPlate(t){t=t.replace(/[^A-Z0-9]/g,'');var m=t.match(/R[0-9OQ]{4}[A-Z0-9]{3}/)||t.match(/[0-9OQ]{4}[A-Z0-9]{3}/);if(!m)return null;var raw=m[0];if(raw[0]==='R')raw=raw.slice(1);var p=raw.split('');
 for(var i=0;i<4;i++){if(p[i]==='O'||p[i]==='Q'||p[i]==='D')p[i]='0';if(p[i]==='I'||p[i]==='L')p[i]='1';if(p[i]==='S')p[i]='5';if(p[i]==='B')p[i]='8';if(p[i]==='Z')p[i]='2'}
 for(var j=4;j<7;j++){if(p[j]==='0')p[j]='O';if(p[j]==='1')p[j]='I';if(p[j]==='5')p[j]='S';if(p[j]==='8')p[j]='B';if(p[j]==='2')p[j]='Z'}
-var s=p.join('');return /^[0-9]{4}[A-Z]{3}$/.test(s)?s:null}
+var s='R'+p.join('');return /^R[0-9]{4}[A-Z]{3}$/.test(s)?s:null}
 $('camShot').onclick=async function(){var v=$('camVideo');
 $('camStatus').textContent='Leyendo…';
 try{
@@ -3668,8 +3668,8 @@ for(var intento=0;intento<3&&!plate;intento++){
 var w=v.videoWidth,h=v.videoHeight,c=document.createElement('canvas');
 var cropY=h*(.34+intento*.03),cropH=h*(.32-intento*.04);
 c.width=w*2;c.height=cropH*2;var ctx=c.getContext('2d');
-ctx.filter='grayscale(1) contrast(1.6) brightness(1.05)';
 ctx.drawImage(v,0,cropY,w,cropH,0,0,c.width,c.height);
+var img=ctx.getImageData(0,0,c.width,c.height),d=img.data;for(var k=0;k<d.length;k+=4){var val=d[k]>110?255:0;d[k]=d[k+1]=d[k+2]=val}ctx.putImageData(img,0,0);
 var r=await worker.recognize(c);
 plate=fixPlate((r.data.text||'').toUpperCase());
 if(!plate)$('camStatus').textContent='Reintentando… mantén la matrícula en el marco';
