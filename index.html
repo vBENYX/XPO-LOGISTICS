@@ -3337,7 +3337,7 @@ body.inf-mode{background:#ffffff}
     var burbuja=pintarMsg(chatRol,texto.slice(0,500),Date.now(),true);
     try{ await fetch(SB+"/rest/v1/xpo_chat_mensajes",{method:"POST",headers:Object.assign(chatCab(),{Prefer:"return=minimal"}),body:JSON.stringify({chat_id:chatActual.id,autor:chatRol,texto:texto.slice(0,500)})}); }catch(e){}
     burbuja.remove();
-    fetch(SB+"/functions/v1/avisos-push",{method:"POST",headers:chatCab(),body:JSON.stringify({accion:"chat-push",destino:chatRol==="admin"?chatActual.invitado_disp:"admin",nombre:(chatRol==="admin"?chatActual.admin_nombre:chatActual.invitado_nombre),texto:texto.slice(0,180)})}).catch(function(){});
+    if(!(chatRol==="admin"&&chatActual.invitado_disp&&String(chatActual.invitado_disp).indexOf("ayuda-")===0)) fetch(SB+"/functions/v1/avisos-push",{method:"POST",headers:chatCab(),body:JSON.stringify({accion:"chat-push",destino:chatRol==="admin"?chatActual.invitado_disp:"admin",nombre:(chatRol==="admin"?chatActual.admin_nombre:chatActual.invitado_nombre),texto:texto.slice(0,180)})}).catch(function(){});
     cargarMensajesChat();
   }
   $("chatEnviar").addEventListener("click",enviarChat);
