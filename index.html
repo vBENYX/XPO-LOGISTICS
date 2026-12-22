@@ -159,17 +159,6 @@ button{position:relative;overflow:hidden}
 .pill svg *{stroke-dasharray:60;stroke-dashoffset:60;animation:drawUix 1s ease forwards}
 @keyframes drawUix{to{stroke-dashoffset:0}}
 
-
-/* Cámara matrícula */
-#camBtn{margin-top:10px;width:100%;height:48px;border:0;border-radius:14px;background:rgba(0,122,255,.12);color:#007AFF;font:600 15px -apple-system,sans-serif}
-#camOverlay{position:fixed;inset:0;background:#000;z-index:400;display:none;flex-direction:column}
-#camOverlay.open{display:flex}
-#camVideo{flex:1;width:100%;object-fit:cover}
-#camFrame{position:absolute;left:8%;right:8%;top:38%;height:110px;border:3px solid #fff;border-radius:20px;box-shadow:0 0 0 9999px rgba(0,0,0,.35)}
-#camBar{padding:18px;background:#000;color:#fff;text-align:center;font:600 16px -apple-system,sans-serif}
-#camBar button{margin:10px 6px 0;height:48px;padding:0 22px;border:0;border-radius:999px;background:#007AFF;color:#fff;font:600 15px -apple-system,sans-serif}
-#camBar button.sec{background:rgba(255,255,255,.18)}
-
 /* SHEET */
 .sheet{
   width:100%; background:var(--card); border:.5px solid var(--hair);
@@ -1125,7 +1114,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
       <div class="screen active" id="s1">
         <div class="step-desc">Matrícula de la plataforma</div>
         <div class="input-wrap">
-          <input id="matriculaInput" aria-label="Matrícula de la plataforma" class="input-apple" placeholder="1234 BCD" maxlength="30" autocomplete="off" autocapitalize="characters" enterkeyhint="next" spellcheck="false"/><button id="camBtn" type="button">Escanear matrícula con la cámara</button>
+          <input id="matriculaInput" aria-label="Matrícula de la plataforma" class="input-apple" placeholder="1234 BCD" maxlength="30" autocomplete="off" autocapitalize="characters" enterkeyhint="next" spellcheck="false"/>
           <div class="input-status" id="matStatus" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>
           <div id="dupHint" class="dup-hint" aria-live="polite"></div>
         </div>
@@ -3645,40 +3634,6 @@ document.addEventListener('pointerup',function(e){document.querySelectorAll('.re
 document.addEventListener('touchstart',function(e){el=e.target.closest('.rec');if(el){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
 document.addEventListener('touchend',function(e){if(!el)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
 if(dx>90&&Math.abs(dy)<40){var pill=el.querySelector('.pill');if(pill)pill.click()}el=null},{passive:true});
-})();
-</script>
-<div id="camOverlay"><video id="camVideo" playsinline autoplay muted></video><div id="camFrame"></div><div id="camBar"><div id="camStatus">Apunta a la matrícula dentro del marco</div><button id="camShot" type="button">Leer matrícula</button><button id="camClose" class="sec" type="button">Cerrar</button></div></div>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-<script>
-(function(){var stream=null,worker=null;
-function $(id){return document.getElementById(id)}
-$('camBtn').onclick=async function(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:2560},height:{ideal:1440}},audio:false});$('camVideo').srcObject=stream;$('camOverlay').classList.add('open')}catch(e){alert('No se pudo abrir la cámara. Revisa el permiso.')}};
-function close(){$('camOverlay').classList.remove('open');if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
-$('camClose').onclick=close;
-function fixPlate(t){t=t.replace(/[^A-Z0-9]/g,'');var m=t.match(/R[0-9OQ]{4}[A-Z0-9]{3}/)||t.match(/[0-9OQ]{4}[A-Z0-9]{3}/);if(!m)return null;var raw=m[0];if(raw[0]==='R')raw=raw.slice(1);var p=raw.split('');
-for(var i=0;i<4;i++){if(p[i]==='O'||p[i]==='Q'||p[i]==='D')p[i]='0';if(p[i]==='I'||p[i]==='L')p[i]='1';if(p[i]==='S')p[i]='5';if(p[i]==='B')p[i]='8';if(p[i]==='Z')p[i]='2'}
-for(var j=4;j<7;j++){if(p[j]==='0')p[j]='O';if(p[j]==='1')p[j]='I';if(p[j]==='5')p[j]='S';if(p[j]==='8')p[j]='B';if(p[j]==='2')p[j]='Z'}
-var s='R'+p.join('');return /^R[0-9]{4}[A-Z]{3}$/.test(s)?s:null}
-$('camShot').onclick=async function(){var v=$('camVideo');
-$('camStatus').textContent='Leyendo…';
-try{
-if(typeof Tesseract==='undefined')throw new Error('lector no cargado')
-var plate=null;
-for(var intento=0;intento<3&&!plate;intento++){
-var w=v.videoWidth,h=v.videoHeight,c=document.createElement('canvas');
-var vr=v.getBoundingClientRect(),fr=$('camFrame').getBoundingClientRect();
-var scale=Math.max(vr.width/w,vr.height/h),offX=(vr.width-w*scale)/2,offY=(vr.height-h*scale)/2;
-var sx=(fr.left-vr.left-offX)/scale,sy=(fr.top-vr.top-offY)/scale,sw=fr.width/scale,sh=fr.height/scale;
-sx+=sw*.02;sy+=sh*.08;sw*=.96;sh*=.84;
-c.width=Math.round(sw*2);c.height=Math.round(sh*2);var ctx=c.getContext('2d');
-ctx.drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);
-var img=ctx.getImageData(0,0,c.width,c.height),d=img.data;for(var k=0;k<d.length;k+=4){var val=d[k]>110?255:0;d[k]=d[k+1]=d[k+2]=val}ctx.putImageData(img,0,0);
-var r=await Tesseract.recognize(c,'eng',{tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',tessedit_pageseg_mode:'7'});window.__ultimaLectura=r.data.text;
-plate=fixPlate((r.data.text||'').toUpperCase());
-if(!plate)$('camStatus').textContent='Reintentando… mantén la matrícula en el marco';
-}
-if(plate){$('camStatus').textContent='Detectada: '+plate;$('matriculaInput').value=plate;$('matriculaInput').dispatchEvent(new Event('input',{bubbles:true}));if(navigator.vibrate)navigator.vibrate(60);setTimeout(close,1000)}
-else $('camStatus').textContent='Leí: '+(window.__ultimaLectura||'nada')+' — centra solo la placa roja en el marco.'}catch(e){$('camStatus').textContent='Error: '+(e&&e.message?e.message:e)}};
 })();
 </script>
 </body>
