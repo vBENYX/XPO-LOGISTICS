@@ -3650,18 +3650,32 @@ if(dx>90&&Math.abs(dy)<40){var pill=el.querySelector('.pill');if(pill)pill.click
 <div id="camOverlay"><video id="camVideo" playsinline autoplay muted></video><div id="camFrame"></div><div id="camBar"><div id="camStatus">Apunta a la matrícula dentro del marco</div><button id="camShot" type="button">Leer matrícula</button><button id="camClose" class="sec" type="button">Cerrar</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
-(function(){var stream=null;
+(function(){var stream=null,worker=null;
 function $(id){return document.getElementById(id)}
-$('camBtn').onclick=async function(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920}},audio:false});$('camVideo').srcObject=stream;$('camOverlay').classList.add('open')}catch(e){alert('No se pudo abrir la cámara. Revisa el permiso.')}};
+$('camBtn').onclick=async function(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:2560},height:{ideal:1440}},audio:false});$('camVideo').srcObject=stream;$('camOverlay').classList.add('open')}catch(e){alert('No se pudo abrir la cámara. Revisa el permiso.')}};
 function close(){$('camOverlay').classList.remove('open');if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
 $('camClose').onclick=close;
-$('camShot').onclick=async function(){var v=$('camVideo'),c=document.createElement('canvas');var w=v.videoWidth,h=v.videoHeight;c.width=w;c.height=Math.round(h*.28);c.getContext('2d').drawImage(v,0,h*.36,w,h*.28,0,0,w,c.height);
+function fixPlate(t){t=t.replace(/[^A-Z0-9]/g,'');var m=t.match(/[0-9OQ]{4}[A-Z0-9]{3}/);if(!m)return null;var p=m[0].split('');
+for(var i=0;i<4;i++){if(p[i]==='O'||p[i]==='Q'||p[i]==='D')p[i]='0';if(p[i]==='I'||p[i]==='L')p[i]='1';if(p[i]==='S')p[i]='5';if(p[i]==='B')p[i]='8';if(p[i]==='Z')p[i]='2'}
+for(var j=4;j<7;j++){if(p[j]==='0')p[j]='O';if(p[j]==='1')p[j]='I';if(p[j]==='5')p[j]='S';if(p[j]==='8')p[j]='B';if(p[j]==='2')p[j]='Z'}
+var s=p.join('');return /^[0-9]{4}[A-Z]{3}$/.test(s)?s:null}
+$('camShot').onclick=async function(){var v=$('camVideo');
 $('camStatus').textContent='Leyendo…';
-try{var r=await Tesseract.recognize(c,'eng',{tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'});
-var txt=(r.data.text||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-var m=txt.match(/[0-9]{4}[A-Z]{3}/)||txt.match(/[A-Z0-9]{6,8}/);
-if(m){var plate=m[0];$('camStatus').textContent='Detectada: '+plate;$('matriculaInput').value=plate;$('matriculaInput').dispatchEvent(new Event('input',{bubbles:true}));setTimeout(close,900)}
-else $('camStatus').textContent='No se leyó. Acércate un poco y prueba otra vez.'}catch(e){$('camStatus').textContent='Error al leer. Prueba otra vez.'}};
+try{
+if(!worker){worker=await Tesseract.createWorker('eng');await worker.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',tessedit_pageseg_mode:'7'})}
+var plate=null;
+for(var intento=0;intento<3&&!plate;intento++){
+var w=v.videoWidth,h=v.videoHeight,c=document.createElement('canvas');
+var cropY=h*(.34+intento*.03),cropH=h*(.32-intento*.04);
+c.width=w*2;c.height=cropH*2;var ctx=c.getContext('2d');
+ctx.filter='grayscale(1) contrast(1.6) brightness(1.05)';
+ctx.drawImage(v,0,cropY,w,cropH,0,0,c.width,c.height);
+var r=await worker.recognize(c);
+plate=fixPlate((r.data.text||'').toUpperCase());
+if(!plate)$('camStatus').textContent='Reintentando… mantén la matrícula en el marco';
+}
+if(plate){$('camStatus').textContent='Detectada: '+plate;$('matriculaInput').value=plate;$('matriculaInput').dispatchEvent(new Event('input',{bubbles:true}));if(navigator.vibrate)navigator.vibrate(60);setTimeout(close,1000)}
+else $('camStatus').textContent='No se leyó bien. Acércate, centra la matrícula en el marco y prueba otra vez.'}catch(e){$('camStatus').textContent='Error al leer. Prueba otra vez.'}};
 })();
 </script>
 </body>
