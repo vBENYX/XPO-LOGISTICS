@@ -184,6 +184,10 @@ button{position:relative;overflow:hidden}
 .recuperar{display:none;width:100%;margin-top:10px;padding:11px;border:0;border-radius:var(--r-md);background:rgba(0,122,255,.10);color:#007AFF;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .recuperar.show{display:block}
 
+
+.recuperar{transition:all .55s cubic-bezier(.34,1.25,.64,1);overflow:hidden;white-space:nowrap}
+.recuperar.encogido{width:auto;margin-left:auto;padding:8px 14px;border-radius:999px;font-size:13px}
+
 /* SHEET */
 .sheet{
   width:100%; background:var(--card); border:.5px solid var(--hair);
@@ -1590,7 +1594,7 @@ function slideReset(){const k=$('slideKnob'),f=$('slideFill'),t=$('slideText'),b
 const PAP_KEY='xpo-papelera',COPIA_KEY='xpo-copia-dia';
 function guardarPapelera(d){try{localStorage.setItem(PAP_KEY,JSON.stringify({data:d,ts:Date.now()}))}catch{} pintarRecuperar()}
 function pintarRecuperar(){const b=$('recuperarBtn');if(!b)return;let pap=null;try{pap=JSON.parse(localStorage.getItem(PAP_KEY)||'null')}catch{}const resta=pap?pap.ts+5*3600*1000-Date.now():0;
- if(pap&&pap.data&&pap.data.length&&resta>0&&!data.length){const h=Math.floor(resta/3600000),m=Math.floor(resta%3600000/60000);b.textContent='Recuperar registro borrado ('+pap.data.length+') · quedan '+(h?h+'h ':'')+m+'m';b.classList.add('show');b.onclick=()=>{data=pap.data;save();render();try{localStorage.removeItem(PAP_KEY)}catch{}pintarRecuperar();toast('Registro recuperado','success')}}
+ if(pap&&pap.data&&pap.data.length&&resta>0&&!data.length){const h=Math.floor(resta/3600000),m=Math.floor(resta%3600000/60000);const txtFull='Recuperar registro borrado ('+pap.data.length+') · quedan '+(h?h+'h ':'')+m+'m';if(!b.classList.contains('encogido'))b.textContent=txtFull;b.classList.add('show');clearTimeout(b._encT);b._encT=setTimeout(()=>{b.classList.add('encogido');b.textContent='Recuperar · '+(h?h+'h ':'')+m+'m'},3500);b.onclick=()=>{if(b.classList.contains('encogido')){b.classList.remove('encogido');b.textContent=txtFull;clearTimeout(b._encT);b._encT=setTimeout(()=>{b.classList.add('encogido');b.textContent='Recuperar · '+(h?h+'h ':'')+m+'m'},4000);return}data=pap.data;save();render();try{localStorage.removeItem(PAP_KEY)}catch{}b.classList.remove('encogido');pintarRecuperar();toast('Registro recuperado','success')}}
  else{if(pap&&resta<=0)try{localStorage.removeItem(PAP_KEY)}catch{}b.classList.remove('show')}}
 setInterval(pintarRecuperar,60000);
 try{if(!data.length){const c=JSON.parse(localStorage.getItem(COPIA_KEY)||'null');if(c&&c.data&&c.data.length&&c.fecha===new Date().toDateString()&&!localStorage.getItem(PAP_KEY))guardarPapelera(c.data)}}catch{}
