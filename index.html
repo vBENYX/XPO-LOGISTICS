@@ -159,6 +159,16 @@ button{position:relative;overflow:hidden}
 .pill svg *{stroke-dasharray:60;stroke-dashoffset:60;animation:drawUix 1s ease forwards}
 @keyframes drawUix{to{stroke-dashoffset:0}}
 
+
+/* Deslizar para borrar */
+.slide-borrar{position:relative;width:100%;height:52px;border-radius:999px;background:rgba(118,118,128,.12);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.slide-fill{position:absolute;inset:0;width:0;background:linear-gradient(90deg,rgba(255,59,48,.18),rgba(255,59,48,.32));border-radius:999px}
+.slide-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--red);font-weight:600;font-size:15px;pointer-events:none;transition:opacity .2s}
+.slide-knob{position:absolute;left:4px;top:4px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.14);cursor:grab;will-change:transform}
+.slide-borrar.hecho{background:rgba(52,199,89,.16)} .slide-borrar.hecho .slide-text{color:#248A3D}
+@keyframes slideShine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.slide-text{background:linear-gradient(90deg,var(--red) 40%,#ff8a80 50%,var(--red) 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:slideShine 2.6s linear infinite}
+
 /* SHEET */
 .sheet{
   width:100%; background:var(--card); border:.5px solid var(--hair);
@@ -1145,7 +1155,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
   <div class="actions">
     <button class="btn btn-share" id="shareInforme">Compartir informe web</button>
     <button class="btn btn-dark" id="genPdf">Generar PDF</button>
-    <button class="btn btn-hold" id="clearAll"><div class="hold-content"><span class="hold-icon"><svg class="hold-ring" width="27" height="27" viewBox="0 0 27 27" fill="none" aria-hidden="true"><circle class="ring-fondo" cx="13.5" cy="13.5" r="11" stroke-width="2.2"/><circle class="ring-progreso" id="holdRing" cx="13.5" cy="13.5" r="11" stroke-width="2.2"/></svg><svg class="hold-trash" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.2 7l.8 12.2A1.8 1.8 0 0 0 8.8 21h6.4a1.8 1.8 0 0 0 1.8-1.8L17.8 7"/><path d="M10 11v6M14 11v6"/></svg><svg class="hold-check" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span><span id="holdText">Mantén para borrar</span></div></button>
+    <div class="slide-borrar" id="clearAll" role="button" aria-label="Desliza para borrar"><div class="slide-fill" id="slideFill"></div><div class="slide-text" id="slideText">Desliza para borrar</div><div class="slide-knob" id="slideKnob"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.2 7l.8 12.2A1.8 1.8 0 0 0 8.8 21h6.4a1.8 1.8 0 0 0 1.8-1.8L17.8 7"/><path d="M10 11v6M14 11v6"/></svg></div></div>
   </div>
   <div class="admin-modal" id="adminLoginModal"><div class="bg" id="adminLoginBg"></div><div class="admin-sheet" role="dialog" aria-modal="true" aria-label="Administrador">
       <div class="grab"></div>
@@ -1558,16 +1568,9 @@ function render(){
   });
   box.appendChild(frag); observeRecs();
 }
-let holdRaf=null, holdProgress=0, holdActive=false, holdStart=0;
-const HOLD_MS=900;
-function holdTexto(txt){ const t=$('holdText'); if(t.textContent===txt) return; t.classList.add('cambia'); setTimeout(()=>{ t.textContent=txt; t.classList.remove('cambia'); },140); }
-function resetHold(){ holdProgress=0; holdActive=false; const b=$('clearAll'); if(holdRaf){ cancelAnimationFrame(holdRaf); holdRaf=null; } b.classList.add('retrocede'); const ring=$('holdRing'); ring.style.transition='stroke-dashoffset .38s cubic-bezier(.32,.72,0,1)'; ring.style.strokeDashoffset='69.12'; b.classList.remove('holding','hecho'); holdTexto('Mantén para borrar'); setTimeout(()=>b.classList.remove('retrocede'),400); }
-function startHold(){ if(!data.length){ toast('No hay registros','error'); return; } if(holdActive) return; holdActive=true; holdProgress=0; const b=$('clearAll'), ring=$('holdRing'); ring.style.transition='none'; ring.style.strokeDashoffset='69.12'; b.classList.remove('retrocede','hecho'); b.classList.add('holding'); holdTexto('Sigue manteniendo…'); if(navigator.vibrate) navigator.vibrate(10); holdStart=performance.now();
-  const paso=(now)=>{ if(!holdActive) return; holdProgress=Math.min((now-holdStart)/HOLD_MS*100,100); ring.style.strokeDashoffset=String(69.12*(1-holdProgress/100));
-    if(holdProgress>=100){ holdRaf=null; data=[]; save(); render(); if(window.personaPapelera) personaPapelera(); try{ localStorage.removeItem(DRAFT); localStorage.removeItem(LAST_REG_KEY); }catch{} b.classList.remove('holding'); b.classList.add('hecho'); holdTexto('Registros borrados'); if(navigator.vibrate) navigator.vibrate([30,40,30]); setTimeout(resetHold, 900); return; }
-    holdRaf=requestAnimationFrame(paso); };
-  holdRaf=requestAnimationFrame(paso); }
-function cancelHold(){ if(!holdActive||holdProgress>=100) return; resetHold(); }
+let slideX=0,slideDrag=false,slideDone=false;
+function slideReset(){const k=$('slideKnob'),f=$('slideFill'),t=$('slideText'),b=$('clearAll');k.style.transition='transform .5s cubic-bezier(.34,1.4,.64,1)';f.style.transition='width .5s cubic-bezier(.34,1.4,.64,1)';k.style.transform='translateX(0)';f.style.width='0';t.style.opacity=1;t.textContent='Desliza para borrar';b.classList.remove('hecho');slideX=0;slideDone=false}
+function slideBorrar(){if(slideDone)return;slideDone=true;const n=data.length;data=[];save();render();if(window.personaPapelera)personaPapelera();try{localStorage.removeItem(DRAFT);localStorage.removeItem(LAST_REG_KEY)}catch{}const b=$('clearAll'),t=$('slideText');b.classList.add('hecho');t.style.opacity=1;t.textContent=n+' registros borrados';if(navigator.vibrate)navigator.vibrate([30,40,30]);setTimeout(slideReset,1100)}
 const INACT_MS=5*60*60*1000; let inactTimeout=null;
 function showInactivityModal(){ if(!data.length) return; const lastStr=localStorage.getItem(LAST_REG_KEY); const last=lastStr?parseInt(lastStr):0; if(!last) return; if(Date.now()-last < INACT_MS) return; $('inactivityModal').classList.add('open'); if(navigator.vibrate) navigator.vibrate([20,30,20]); }
 function scheduleInactivityCheck(){ if(inactTimeout) clearTimeout(inactTimeout); let lastStr=null; try{ lastStr=localStorage.getItem(LAST_REG_KEY); }catch{} if(!lastStr) return; const last=parseInt(lastStr); const elapsed=Date.now()-last; const remaining=INACT_MS-elapsed; if(remaining<=0) showInactivityModal(); else inactTimeout=setTimeout(showInactivityModal, remaining); }
@@ -2047,9 +2050,11 @@ document.addEventListener('DOMContentLoaded', ()=>{
     $('matriculaInput').value=''; $('contenidoInput').value=''; $('charCount').textContent='0 / 120'; curMat=''; curEst=''; document.querySelectorAll('.state').forEach(c=>c.classList.remove('selected')); delete $('statesRow').dataset.sel; try{ localStorage.removeItem(DRAFT); }catch{} showStep(1); updateDupHint();
   });
   $('dupModal').addEventListener('click', e=>{ if(e.target.classList.contains('bg')){ e.currentTarget.classList.remove('open'); pendingDup={rec:null, existing:null}; } });
-  const clearBtn=$('clearAll');
-  clearBtn.addEventListener('pointerdown', e=>{ e.preventDefault(); startHold(); });
-  ['pointerup','pointercancel','pointerleave','blur'].forEach(ev=> clearBtn.addEventListener(ev, cancelHold));
+  const clearBtn=$('clearAll'),knob=$('slideKnob'),fill=$('slideFill'),stext=$('slideText');let startX=0,maxX=0,lastTick=0;
+  clearBtn.addEventListener('pointerdown',e=>{if(!data.length){toast('No hay registros','error');return}slideDrag=true;startX=e.clientX-slideX;maxX=clearBtn.clientWidth-52;knob.style.transition='none';fill.style.transition='none';clearBtn.setPointerCapture(e.pointerId);stext.textContent='Borrar '+data.length+' plataformas';if(navigator.vibrate)navigator.vibrate(8)});
+  clearBtn.addEventListener('pointermove',e=>{if(!slideDrag)return;slideX=Math.max(0,Math.min(maxX,e.clientX-startX));knob.style.transform='translateX('+slideX+'px) scale('+(1+slideX/maxX*.06)+')';fill.style.width=(slideX+48)+'px';stext.style.opacity=String(1-slideX/maxX*.75);const tick=Math.floor(slideX/maxX*4);if(tick>lastTick){lastTick=tick;if(navigator.vibrate)navigator.vibrate(6)}});
+  const slideEnd=()=>{if(!slideDrag)return;slideDrag=false;lastTick=0;if(slideX>=maxX*.85){knob.style.transition='transform .25s cubic-bezier(.32,.72,0,1)';knob.style.transform='translateX('+maxX+'px)';fill.style.width='100%';slideBorrar()}else slideReset()};
+  ['pointerup','pointercancel'].forEach(ev=>clearBtn.addEventListener(ev,slideEnd));
   $('inactKeep').addEventListener('click', ()=>{ $('inactivityModal').classList.remove('open'); saveLastReg(); scheduleInactivityCheck(); toast('Continuamos','default'); });
   $('inactClear').addEventListener('click', ()=>{ data=[]; save(); render(); if(window.personaPapelera) personaPapelera(); $('inactivityModal').classList.remove('open'); try{ localStorage.removeItem(DRAFT); localStorage.removeItem(LAST_REG_KEY); }catch{} toast('Limpieza hecha ✓','success'); saveLastReg(); scheduleInactivityCheck(); });
   $('inactivityModal').addEventListener('click', e=>{ if(e.target.classList.contains('bg')){ $('inactivityModal').classList.remove('open'); saveLastReg(); scheduleInactivityCheck(); } });
