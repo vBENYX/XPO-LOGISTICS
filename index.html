@@ -1338,7 +1338,8 @@ document.querySelectorAll('.state').forEach(el=>{
     el.classList.remove('tapped');
   });
 });
-const save=()=>{ try{ localStorage.setItem(KEY, JSON.stringify(data)); if(data.length)localStorage.setItem('xpo-copia-dia',JSON.stringify({data:data,fecha:new Date().toDateString()})); }catch{} };
+let avisoGuardadoT=0;const avisoFalloGuardar=()=>{const a=Date.now();if(a-avisoGuardadoT<10000)return;avisoGuardadoT=a;if(typeof toast==='function')toast('No se pudo guardar en este teléfono','error')};
+const save=()=>{ try{ localStorage.setItem(KEY, JSON.stringify(data)); if(data.length)localStorage.setItem('xpo-copia-dia',JSON.stringify({data:data,fecha:new Date().toDateString()})); }catch{ avisoFalloGuardar(); } };
 const saveLastReg=()=>{ try{ localStorage.setItem(LAST_REG_KEY, String(Date.now())); }catch{} };
 
 const avisoCola=[]; let avisoActual=null, avisoTimer=null, avisoUltimo='', avisoUltimoT=0;
@@ -1569,7 +1570,7 @@ let slideX=0,slideDrag=false,slideDone=false;
 function slideReset(){const k=$('slideKnob'),f=$('slideFill'),t=$('slideText'),b=$('clearAll');k.style.transition='transform .5s cubic-bezier(.34,1.4,.64,1)';f.style.transition='width .5s cubic-bezier(.34,1.4,.64,1)';k.style.transform='translateX(0)';f.style.width='0';t.style.opacity=1;t.textContent='Desliza para borrar';b.classList.remove('hecho');slideX=0;slideDone=false;pintarRecuperar()}
 
 const PAP_KEY='xpo-papelera',COPIA_KEY='xpo-copia-dia';
-function guardarPapelera(d){try{localStorage.setItem(PAP_KEY,JSON.stringify({data:d,ts:Date.now()}))}catch{} pintarRecuperar()}
+function guardarPapelera(d){try{localStorage.setItem(PAP_KEY,JSON.stringify({data:d,ts:Date.now()}))}catch{avisoFalloGuardar()} pintarRecuperar()}
 function pintarRecuperar(){const b=$('recuperarBtn'),cap=document.querySelector('.capsula');if(!b||!cap)return;let pap=null;try{pap=JSON.parse(localStorage.getItem(PAP_KEY)||'null')}catch{}const resta=pap?pap.ts+5*3600*1000-Date.now():0;
  if(pap&&pap.data&&pap.data.length&&resta>0&&!data.length){cap.classList.add('con-papelera');b.onclick=()=>{const f=new Date(pap.ts);$('popDia').textContent=f.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});$('popNum').textContent=pap.data.length;$('popHora').textContent=f.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});const r=Math.max(0,pap.ts+5*3600*1000-Date.now());$('popQueda').textContent=Math.floor(r/3600000)+'h '+Math.floor(r%3600000/60000)+'m';$('popPapelera').classList.add('show')};
  $('popCancelar').onclick=()=>$('popPapelera').classList.remove('show');
@@ -2467,7 +2468,7 @@ body.inf-mode{background:#ffffff}
     }
     return html+'</div></div>';
   }
-  function render(){
+  function renderInforme(){
     if(!informe||informe.caducado){view.innerHTML='<div class="inf-msg">Este recuento ha caducado.<br>Los enlaces duran 2 días; pide uno nuevo.</div>';return;}
     var plats=informe.plataformas||[];
     var cargadas=plats.filter(function(p){return p.estado==="CARGADA";});
@@ -2571,18 +2572,18 @@ body.inf-mode{background:#ffffff}
       barra(seleccionables);
     prevQuedan=_pq; prevHecha=_ph; prevFases=_pf; primeraVez=false;
     view.querySelectorAll("[data-sel]").forEach(function(r){
-      r.addEventListener("click",function(){selId=r.getAttribute("data-sel");render();});
+      r.addEventListener("click",function(){selId=r.getAttribute("data-sel");renderInforme();});
     });
     var act=document.getElementById("inf-actividad");
-    if(act) act.addEventListener("click",function(){verDescargas=!verDescargas;render();});
+    if(act) act.addEventListener("click",function(){verDescargas=!verDescargas;renderInforme();});
     var busc=document.getElementById("inf-buscar");
     if(busc){
-      busc.addEventListener("input",function(){filtro=busc.value;filtroFocus=true;render();});
+      busc.addEventListener("input",function(){filtro=busc.value;filtroFocus=true;renderInforme();});
       busc.addEventListener("blur",function(){filtroFocus=false;});
       if(filtroFocus){busc.focus();try{busc.setSelectionRange(busc.value.length,busc.value.length);}catch(e){}}
     }
     var limp=document.getElementById("inf-limpiar");
-    if(limp) limp.addEventListener("click",function(){filtro="";filtroFocus=true;render();});
+    if(limp) limp.addEventListener("click",function(){filtro="";filtroFocus=true;renderInforme();});
     view.querySelectorAll("button[data-act]").forEach(function(b){
       b.addEventListener("click",function(){ if(window._infBusy) return; window._infBusy=true; b.disabled=true;
         var id=b.getAttribute("data-id"), act=b.getAttribute("data-act");
@@ -2601,7 +2602,7 @@ body.inf-mode{background:#ffffff}
         else if(act==="reabrir"){fase="pendiente";}
         p.camion=camion||null; p.fase=fase;
         lastJson=JSON.stringify(informe);
-        render();
+        renderInforme();
         rpc("xpo_actualizar_plataforma",{p_token:token,p_id:id,p_camion:camion,p_fase:fase})
           .then(function(){window._infBusy=false;return cargar(true);})
           .catch(function(err){window._infBusy=false;console.error(err);if(typeof toast==="function")toast("Sin conexión: el cambio no se guardó","error");cargar(true);});
@@ -2611,7 +2612,7 @@ body.inf-mode{background:#ffffff}
   function cargar(force){
     return rpc("xpo_obtener_informe",{p_token:token}).then(function(data){
       var j=JSON.stringify(data);
-      if(force||j!==lastJson){informe=data;lastJson=j;render();}
+      if(force||j!==lastJson){informe=data;lastJson=j;renderInforme();}
     }).catch(function(err){
       console.error(err);
       if(!informe) view.innerHTML='<div class="inf-msg">No se pudo cargar el recuento.<br>Revisa tu conexión y recarga la página.</div>';
