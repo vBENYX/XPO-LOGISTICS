@@ -1112,6 +1112,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 </style>
 </head>
 <body>
+<div class="pop-papelera" id="popPapelera" role="dialog" aria-label="Recuperar registro borrado"><h4>Registro borrado</h4><p>Este registro se borró de la lista. Puedes recuperarlo entero, tal como estaba.</p><div class="pop-dato"><span>Día</span><b id="popDia">—</b></div><div class="pop-dato"><span>Plataformas</span><b id="popNum">—</b></div><div class="pop-dato"><span>Borrado a las</span><b id="popHora">—</b></div><div class="pop-dato"><span>Se pierde en</span><b id="popQueda">—</b></div><div class="pop-acciones"><button class="pop-can" id="popCancelar" type="button">Cancelar</button><button class="pop-rec" id="popRecuperar" type="button">Recuperar</button></div></div>
 <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
 <div class="chat-flotante" id="chatFlotante">
   <div class="chat-panel">
@@ -3692,6 +3693,6 @@ document.addEventListener('touchend',function(e){if(!el)return;var dx=e.changedT
 if(dx>90&&Math.abs(dy)<40){var pill=el.querySelector('.pill');if(pill)pill.click()}el=null},{passive:true});
 })();
 </script>
-<div class="pop-papelera" id="popPapelera" role="dialog" aria-label="Recuperar registro borrado"><h4>Registro borrado</h4><p>Este registro se borró de la lista. Puedes recuperarlo entero, tal como estaba.</p><div class="pop-dato"><span>Día</span><b id="popDia">—</b></div><div class="pop-dato"><span>Plataformas</span><b id="popNum">—</b></div><div class="pop-dato"><span>Borrado a las</span><b id="popHora">—</b></div><div class="pop-dato"><span>Se pierde en</span><b id="popQueda">—</b></div><div class="pop-acciones"><button class="pop-can" id="popCancelar" type="button">Cancelar</button><button class="pop-rec" id="popRecuperar" type="button">Recuperar</button></div></div></body>
+</body>
 </html>
 
