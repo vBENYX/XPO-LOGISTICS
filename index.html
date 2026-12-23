@@ -161,10 +161,10 @@ button{position:relative;overflow:hidden}
 
 
 /* Deslizar para borrar */
-.slide-borrar{position:relative;width:100%;height:52px;border-radius:999px;background:rgba(118,118,128,.12);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
-.slide-fill{position:absolute;inset:0;width:0;background:linear-gradient(90deg,rgba(255,59,48,.18),rgba(255,59,48,.32));border-radius:999px}
+.slide-borrar{position:relative;width:100%;height:44px;border-radius:var(--r-md);background:rgba(118,118,128,.12);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.slide-fill{position:absolute;inset:0;width:0;background:linear-gradient(90deg,rgba(255,59,48,.18),rgba(255,59,48,.32));border-radius:var(--r-md)}
 .slide-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--red);font-weight:600;font-size:15px;pointer-events:none;transition:opacity .2s}
-.slide-knob{position:absolute;left:4px;top:4px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.14);cursor:grab;will-change:transform}
+.slide-knob{position:absolute;left:4px;top:4px;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.14);cursor:grab;will-change:transform}
 .slide-borrar.hecho{background:rgba(52,199,89,.16)} .slide-borrar.hecho .slide-text{color:#248A3D}
 @keyframes slideShine{0%{background-position:-200% 0}100%{background-position:200% 0}}
 .slide-text{background:linear-gradient(90deg,var(--red) 40%,#ff8a80 50%,var(--red) 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:slideShine 2.6s linear infinite}
@@ -2051,8 +2051,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
   });
   $('dupModal').addEventListener('click', e=>{ if(e.target.classList.contains('bg')){ e.currentTarget.classList.remove('open'); pendingDup={rec:null, existing:null}; } });
   const clearBtn=$('clearAll'),knob=$('slideKnob'),fill=$('slideFill'),stext=$('slideText');let startX=0,maxX=0,lastTick=0;
-  clearBtn.addEventListener('pointerdown',e=>{if(!data.length){toast('No hay registros','error');return}slideDrag=true;startX=e.clientX-slideX;maxX=clearBtn.clientWidth-52;knob.style.transition='none';fill.style.transition='none';clearBtn.setPointerCapture(e.pointerId);stext.textContent='Borrar '+data.length+' plataformas';if(navigator.vibrate)navigator.vibrate(8)});
-  clearBtn.addEventListener('pointermove',e=>{if(!slideDrag)return;slideX=Math.max(0,Math.min(maxX,e.clientX-startX));knob.style.transform='translateX('+slideX+'px) scale('+(1+slideX/maxX*.06)+')';fill.style.width=(slideX+48)+'px';stext.style.opacity=String(1-slideX/maxX*.75);const tick=Math.floor(slideX/maxX*4);if(tick>lastTick){lastTick=tick;if(navigator.vibrate)navigator.vibrate(6)}});
+  clearBtn.addEventListener('pointerdown',e=>{if(!data.length){toast('No hay registros','error');return}slideDrag=true;startX=e.clientX-slideX;maxX=clearBtn.clientWidth-44;knob.style.transition='none';fill.style.transition='none';clearBtn.setPointerCapture(e.pointerId);stext.textContent='Borrar '+data.length+' plataformas';if(navigator.vibrate)navigator.vibrate(8)});
+  clearBtn.addEventListener('pointermove',e=>{if(!slideDrag)return;slideX=Math.max(0,Math.min(maxX,e.clientX-startX));knob.style.transform='translateX('+slideX+'px) scale('+(1+slideX/maxX*.06)+')';fill.style.width=(slideX+40)+'px';stext.style.opacity=String(1-slideX/maxX*.75);const tick=Math.floor(slideX/maxX*4);if(tick>lastTick){lastTick=tick;if(navigator.vibrate)navigator.vibrate(6)}});
   const slideEnd=()=>{if(!slideDrag)return;slideDrag=false;lastTick=0;if(slideX>=maxX*.85){knob.style.transition='transform .25s cubic-bezier(.32,.72,0,1)';knob.style.transform='translateX('+maxX+'px)';fill.style.width='100%';slideBorrar()}else slideReset()};
   ['pointerup','pointercancel'].forEach(ev=>clearBtn.addEventListener(ev,slideEnd));
   $('inactKeep').addEventListener('click', ()=>{ $('inactivityModal').classList.remove('open'); saveLastReg(); scheduleInactivityCheck(); toast('Continuamos','default'); });
