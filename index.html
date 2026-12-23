@@ -1361,7 +1361,7 @@ function avisoMostrar(){
   el.className='aviso '+type; el.style.transform=''; el.style.opacity='';
   void el.offsetWidth; el.classList.add('show');
   if(navigator.vibrate) navigator.vibrate(type==='error'?[30,30,30]:20);
-  clearTimeout(avisoTimer); avisoTimer=setTimeout(avisoCerrar, avisoActual.action?5200:(avisoDur[type]||2500));
+  clearTimeout(avisoTimer); avisoTimer=setTimeout(avisoCerrar, avisoActual.action?(avisoActual.action.ms||5200):(avisoDur[type]||2500));
 }
 function avisoCerrar(){
   const el=$('aviso'); if(!avisoActual) return;
@@ -1570,7 +1570,7 @@ function render(){
 }
 let slideX=0,slideDrag=false,slideDone=false;
 function slideReset(){const k=$('slideKnob'),f=$('slideFill'),t=$('slideText'),b=$('clearAll');k.style.transition='transform .5s cubic-bezier(.34,1.4,.64,1)';f.style.transition='width .5s cubic-bezier(.34,1.4,.64,1)';k.style.transform='translateX(0)';f.style.width='0';t.style.opacity=1;t.textContent='Desliza para borrar';b.classList.remove('hecho');slideX=0;slideDone=false}
-function slideBorrar(){if(slideDone)return;slideDone=true;const n=data.length;data=[];save();render();if(window.personaPapelera)personaPapelera();try{localStorage.removeItem(DRAFT);localStorage.removeItem(LAST_REG_KEY)}catch{}const b=$('clearAll'),t=$('slideText');b.classList.add('hecho');t.style.opacity=1;t.textContent=n+' registros borrados';if(navigator.vibrate)navigator.vibrate([30,40,30]);setTimeout(slideReset,1100)}
+function slideBorrar(){if(slideDone)return;slideDone=true;const n=data.length,copia=data.slice();data=[];save();render();if(window.personaPapelera)personaPapelera();try{localStorage.removeItem(DRAFT);localStorage.removeItem(LAST_REG_KEY)}catch{}const b=$('clearAll'),t=$('slideText');b.classList.add('hecho');t.style.opacity=1;t.textContent=n+' registros borrados';if(navigator.vibrate)navigator.vibrate([30,40,30]);setTimeout(slideReset,1100);toast('Registro borrado ('+n+')','default',{label:'Deshacer',ms:15000,fn:()=>{data=copia;save();render();toast('Registro recuperado','success')}})}
 const INACT_MS=5*60*60*1000; let inactTimeout=null;
 function showInactivityModal(){ if(!data.length) return; const lastStr=localStorage.getItem(LAST_REG_KEY); const last=lastStr?parseInt(lastStr):0; if(!last) return; if(Date.now()-last < INACT_MS) return; $('inactivityModal').classList.add('open'); if(navigator.vibrate) navigator.vibrate([20,30,20]); }
 function scheduleInactivityCheck(){ if(inactTimeout) clearTimeout(inactTimeout); let lastStr=null; try{ lastStr=localStorage.getItem(LAST_REG_KEY); }catch{} if(!lastStr) return; const last=parseInt(lastStr); const elapsed=Date.now()-last; const remaining=INACT_MS-elapsed; if(remaining<=0) showInactivityModal(); else inactTimeout=setTimeout(showInactivityModal, remaining); }
