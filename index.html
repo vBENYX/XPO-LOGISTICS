@@ -180,6 +180,10 @@ button{position:relative;overflow:hidden}
 
 @media (max-width:560px){.state{min-height:68px;padding:12px 2px}.state .state-ico{width:28px;height:28px}.state .state-ico svg{width:26px;height:26px}.state .lb{font-size:16px}}
 
+
+.recuperar{display:none;width:100%;margin-top:10px;padding:11px;border:0;border-radius:var(--r-md);background:rgba(0,122,255,.10);color:#007AFF;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.recuperar.show{display:block}
+
 /* SHEET */
 .sheet{
   width:100%; background:var(--card); border:.5px solid var(--hair);
@@ -1168,6 +1172,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
     <button class="btn btn-dark" id="genPdf">Generar PDF</button>
     <div class="slide-borrar" id="clearAll" role="button" aria-label="Desliza para borrar"><div class="slide-fill" id="slideFill"></div><div class="slide-text" id="slideText">Desliza para borrar</div><div class="slide-knob" id="slideKnob"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.2 7l.8 12.2A1.8 1.8 0 0 0 8.8 21h6.4a1.8 1.8 0 0 0 1.8-1.8L17.8 7"/><path d="M10 11v6M14 11v6"/></svg></div></div>
   </div>
+  <button class="recuperar" id="recuperarBtn" type="button"></button>
   <div class="admin-modal" id="adminLoginModal"><div class="bg" id="adminLoginBg"></div><div class="admin-sheet" role="dialog" aria-modal="true" aria-label="Administrador">
       <div class="grab"></div>
       <div class="admin-head">
@@ -1352,7 +1357,7 @@ document.querySelectorAll('.state').forEach(el=>{
     el.classList.remove('tapped');
   });
 });
-const save=()=>{ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch{} };
+const save=()=>{ try{ localStorage.setItem(KEY, JSON.stringify(data)); if(data.length)localStorage.setItem('xpo-copia-dia',JSON.stringify({data:data,fecha:new Date().toDateString()})); }catch{} };
 const saveLastReg=()=>{ try{ localStorage.setItem(LAST_REG_KEY, String(Date.now())); }catch{} };
 
 const avisoCola=[]; let avisoActual=null, avisoTimer=null, avisoUltimo='', avisoUltimoT=0;
@@ -1580,9 +1585,19 @@ function render(){
   box.appendChild(frag); observeRecs();
 }
 let slideX=0,slideDrag=false,slideDone=false;
-function slideReset(){const k=$('slideKnob'),f=$('slideFill'),t=$('slideText'),b=$('clearAll');k.style.transition='transform .5s cubic-bezier(.34,1.4,.64,1)';f.style.transition='width .5s cubic-bezier(.34,1.4,.64,1)';k.style.transform='translateX(0)';f.style.width='0';t.style.opacity=1;t.textContent='Desliza para borrar';b.classList.remove('hecho');slideX=0;slideDone=false}
+function slideReset(){const k=$('slideKnob'),f=$('slideFill'),t=$('slideText'),b=$('clearAll');k.style.transition='transform .5s cubic-bezier(.34,1.4,.64,1)';f.style.transition='width .5s cubic-bezier(.34,1.4,.64,1)';k.style.transform='translateX(0)';f.style.width='0';t.style.opacity=1;t.textContent='Desliza para borrar';b.classList.remove('hecho');slideX=0;slideDone=false;pintarRecuperar()}
+
+const PAP_KEY='xpo-papelera',COPIA_KEY='xpo-copia-dia';
+function guardarPapelera(d){try{localStorage.setItem(PAP_KEY,JSON.stringify({data:d,ts:Date.now()}))}catch{} pintarRecuperar()}
+function pintarRecuperar(){const b=$('recuperarBtn');if(!b)return;let pap=null;try{pap=JSON.parse(localStorage.getItem(PAP_KEY)||'null')}catch{}const resta=pap?pap.ts+5*3600*1000-Date.now():0;
+ if(pap&&pap.data&&pap.data.length&&resta>0&&!data.length){const h=Math.floor(resta/3600000),m=Math.floor(resta%3600000/60000);b.textContent='Recuperar registro borrado ('+pap.data.length+') · quedan '+(h?h+'h ':'')+m+'m';b.classList.add('show');b.onclick=()=>{data=pap.data;save();render();try{localStorage.removeItem(PAP_KEY)}catch{}pintarRecuperar();toast('Registro recuperado','success')}}
+ else{if(pap&&resta<=0)try{localStorage.removeItem(PAP_KEY)}catch{}b.classList.remove('show')}}
+setInterval(pintarRecuperar,60000);
+try{if(!data.length){const c=JSON.parse(localStorage.getItem(COPIA_KEY)||'null');if(c&&c.data&&c.data.length&&c.fecha===new Date().toDateString()&&!localStorage.getItem(PAP_KEY))guardarPapelera(c.data)}}catch{}
+pintarRecuperar();
+
 function restaurarKnob(){$('slideKnob').innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.2 7l.8 12.2A1.8 1.8 0 0 0 8.8 21h6.4a1.8 1.8 0 0 0 1.8-1.8L17.8 7"/><path d="M10 11v6M14 11v6"/></svg>';$('clearAll').classList.remove('deshacer');$('clearAll').onclick=null}
-function slideBorrar(){if(slideDone)return;slideDone=true;const n=data.length,copia=data.slice();data=[];save();render();if(window.personaPapelera)personaPapelera();try{localStorage.removeItem(DRAFT);localStorage.removeItem(LAST_REG_KEY)}catch{}const b=$('clearAll'),t=$('slideText'),fill=$('slideFill');b.classList.add('hecho');t.style.opacity=1;t.textContent=n+' registros borrados';if(navigator.vibrate)navigator.vibrate([30,40,30]);const k=$('slideKnob');k.style.transform='translateX(0)';k.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5L3 10l5 5"/><path d="M3 10h11a6 6 0 0 1 0 12h-3"/></svg>';b.classList.remove('hecho');b.classList.add('deshacer');fill.style.width='0';let seg=15;const cuenta=document.createElement('div');cuenta.className='slide-cuenta';b.appendChild(cuenta);cuenta.style.transition='width 15s linear';requestAnimationFrame(()=>cuenta.style.width='0');const pintar=()=>{t.style.opacity=1;t.innerHTML='Deshacer <span style="color:#8E8E93;font-weight:500">'+seg+'s</span>'};pintar();const iv=setInterval(()=>{seg--;if(seg<=0){clearInterval(iv);cuenta.remove();restaurarKnob();slideReset()}else pintar()},1000);b.onclick=()=>{clearInterval(iv);cuenta.remove();b.onclick=null;data=copia;save();render();restaurarKnob();slideReset();toast('Registro recuperado','success')}}
+function slideBorrar(){if(slideDone)return;slideDone=true;const n=data.length,copia=data.slice();guardarPapelera(copia);data=[];save();render();if(window.personaPapelera)personaPapelera();try{localStorage.removeItem(DRAFT);localStorage.removeItem(LAST_REG_KEY)}catch{}const b=$('clearAll'),t=$('slideText'),fill=$('slideFill');b.classList.add('hecho');t.style.opacity=1;t.textContent=n+' registros borrados';if(navigator.vibrate)navigator.vibrate([30,40,30]);const k=$('slideKnob');k.style.transform='translateX(0)';k.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5L3 10l5 5"/><path d="M3 10h11a6 6 0 0 1 0 12h-3"/></svg>';b.classList.remove('hecho');b.classList.add('deshacer');fill.style.width='0';let seg=15;const cuenta=document.createElement('div');cuenta.className='slide-cuenta';b.appendChild(cuenta);cuenta.style.transition='width 15s linear';requestAnimationFrame(()=>cuenta.style.width='0');const pintar=()=>{t.style.opacity=1;t.innerHTML='Deshacer <span style="color:#8E8E93;font-weight:500">'+seg+'s</span>'};pintar();const iv=setInterval(()=>{seg--;if(seg<=0){clearInterval(iv);cuenta.remove();restaurarKnob();slideReset()}else pintar()},1000);b.onclick=()=>{clearInterval(iv);cuenta.remove();b.onclick=null;data=copia;save();render();restaurarKnob();slideReset();toast('Registro recuperado','success')}}
 const INACT_MS=5*60*60*1000; let inactTimeout=null;
 function showInactivityModal(){ if(!data.length) return; const lastStr=localStorage.getItem(LAST_REG_KEY); const last=lastStr?parseInt(lastStr):0; if(!last) return; if(Date.now()-last < INACT_MS) return; $('inactivityModal').classList.add('open'); if(navigator.vibrate) navigator.vibrate([20,30,20]); }
 function scheduleInactivityCheck(){ if(inactTimeout) clearTimeout(inactTimeout); let lastStr=null; try{ lastStr=localStorage.getItem(LAST_REG_KEY); }catch{} if(!lastStr) return; const last=parseInt(lastStr); const elapsed=Date.now()-last; const remaining=INACT_MS-elapsed; if(remaining<=0) showInactivityModal(); else inactTimeout=setTimeout(showInactivityModal, remaining); }
