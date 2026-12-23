@@ -1176,7 +1176,6 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
     <button class="btn btn-dark" id="genPdf">Generar PDF</button>
     <div class="slide-borrar" id="clearAll" role="button" aria-label="Desliza para borrar"><div class="slide-fill" id="slideFill"></div><div class="slide-text" id="slideText">Desliza para borrar</div><div class="slide-knob" id="slideKnob"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.2 7l.8 12.2A1.8 1.8 0 0 0 8.8 21h6.4a1.8 1.8 0 0 0 1.8-1.8L17.8 7"/><path d="M10 11v6M14 11v6"/></svg></div></div>
   </div>
-  <button class="recuperar" id="recuperarBtn" type="button"></button>
   <div class="admin-modal" id="adminLoginModal"><div class="bg" id="adminLoginBg"></div><div class="admin-sheet" role="dialog" aria-modal="true" aria-label="Administrador">
       <div class="grab"></div>
       <div class="admin-head">
@@ -1227,6 +1226,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
         <h3>Última actividad</h3><p class="sub" id="histResumen">PDF e informes web recientes</p>
         <button class="admin-close" id="histCerrar" type="button" aria-label="Cerrar"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       </div>
+      <div class="presencia hist-sec" id="papeleraSec" style="display:none"><div class="presencia-tit"><span>Papelera</span></div><button class="recuperar show" id="recuperarBtn" type="button" style="margin-top:0"></button></div>
       <div class="presencia hist-sec" id="ayudaChats" style="display:none"><div class="presencia-tit"><span>Ayuda de instalación</span><span class="hist-count" id="ayudaCount"></span></div><div class="presencia-nombres" id="ayudaChatsNombres"></div></div>
       <div class="presencia hist-sec" id="presencia" style="display:none"><div class="presencia-tit"><span>En línea ahora</span><span class="hist-count" id="presenciaCount"></span></div><div class="presencia-fila" id="presenciaFila"></div></div>
       <div class="presencia hist-sec usuarios-app" id="usuariosApp" style="display:none"><div class="presencia-tit"><span>Usuarios con la app</span><span class="hist-tit-der"><button class="ver-todos-btn" id="usuariosVerTodos" type="button" style="display:none">Ver todos</button><span class="hist-count" id="usuariosCount"></span></span></div><div class="hist-list usuarios-lista" id="usuariosLista"></div></div>
@@ -1594,8 +1594,8 @@ function slideReset(){const k=$('slideKnob'),f=$('slideFill'),t=$('slideText'),b
 const PAP_KEY='xpo-papelera',COPIA_KEY='xpo-copia-dia';
 function guardarPapelera(d){try{localStorage.setItem(PAP_KEY,JSON.stringify({data:d,ts:Date.now()}))}catch{} pintarRecuperar()}
 function pintarRecuperar(){const b=$('recuperarBtn');if(!b)return;let pap=null;try{pap=JSON.parse(localStorage.getItem(PAP_KEY)||'null')}catch{}const resta=pap?pap.ts+5*3600*1000-Date.now():0;
- if(pap&&pap.data&&pap.data.length&&resta>0&&!data.length){const h=Math.floor(resta/3600000),m=Math.floor(resta%3600000/60000);const txtFull='Recuperar registro borrado ('+pap.data.length+') · quedan '+(h?h+'h ':'')+m+'m';if(!b.classList.contains('encogido'))b.textContent=txtFull;b.classList.add('show');clearTimeout(b._encT);b._encT=setTimeout(()=>{b.classList.add('encogido');b.textContent='Recuperar · '+(h?h+'h ':'')+m+'m'},3500);b.onclick=()=>{if(b.classList.contains('encogido')){b.classList.remove('encogido');b.textContent=txtFull;clearTimeout(b._encT);b._encT=setTimeout(()=>{b.classList.add('encogido');b.textContent='Recuperar · '+(h?h+'h ':'')+m+'m'},4000);return}data=pap.data;save();render();try{localStorage.removeItem(PAP_KEY)}catch{}b.classList.remove('encogido');pintarRecuperar();toast('Registro recuperado','success')}}
- else{if(pap&&resta<=0)try{localStorage.removeItem(PAP_KEY)}catch{}b.classList.remove('show')}}
+ if(pap&&pap.data&&pap.data.length&&resta>0&&!data.length){const h=Math.floor(resta/3600000),m=Math.floor(resta%3600000/60000);b.textContent='Recuperar registro borrado ('+pap.data.length+') · quedan '+(h?h+'h ':'')+m+'m';$('papeleraSec').style.display='';b.onclick=()=>{data=pap.data;save();render();try{localStorage.removeItem(PAP_KEY)}catch{}pintarRecuperar();toast('Registro recuperado','success')}}
+ else{if(pap&&resta<=0)try{localStorage.removeItem(PAP_KEY)}catch{}const sec=$('papeleraSec');if(sec)sec.style.display='none'}}
 setInterval(pintarRecuperar,60000);
 try{if(!data.length){const c=JSON.parse(localStorage.getItem(COPIA_KEY)||'null');if(c&&c.data&&c.data.length&&c.fecha===new Date().toDateString()&&!localStorage.getItem(PAP_KEY))guardarPapelera(c.data)}}catch{}
 pintarRecuperar();
