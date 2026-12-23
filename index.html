@@ -1602,7 +1602,7 @@ function pintarRecuperar(){const b=$('recuperarBtn'),cap=document.querySelector(
  $('popCancelar').onclick=()=>$('popPapelera').classList.remove('show');
  $('popRecuperar').onclick=()=>{let pp=null;try{pp=JSON.parse(localStorage.getItem(PAP_KEY)||'null')}catch{}if(!pp)return;data=pp.data;save();render();try{localStorage.removeItem(PAP_KEY)}catch{}$('popPapelera').classList.remove('show');pintarRecuperar();toast('Registro recuperado ('+pp.data.length+')','success')}}
  else{if(pap&&resta<=0)try{localStorage.removeItem(PAP_KEY)}catch{}cap.classList.remove('con-papelera')}const vis=cap.classList.contains('con-papelera')&&cap.classList.contains('expandida');if(vis){b.removeAttribute('aria-hidden');b.removeAttribute('tabindex')}else{b.setAttribute('aria-hidden','true');b.setAttribute('tabindex','-1')}}
-setInterval(pintarRecuperar,60000);
+setInterval(function(){if(!document.hidden)pintarRecuperar()},60000);
 try{if(!data.length){const c=JSON.parse(localStorage.getItem(COPIA_KEY)||'null');if(c&&c.data&&c.data.length&&c.fecha===new Date().toDateString()&&!localStorage.getItem(PAP_KEY))guardarPapelera(c.data)}}catch{}
 pintarRecuperar();
 document.addEventListener('click',e=>{const p=$('popPapelera');if(p&&p.classList.contains('show')&&!e.target.closest('#popPapelera,#recuperarBtn'))p.classList.remove('show')});
@@ -1613,7 +1613,7 @@ function slideBorrar(){if(slideDone)return;slideDone=true;const n=data.length,co
 const INACT_MS=5*60*60*1000; let inactTimeout=null;
 function showInactivityModal(){ if(!data.length) return; const lastStr=localStorage.getItem(LAST_REG_KEY); const last=lastStr?parseInt(lastStr):0; if(!last) return; if(Date.now()-last < INACT_MS) return; $('inactivityModal').classList.add('open'); if(navigator.vibrate) navigator.vibrate([20,30,20]); }
 function scheduleInactivityCheck(){ if(inactTimeout) clearTimeout(inactTimeout); let lastStr=null; try{ lastStr=localStorage.getItem(LAST_REG_KEY); }catch{} if(!lastStr) return; const last=parseInt(lastStr); const elapsed=Date.now()-last; const remaining=INACT_MS-elapsed; if(remaining<=0) showInactivityModal(); else inactTimeout=setTimeout(showInactivityModal, remaining); }
-setInterval(()=>{ const lastStr=localStorage.getItem(LAST_REG_KEY); if(!lastStr) return; if(Date.now()-parseInt(lastStr) > INACT_MS){ if(!$('inactivityModal').classList.contains('open') && data.length) showInactivityModal(); } }, 60*1000);
+setInterval(()=>{ if(document.hidden)return; const lastStr=localStorage.getItem(LAST_REG_KEY); if(!lastStr) return; if(Date.now()-parseInt(lastStr) > INACT_MS){ if(!$('inactivityModal').classList.contains('open') && data.length) showInactivityModal(); } }, 60*1000);
 let _jsPdfPromesa=null;
 function cargarJsPdf(){
   if(window.jspdf) return Promise.resolve();
@@ -2132,7 +2132,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     });
   });
   // time ago updater
-  setInterval(()=>{ if(data.length && !document.querySelector('.rec.expanded,.rec.swiping,.rec.open') && !$('recordsContainer').contains(document.activeElement)) render(); }, 60000);
+  setInterval(()=>{ if(!document.hidden&&data.length && !document.querySelector('.rec.expanded,.rec.swiping,.rec.open') && !$('recordsContainer').contains(document.activeElement)) render(); }, 60000);
   scheduleInactivityCheck(); try{ if(!localStorage.getItem(LAST_REG_KEY) && data.length===0) saveLastReg(); }catch{}
   updateDupHint(); updateOperarioUI();
 });
@@ -3531,12 +3531,12 @@ body.inf-mode{background:#ffffff}
       y0=null;
     },{passive:true});
   })();
-  setInterval(function(){ if(chatActual) cargarMensajesChat(); if(soyAdminChat()) buscarChatsAyuda(); else if(!chatActual) buscarChatInvitado(); },15000);
+  setInterval(function(){ if(document.hidden)return; if(chatActual) cargarMensajesChat(); if(soyAdminChat()) buscarChatsAyuda(); else if(!chatActual) buscarChatInvitado(); },15000);
   buscarChatsAyuda();
   window.addEventListener("pageshow",function(){ if(soyAdminChat()) buscarChatsAyuda(); });
   window.addEventListener("focus",function(){ if(soyAdminChat()) buscarChatsAyuda(); });
   presencia();
-  setInterval(presencia,30000);
+  setInterval(function(){if(!document.hidden)presencia()},30000);
   document.addEventListener("visibilitychange",function(){
     if(document.hidden){
       try{ fetch(SB+"/rest/v1/xpo_presencia?dispositivo=eq."+encodeURIComponent(dispId),{method:"PATCH",keepalive:true,headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({visto:new Date(Date.now()-120000).toISOString()})}).catch(function(){}); }catch(e){}
@@ -3548,7 +3548,7 @@ body.inf-mode{background:#ffffff}
   });
   window._vigilarActividad=vigilarActividad;
   vigilarActividad();
-  setInterval(vigilarActividad,60000);
+  setInterval(function(){if(!document.hidden)vigilarActividad()},60000);
   document.addEventListener("visibilitychange",function(){ if(!document.hidden) vigilarActividad(); });
   /* Realtime: Supabase avisa al instante; los intervalos quedan de respaldo */
   var realtimeIniciado=false;
@@ -3698,7 +3698,7 @@ var g=document.getElementById('genPdf');if(g)g.addEventListener('click',function
 <script>
 (function(){var bar=document.createElement('div');bar.id='diaProgress';document.body.appendChild(bar);
 function prog(){try{var d=JSON.parse(localStorage.getItem('xpo-mobile-final-v4')||'[]');bar.style.width=Math.min(100,d.length/40*100)+'%'}catch(e){}}
-setInterval(prog,1500);prog();
+setInterval(function(){if(!document.hidden)prog()},1500);prog();document.addEventListener('visibilitychange',function(){if(!document.hidden){prog();if(window.pintarRecuperar)pintarRecuperar()}});
 document.addEventListener('pointerdown',function(e){var b=e.target.closest('button');if(!b)return;var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='ripple-uix';sp.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.appendChild(sp);setTimeout(function(){sp.remove()},650);
 var rec=e.target.closest('.rec');if(rec){rec._zoomT=setTimeout(function(){rec.classList.add('zoom-uix')},450)}});
 document.addEventListener('pointerup',function(e){document.querySelectorAll('.rec.zoom-uix').forEach(function(r){r.classList.remove('zoom-uix')});document.querySelectorAll('.rec').forEach(function(r){clearTimeout(r._zoomT)})});
