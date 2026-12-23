@@ -22,12 +22,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"/>
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png"/>
 <link rel="manifest" href="manifest.webmanifest"/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie_light.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script defer id="sbJs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 :root{
   --blue:#007AFF; --blue-hover:#007AFF; --blue-press:#0066D6; --blue-soft:rgba(0,122,255,.11);
@@ -52,7 +47,7 @@
 html{-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility; overscroll-behavior:none; scroll-behavior:smooth}
 body{
   margin:0; background:var(--bg2); color:var(--t1);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",system-ui,sans-serif;
   letter-spacing:-.022em; line-height:1.47059; min-height:100dvh;
   user-select:none; -webkit-user-select:none;
 }
@@ -322,7 +317,7 @@ button{position:relative;overflow:hidden}
 .state .state-ico{width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:all .35s cubic-bezier(.32,.72,0,1); position:relative; z-index:1; background:transparent !important}
 .state .state-ico svg{width:22px; height:22px}
 .state.selected .state-ico svg *{fill:currentColor}
-.state .lb{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif; font-size:15px; font-weight:600; letter-spacing:-.01em; color:#6e6e73; line-height:1.1; transition:all .35s cubic-bezier(0.16,1,0.3,1); position:relative; z-index:1; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased}
+.state .lb{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif; font-size:15px; font-weight:600; letter-spacing:-.01em; color:#6e6e73; line-height:1.1; transition:all .35s cubic-bezier(0.16,1,0.3,1); position:relative; z-index:1; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased}
 .state.selected .lb{color:#000; font-weight:600; transform:none; letter-spacing:-.01em}
 .states .state:not(:first-child)::before{display:block; content:""; position:absolute; left:0; top:26%; height:48%; width:1px; background:rgba(0,0,0,.14); opacity:1; transition:opacity .25s ease}
 .states[data-sel="0"] .state:nth-child(2)::before{opacity:0}
@@ -544,14 +539,14 @@ body.sum-stuck .sum-capsule{opacity:1; transform:translate(-50%,0) scale(1)}
 }
 
 /* Resumen estilo Apple: sin puntitos, palabra en color SF Pro semibold */
-.w-k{font-size:13px; font-weight:600; letter-spacing:-.01em; text-transform:none; color:var(--t3); display:flex; align-items:center; gap:6px; margin-bottom:6px; transition:all .2s; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif}
+.w-k{font-size:13px; font-weight:600; letter-spacing:-.01em; text-transform:none; color:var(--t3); display:flex; align-items:center; gap:6px; margin-bottom:6px; transition:all .2s; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif}
 .w[data-k="CARGADA"] .w-k{color:#248a3d}
 .w[data-k="AVERIADA"] .w-k{color:#B25E00}
-.w-v{font-size:26px; font-weight:700; letter-spacing:-.03em; line-height:1; transition:all .3s var(--spring); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",system-ui,sans-serif; color:#1d1d1f}
+.w-v{font-size:26px; font-weight:700; letter-spacing:-.03em; line-height:1; transition:all .3s var(--spring); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif; color:#1d1d1f}
 @media (max-width:680px){ .w-k{font-size:11px; margin-bottom:4px} .w-v{font-size:22px} }
 
 /* AVISOS - cápsula flotante abajo, cristal oscuro Apple */
-.aviso{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translate(-50%,24px) scale(.96);background:linear-gradient(135deg,rgba(44,44,48,.82),rgba(18,18,20,.78) 48%,rgba(36,36,40,.84));-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3;padding:11px 18px 11px 12px;min-height:48px;border-radius:999px;box-shadow:0 14px 36px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.14);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .3s ease,bottom .45s cubic-bezier(.32,.72,0,1);z-index:300;display:flex;gap:10px;align-items:center;width:max-content;max-width:min(420px,calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.aviso{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translate(-50%,24px) scale(.96);background:linear-gradient(135deg,rgba(44,44,48,.82),rgba(18,18,20,.78) 48%,rgba(36,36,40,.84));-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3;padding:11px 18px 11px 12px;min-height:48px;border-radius:999px;box-shadow:0 14px 36px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.14);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .3s ease,bottom .45s cubic-bezier(.32,.72,0,1);z-index:300;display:flex;gap:10px;align-items:center;width:max-content;max-width:min(420px,calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .aviso.show{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
 .aviso .a-ico{width:26px;height:26px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:#007AFF}
@@ -750,7 +745,7 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .push-gate-msg{min-height:20px;margin-top:12px;font-size:15px;color:#d70015}
 /* Cápsula de cristal líquido: solo la personita; al tocarla emergen campana y escudo, cada uno actúa directo */
 .hdr-right{position:relative;width:58px;height:46px;flex:none}
-.capsula{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Segoe UI",system-ui,sans-serif;position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:5;overflow:hidden;display:flex;align-items:center;justify-content:center;width:58px;height:46px;padding:0 10px;border-radius:999px;background:rgba(251,251,253,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.13),inset 0 1px 0 rgba(255,255,255,.75),0 4px 16px rgba(0,0,0,.06);color:var(--t1);animation:capRespira 5s ease-in-out infinite;transition:width .65s cubic-bezier(.34,1.10,.64,1),height .65s cubic-bezier(.34,1.10,.64,1),padding .65s cubic-bezier(.34,1.10,.64,1),background .45s ease}
+.capsula{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",system-ui,sans-serif;position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:5;overflow:hidden;display:flex;align-items:center;justify-content:center;width:58px;height:46px;padding:0 10px;border-radius:999px;background:rgba(251,251,253,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.13),inset 0 1px 0 rgba(255,255,255,.75),0 4px 16px rgba(0,0,0,.06);color:var(--t1);animation:capRespira 5s ease-in-out infinite;transition:width .65s cubic-bezier(.34,1.10,.64,1),height .65s cubic-bezier(.34,1.10,.64,1),padding .65s cubic-bezier(.34,1.10,.64,1),background .45s ease}
 .capsula.expandida{padding:0 8px;background:rgba(251,251,253,.78)}
 .capsula::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.28) 50%,transparent 68%);transform:translateX(-120%);animation:capBrillo 7s ease-in-out infinite;pointer-events:none}
 @keyframes capRespira{0%,100%{box-shadow:inset 0 0 0 .5px rgba(60,60,67,.13),inset 0 1px 0 rgba(255,255,255,.75),0 4px 16px rgba(0,0,0,.06)}50%{box-shadow:inset 0 0 0 .5px rgba(60,60,67,.09),inset 0 1px 0 rgba(255,255,255,.85),0 6px 20px rgba(0,0,0,.085)}}
@@ -1619,9 +1614,22 @@ const INACT_MS=5*60*60*1000; let inactTimeout=null;
 function showInactivityModal(){ if(!data.length) return; const lastStr=localStorage.getItem(LAST_REG_KEY); const last=lastStr?parseInt(lastStr):0; if(!last) return; if(Date.now()-last < INACT_MS) return; $('inactivityModal').classList.add('open'); if(navigator.vibrate) navigator.vibrate([20,30,20]); }
 function scheduleInactivityCheck(){ if(inactTimeout) clearTimeout(inactTimeout); let lastStr=null; try{ lastStr=localStorage.getItem(LAST_REG_KEY); }catch{} if(!lastStr) return; const last=parseInt(lastStr); const elapsed=Date.now()-last; const remaining=INACT_MS-elapsed; if(remaining<=0) showInactivityModal(); else inactTimeout=setTimeout(showInactivityModal, remaining); }
 setInterval(()=>{ const lastStr=localStorage.getItem(LAST_REG_KEY); if(!lastStr) return; if(Date.now()-parseInt(lastStr) > INACT_MS){ if(!$('inactivityModal').classList.contains('open') && data.length) showInactivityModal(); } }, 60*1000);
+let _jsPdfPromesa=null;
+function cargarJsPdf(){
+  if(window.jspdf) return Promise.resolve();
+  if(_jsPdfPromesa) return _jsPdfPromesa;
+  const b=$('genPdf'); if(b) b.disabled=true;
+  _jsPdfPromesa=new Promise((ok,ko)=>{
+    const sc=document.createElement('script');
+    sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    sc.onload=()=>ok(); sc.onerror=()=>ko(new Error('jspdf'));
+    document.head.appendChild(sc);
+  }).finally(()=>{ const b2=$('genPdf'); if(b2) b2.disabled=false; });
+  return _jsPdfPromesa;
+}
 function generatePDF_ORIGINAL(){
   if(!data.length){ toast('No hay datos','error'); return; }
-  if(typeof window.jspdf==='undefined'){ toast('Cargando PDF…'); setTimeout(generatePDF_ORIGINAL,500); return; }
+  if(typeof window.jspdf==='undefined'){ toast('Cargando PDF…'); cargarJsPdf().then(()=>generatePDF_ORIGINAL()).catch(()=>{ _jsPdfPromesa=null; toast('No se pudo cargar el PDF','error'); }); return; }
   const {jsPDF}=window.jspdf; const doc=new jsPDF();
   const TEXT=[29,29,31], MUTED=[110,110,115], LINE=[230,230,234], PANEL=[255,255,255], SOFT=[245,245,247];
   const HAIR=[229,229,234];
@@ -2135,7 +2143,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
 .btn-last{background:none;border:0;color:#007AFF;font-size:13px;font-weight:600;cursor:pointer;padding:2px}
 body.inf-mode{background:#ffffff}
 #informeView{background:#ffffff;color:#1d1d1f;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Helvetica Neue",Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
   max-width:640px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));min-height:100dvh}
 .inf-panel{background:#fff;border:1px solid #e8e8ed;border-radius:24px;padding:9px 11px 8px;
@@ -2697,7 +2705,18 @@ body.inf-mode{background:#ffffff}
   var CAP_PACK_FALLBACK={reloj:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',buscando:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/>',descanso:'<path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4zM6 1v3M10 1v3M14 1v3"/>',sueno:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'};
   (function(){
     var caja=$("capPack"); if(!caja) return;
-    var actual="", anim=null;
+    var actual="", anim=null, lottiePromesa=null;
+    function cargarLottie(){
+      if(window.lottie) return Promise.resolve();
+      if(lottiePromesa) return lottiePromesa;
+      lottiePromesa=new Promise(function(ok,ko){
+        var sc=document.createElement("script");
+        sc.src="https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie_light.min.js";
+        sc.onload=ok; sc.onerror=ko;
+        document.head.appendChild(sc);
+      });
+      return lottiePromesa;
+    }
     function pintar(clase){
       if(clase===actual) return; actual=clase;
       if(anim){ try{anim.destroy();}catch(e){} anim=null; }
@@ -2708,7 +2727,8 @@ body.inf-mode{background:#ffffff}
         anim.setSpeed(.8);
         if(sinMovimiento) anim.goToAndStop(0,true);
       }else{
-        caja.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CAP_PACK_FALLBACK[clase]+'</svg>';
+        caja.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(CAP_PACK_FALLBACK[clase]||"")+'</svg>';
+        if(CAP_PACK[clase]) cargarLottie().then(function(){ if(actual===clase){ actual=""; pintar(clase); } }).catch(function(){ lottiePromesa=null; });
       }
     }
     function revisar(){
@@ -2871,7 +2891,7 @@ body.inf-mode{background:#ffffff}
     el.textContent=texto;
     var lienzo=mostrarNombre.lienzo||(mostrarNombre.lienzo=document.createElement("canvas").getContext("2d"));
     var tope=(saludo||textoForzado)?(paisaje?96:(escritorio?118:(tablet?112:104))):(paisaje?72:(escritorio?92:(tablet?88:80)));
-    var medir=function(){ lienzo.font="600 "+fs+"px -apple-system,BlinkMacSystemFont,\"SF Pro Text\",Inter,system-ui,sans-serif"; return Math.ceil(lienzo.measureText(texto).width)+2; };
+    var medir=function(){ lienzo.font="600 "+fs+"px -apple-system,BlinkMacSystemFont,\"SF Pro Text\",system-ui,sans-serif"; return Math.ceil(lienzo.measureText(texto).width)+2; };
     var anchoNombre=medir();
     while(anchoNombre>tope&&fs>9.5){ fs-=.5; anchoNombre=medir(); }
     el.style.fontSize=fs+"px";
@@ -3531,8 +3551,12 @@ body.inf-mode{background:#ffffff}
   setInterval(vigilarActividad,60000);
   document.addEventListener("visibilitychange",function(){ if(!document.hidden) vigilarActividad(); });
   /* Realtime: Supabase avisa al instante; los intervalos quedan de respaldo */
-  try{
+  var realtimeIniciado=false;
+  function iniciarRealtime(){
+    if(realtimeIniciado) return;
+    try{
     if(window.supabase&&window.supabase.createClient){
+      realtimeIniciado=true;
       var rt=window.supabase.createClient(SB,KEY);
       rt.channel("xpo-en-directo")
         .on("postgres_changes",{event:"INSERT",schema:"public",table:"xpo_chat_mensajes"},function(){ if(chatActual) cargarMensajesChat(); })
@@ -3541,7 +3565,10 @@ body.inf-mode{background:#ffffff}
         .on("postgres_changes",{event:"INSERT",schema:"public",table:"xpo_actividad"},function(){ vigilarActividad(); })
         .subscribe();
     }
-  }catch(e){}
+    }catch(e){}
+  }
+  if(window.supabase) iniciarRealtime();
+  else { var sbTag=document.getElementById("sbJs"); if(sbTag) sbTag.addEventListener("load",iniciarRealtime); }
   $("histToggle").addEventListener("click",function(){ histMarcarVisto(); abrirHistorial(); buscarChatsAyuda(); });
   $("histCerrar").addEventListener("click",function(){cerrarVerTodos();cerrarCapsula("histPanel","abierto")});
   $("usuariosVerTodos").addEventListener("click",abrirVerTodos);
