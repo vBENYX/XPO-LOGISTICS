@@ -170,8 +170,9 @@ button{position:relative;overflow:hidden}
 .recuperar.encogido{width:auto;margin-left:auto;padding:8px 14px;border-radius:999px;font-size:13px}
 
 
-.cap-recuperar{display:none;color:#007AFF}
-.capsula.expandida.con-papelera .cap-recuperar{display:flex}
+/* Recuperar nace a ancho 0 como los demás lados y crece con la cápsula: sin display:none,
+   que lo hacía aparecer ya a su ancho final y recortaba campana y escudo mientras la cápsula crecía */
+.capsula.expandida:not(.con-papelera) .cap-recuperar{width:0;opacity:0;pointer-events:none}
 
 
 .pop-papelera{position:fixed;top:calc(env(safe-area-inset-top) + 74px);right:16px;z-index:320;width:min(320px,calc(100vw - 32px));background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:.5px solid rgba(60,60,67,.16);border-radius:24px;box-shadow:0 18px 44px rgba(0,0,0,.16);padding:18px;opacity:0;transform:scale(.82) translateY(-14px);transform-origin:top right;pointer-events:none;transition:all .45s cubic-bezier(.34,1.25,.64,1)}
@@ -901,15 +902,15 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 @media (min-width:1024px) and (min-height:501px){.capsula.expandida{width:180px}}
 
 /* En línea dentro del menú dinámico: solo si hay alguien, solo administrador, en tiempo real */
-.cap-enlinea{display:flex;align-items:center;flex:none;width:0;opacity:0;overflow:visible;pointer-events:none;transform:translateX(-14px) scale(.6);transition:width .65s cubic-bezier(.34,1.10,.64,1),opacity .4s ease,transform .6s cubic-bezier(.34,1.12,.64,1),margin .65s cubic-bezier(.34,1.10,.64,1)}
-.capsula.expandida.con-enlinea .cap-enlinea{width:var(--cap-enlinea-w,30px);margin-left:4px;opacity:1;transform:none;transition-delay:0s,.14s,.14s,0s}
+.cap-enlinea{display:flex;align-items:center;flex:none;width:0;opacity:0;overflow:hidden;padding:6px 3px 6px 0;margin-top:-6px;margin-bottom:-6px;pointer-events:none;transform:translateX(-14px) scale(.6);transition:width .65s cubic-bezier(.34,1.10,.64,1),opacity .4s ease,transform .6s cubic-bezier(.34,1.12,.64,1),margin .65s cubic-bezier(.34,1.10,.64,1)}
+.capsula.expandida.con-enlinea .cap-enlinea{width:calc(var(--cap-enlinea-w,30px) + 3px);margin-left:4px;opacity:1;transform:none;transition-delay:0s,.14s,.14s,0s}
 .cap-enlinea-av{position:relative;flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:-.01em;color:#fff;background:linear-gradient(180deg,rgba(52,199,89,.92),rgba(36,138,61,.92));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.55),0 3px 10px rgba(36,138,61,.28)}
 .cap-enlinea-av+.cap-enlinea-av{margin-left:-9px}
 .cap-enlinea-av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#34C759;border:2px solid #fff}
 @media (max-width:360px){.cap-enlinea-av{width:28px;height:28px;font-size:11px}}
-@media (max-height:500px) and (orientation:landscape){.capsula.expandida.con-enlinea{width:calc(146px + var(--cap-enlinea-w,30px) + 4px)}.cap-enlinea-av{width:28px;height:28px}}
-@media (min-width:700px) and (min-height:501px){.capsula.expandida.con-enlinea{width:calc(172px + var(--cap-enlinea-w,30px) + 4px)}}
-@media (min-width:1024px) and (min-height:501px){.capsula.expandida.con-enlinea{width:calc(180px + var(--cap-enlinea-w,30px) + 4px)}}
+@media (max-height:500px) and (orientation:landscape){.capsula.expandida.con-enlinea{width:calc(146px + var(--cap-enlinea-w,30px) + 7px)}.cap-enlinea-av{width:28px;height:28px}}
+@media (min-width:700px) and (min-height:501px){.capsula.expandida.con-enlinea{width:calc(172px + var(--cap-enlinea-w,30px) + 7px)}}
+@media (min-width:1024px) and (min-height:501px){.capsula.expandida.con-enlinea{width:calc(180px + var(--cap-enlinea-w,30px) + 7px)}}
 @media (prefers-reduced-motion:reduce){.cap-enlinea{transition:opacity .2s ease}}
 .hist-sheet{max-height:min(88dvh,640px);background:#f2f2f7;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-radius:28px 28px 0 0;box-shadow:none}
 
@@ -1057,8 +1058,8 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula{width:72px;height:56px;padding:0 8px}
 .capsula.expandida{width:196px;min-width:196px;height:56px;padding:0 8px}
 .capsula.expandida.con-papelera{width:240px;min-width:240px}
-.capsula.expandida.con-enlinea{width:calc(196px + var(--cap-enlinea-w,30px) + 4px);min-width:calc(196px + var(--cap-enlinea-w,30px) + 4px)}
-.capsula.expandida.con-papelera.con-enlinea{width:calc(240px + var(--cap-enlinea-w,30px) + 4px);min-width:calc(240px + var(--cap-enlinea-w,30px) + 4px)}
+.capsula.expandida.con-enlinea{width:calc(196px + var(--cap-enlinea-w,30px) + 7px);min-width:calc(196px + var(--cap-enlinea-w,30px) + 7px)}
+.capsula.expandida.con-papelera.con-enlinea{width:calc(240px + var(--cap-enlinea-w,30px) + 7px);min-width:calc(240px + var(--cap-enlinea-w,30px) + 7px)}
 .capsula.expandida .cap-campana,.capsula.expandida .cap-historial,.capsula.expandida .cap-llave{margin:0}
 .capsula.expandida .cap-nombre,.capsula.expandida .cap-tiempo{width:0;margin:0;opacity:0}
 .capsula .cap-btn{width:44px;height:52px}
@@ -1068,9 +1069,9 @@ body.inf-mode .aviso{bottom:calc(env(safe-area-inset-bottom) + 118px)}
 .capsula .cap-persona-svg{width:28px;height:28px}
 .capsula.alarga:not(.expandida),.capsula.con-nombre:not(.expandida),.capsula.reloj:not(.expandida){width:auto;min-width:72px;padding:0 16px}
 }
-@media (min-width:700px) and (min-height:501px){.capsula.expandida.con-papelera{width:210px}.capsula.expandida.con-papelera.con-enlinea{width:calc(210px + var(--cap-enlinea-w,30px) + 4px)}}
-@media (min-width:1024px) and (min-height:501px){.capsula.expandida.con-papelera{width:228px}.capsula.expandida.con-papelera.con-enlinea{width:calc(228px + var(--cap-enlinea-w,30px) + 4px)}}
-@media (max-height:500px) and (orientation:landscape){.capsula.expandida.con-papelera{width:176px}.capsula.expandida.con-papelera.con-enlinea{width:calc(176px + var(--cap-enlinea-w,30px) + 4px)}}
+@media (min-width:700px) and (min-height:501px){.capsula.expandida.con-papelera{width:210px}.capsula.expandida.con-papelera.con-enlinea{width:calc(210px + var(--cap-enlinea-w,30px) + 7px)}}
+@media (min-width:1024px) and (min-height:501px){.capsula.expandida.con-papelera{width:228px}.capsula.expandida.con-papelera.con-enlinea{width:calc(228px + var(--cap-enlinea-w,30px) + 7px)}}
+@media (max-height:500px) and (orientation:landscape){.capsula.expandida.con-papelera{width:176px}.capsula.expandida.con-papelera.con-enlinea{width:calc(176px + var(--cap-enlinea-w,30px) + 7px)}}
 </style></head>
 <body>
 <div class="pop-papelera" id="popPapelera" role="dialog" aria-label="Recuperar registro borrado"><h4>Registro borrado</h4><p>Este registro se borró de la lista. Puedes recuperarlo entero, tal como estaba.</p><div class="pop-dato"><span>Día</span><b id="popDia">—</b></div><div class="pop-dato"><span>Plataformas</span><b id="popNum">—</b></div><div class="pop-dato"><span>Borrado a las</span><b id="popHora">—</b></div><div class="pop-dato"><span>Se pierde en</span><b id="popQueda">—</b></div><div class="pop-acciones"><button class="pop-can" id="popCancelar" type="button">Cancelar</button><button class="pop-rec" id="popRecuperar" type="button">Recuperar</button></div></div>
